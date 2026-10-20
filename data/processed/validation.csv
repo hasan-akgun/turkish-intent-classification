@@ -1,0 +1,2034 @@
+sample_id,text,label
+validation_11,ışıkları kapat lütfen,iot_hue_lightoff
+validation_17,koridordaki ışıkları kıs,iot_hue_lightdim
+validation_24,odayı daha karanlık yap,iot_hue_lightdim
+validation_26,daireyi temizle,iot_cleaning
+validation_30,temizlik iyidir toz çok kötü şimdi sihrini yap halımı temizle,iot_cleaning
+validation_42,benim uygun anılarımda durum sağla,general_quirky
+validation_53,çin yemeği için en fazla yıldızlı teslimat seçeneklerini listele,takeaway_query
+validation_58,migrostan benim ıspanaklı börek paketimi bul,takeaway_query
+validation_67,büyük ev ablukada'dan arayan bulur dinlemek istiyorum,play_music
+validation_68,bana metin arolat'tan dert değil çal,play_music
+validation_74,grup şimdi ne çalıyor,music_query
+validation_90,akşam yemeği siparişimde neler var,takeaway_query
+validation_99,haftanın hava tahmini nasıl,weather_query
+validation_107,direniyorum u çal,play_music
+validation_109,güle güle şekerim i çal,play_music
+validation_112,biraz zeki müren çal,play_music
+validation_113,bu şarkıyı döngüye al,music_settings
+validation_115,sesi düşüğe ayarla,audio_volume_down
+validation_127,bugün günlerden ne,datetime_query
+validation_138,şu hangi şarkı,music_query
+validation_147,caz dinlemek istiyorum,play_music
+validation_148,olly caz dinlemek istiyorum,play_music
+validation_167,hey,general_greet
+validation_173,yarın sabah altıya alarm kur,alarm_set
+validation_188,sesi aç,audio_volume_up
+validation_217,dışarıda yağmur var mı,weather_query
+validation_229,aydın da saat kaç,datetime_query
+validation_230,bayburt'ta saat kaç,datetime_query
+validation_232,sabah altıya alarm kur,alarm_set
+validation_237,sabah uyanmak için alarm kurdum mu,alarm_query
+validation_242,amerika'da neler oluyor,news_query
+validation_251,olly şimdi de death metal,play_music
+validation_271,şimdi istanbulda saat kaç,datetime_query
+validation_295,bugünkü gazete başlıklarını söyle,news_query
+validation_298,harun kolçak çal,play_music
+validation_311,bu yıl cumhuriyet bayramı hangi gün,datetime_query
+validation_312,içerisi çok karanlık,iot_hue_lighton
+validation_318,yarın yağmur yağacak mı,weather_query
+validation_331,daha yumuşak,audio_volume_down
+validation_345,yarın dışarısı kaç derece olacak,weather_query
+validation_346,yarınki hava için tahminler ne,weather_query
+validation_353,yirmi iki mart haftanın hangi günüdür,datetime_query
+validation_365,bugün pazartesi mi,datetime_query
+validation_368,tekirdağ'da hava nasıl,weather_query
+validation_375,şu an gaziantep güneşli mi,weather_query
+validation_387,brexit hakkında daha fazla haber olur olmaz bana haber ver,news_query
+validation_388,akıllı prizi kapat,iot_wemo_off
+validation_392,benim favorilerimden bir şarkı çal,play_music
+validation_406,pop müzik dinlemek istiyorum lütfen,play_music
+validation_415,benim ışıklarımı değiştir böylece iyi bir uyku çekebileyim,iot_hue_lightchange
+validation_431,cuma günü hava nasıl,weather_query
+validation_434,bugün günlerden ne,datetime_query
+validation_439,bugün mont giymeli miyim,weather_query
+validation_444,karıştırmayı devre dışı bırak,music_settings
+validation_465,tarih ne,datetime_query
+validation_476,hangi şeyleri yapamazsın,general_quirky
+validation_480,saati söyle,datetime_query
+validation_490,dışarısı sıcak mı,weather_query
+validation_510,kurulu alarmım var mı,alarm_query
+validation_511,doğru formül ile,weather_query
+validation_516,bir sonraki saat boyunca sessize al lütfen,audio_volume_mute
+validation_517,benim en sevdiğim şarkıyı çal,play_music
+validation_523,çok mu tehlikeli,weather_query
+validation_532,lütfen bana uluslararası haberleri var,news_query
+validation_534,sabah saat on için bir uyandırma çağrısı ayarla,alarm_set
+validation_536,öğleden sonra üç için alarm kur,alarm_set
+validation_538,öğleden sonra bire alarm kur,alarm_set
+validation_541,şarkıyı hemen aç,play_music
+validation_552,bana bu şarkının sözlerini mail at,music_query
+validation_562,sabah sekiz alarmımdan kurtul,alarm_remove
+validation_582,yarın yağmur yağacak mı,weather_query
+validation_595,sezen aksu 'dan sen ağlama dinlemek istiyorum lütfen,play_music
+validation_601,alarmı başlat,alarm_set
+validation_610,yarın sabah altıda uyanmak istiyorum lütfen,alarm_set
+validation_616,olly benim çalma listemden şarkılar çal,play_music
+validation_617,ramazan bayramı haftanın hangi gününe geliyor,datetime_query
+validation_626,lütfen bana pırlantayı dinlet,play_music
+validation_638,bana bir hayvan fıkrası anlatır mısın,general_joke
+validation_657,anlık hava durumu nasıl,weather_query
+validation_658,kaliforniya'da şu an saat kaç,datetime_query
+validation_676,zaman dilimini ayarla,datetime_convert
+validation_678,ben eve gelince t. v. prizi aç,iot_wemo_on
+validation_682,hilary e-posta meselesi ile ilgili gelecek te haberleri takip et,news_query
+validation_689,sesi ayarını düşür,audio_volume_down
+validation_691,duyamıyorum sesi artır,audio_volume_up
+validation_697,ışıkları biraz daha parlaklaştırır mısın lütfen,iot_hue_lightup
+validation_707,şimdi fazıl say dinlemek istiyorum,play_music
+validation_708,formula bir yarışına şu an kim liderlik ediyor,news_query
+validation_710,kahve hazırla,iot_coffee
+validation_711,cumhuriyet gazetesinden başlıkları oku,news_query
+validation_718,c. n. n. türkten son dakika haberlerini öğrenmek istiyorum,news_query
+validation_737,lütfen sesi kısabilir misin,audio_volume_down
+validation_741,rb ve soul türü parçalar çal,play_music
+validation_756,wemo prizi kapatabilir misin,iot_wemo_off
+validation_762,bu hafta hava nasıl görünüyor,weather_query
+validation_763,bu hafta hava nasıl olacak,weather_query
+validation_776,dünyada bir deprem olursa bana haber ver,news_query
+validation_778,reynmen 'den hevesim yok 'u çal,play_music
+validation_803,hey olly hoparlörlerin sesini kapat,audio_volume_mute
+validation_806,hoparlörlerdeki tüm sesi kıs lütfen,audio_volume_down
+validation_807,şimdi kahve yap,iot_coffee
+validation_817,ok google biraz müzik çal,play_music
+validation_835,hollywood'daki son dedikodu ne,news_query
+validation_851,ışıkları parlaklaştır,iot_hue_lightup
+validation_885,sabah sekiz için alarm kur,alarm_set
+validation_895,çarşamba için sabah altı alarmını kapat,alarm_remove
+validation_896,cumadan sonra sabah alarmlarını kapat,alarm_remove
+validation_906,benim için gelecek hafta için hava durumuna bak lütfen,weather_query
+validation_921,benim favori sanatçılarımdan müzik aç,play_music
+validation_925,lütfen ışıkları biraz daha kıs,iot_hue_lightdim
+validation_937,telefonlar,alarm_remove
+validation_943,doğu yakası için saat akşam sekiz ise meriç edirne de saat kaç,datetime_convert
+validation_966,quick china paket servis siparişi alıyor mu,takeaway_query
+validation_975,bana istanbul daki zamanı söyler misin,datetime_query
+validation_984,c. n. n. için mevcut haberler,news_query
+validation_1012,beni türk telekom web sitesine götür,social_post
+validation_1015,manşetleri çıkar lütfen,news_query
+validation_1016,new york times'ın manşetleri neler,news_query
+validation_1023,birbiçer kebabın paket servisi almama uygun olup olmadığını bul,takeaway_query
+validation_1027,bugünün tarihini alabilir miyim,datetime_query
+validation_1038,okul alarmım kurulu mu,alarm_query
+validation_1051,dışarısı ne kadar sıcak,weather_query
+validation_1058,bugün öğleden sonra birde robot süpürgeyi çalıştır,iot_cleaning
+validation_1085,iyi asistanlar,news_query
+validation_1094,bana gün için mevcut haberleri gönder,news_query
+validation_1122,şimdi sefo 'dan bonita 'yı çal,play_music
+validation_1125,bugünün tarihi,datetime_query
+validation_1177,gülşen 'den ne kavgam bitti ne sevdam şarkısının sözleri neler,music_query
+validation_1179,bana hiç country müzik çalma,music_dislikeness
+validation_1189,hatay da gece on ise içel de saat kaç,datetime_convert
+validation_1192,ayna 'dan gittiğin yağmurla gel dinlemek istiyorum şimdi,play_music
+validation_1196,bugün hava durumu nasıl,weather_query
+validation_1197,yağmur yağacak mı,weather_query
+validation_1201,antalya daki mevcut saat ne,datetime_query
+validation_1209,akşam yemeği için sağlıklı yemekler önerir misin,cooking_recipe
+validation_1210,hoş bir restoran dan yemek sipariş et,takeaway_order
+validation_1211,girne saatini istanbul saatine çevir,datetime_convert
+validation_1215,olly oturma odasını mavi yap,iot_hue_lightchange
+validation_1216,oturma odasını mavi yap,iot_hue_lightchange
+validation_1222,lütfen arsız gönül 'ü çal,play_music
+validation_1223,salı günü için güncel hava durumu nedir,weather_query
+validation_1224,pazartesi öğlen için en son hava durumu nasıl,weather_query
+validation_1225,on beş mart hangi gün olacak,datetime_query
+validation_1227,bu ayın son pazartesi gününün tarihini istiyorum,datetime_query
+validation_1234,amerikada öğlen on iki iken hindistanda saat kaç,datetime_convert
+validation_1241,bana saatin kaç olduğunu söyle,datetime_query
+validation_1257,bana internetteki en iyi tık tık şakasını bul,general_joke
+validation_1259,bu hafta pazartesi hava nasıl olacak,weather_query
+validation_1268,biftek tarifin harikuladeydi,cooking_recipe
+validation_1271,bugün dünyada neler oluyor,news_query
+validation_1272,beş aralık hangi gün,datetime_query
+validation_1277,hey,general_greet
+validation_1295,akademi ödülleri hakkındaki haberleri istiyorum,news_query
+validation_1312,bana bakü saatini söyle,datetime_query
+validation_1327,bugün hava nasıl,weather_query
+validation_1333,bugün sıcak değil mi,weather_query
+validation_1334,bugün çok sıcak değil mi,weather_query
+validation_1346,yüz bin iki yüz on yedinci,datetime_query
+validation_1349,bu hafta hava nasıl olacak,weather_query
+validation_1357,gece lambası ayarlarına geç,iot_hue_lightchange
+validation_1365,sesi sadece biraz daha aç,audio_volume_up
+validation_1380,banadura'dan teslim almak üzere sipariş verebilir miyim,takeaway_query
+validation_1416,paket yemek sipariş et,takeaway_order
+validation_1430,tarkan ın tüm sıradaki şarkılarını bul ve karıştırma olmadan çal,play_music
+validation_1446,kibariye 'nin tüm şarkılarından bir çalma listesi yap ve karmada çal,play_music
+validation_1466,bu hafta kar yağacak mı,weather_query
+validation_1468,müzik aç,play_music
+validation_1478,yeni fıkra araştır,general_joke
+validation_1525,hafif rock dinlemek istiyorum,play_music
+validation_1544,neşeli bir müzik dinlemek istiyorum,play_music
+validation_1545,sezen aksu dan sen ağlama çal,play_music
+validation_1548,kendi bölgem için on günlük hava durumunu alabilir miyim,weather_query
+validation_1557,bu haftanın hava durumunu al lütfen,weather_query
+validation_1558,pop bir şeyler çal bana,play_music
+validation_1566,playlist ten müzik çal,play_music
+validation_1569,bir espresso alabilir miyim lütfen,iot_coffee
+validation_1576,olly elektrikli süpürgeyi çalıştır,iot_cleaning
+validation_1599,robot süpürgeyi çalıştırabilir misin,iot_cleaning
+validation_1615,bana politikadaki herhangi yeni bir konu hakkında bildirim gönder,news_query
+validation_1621,değerlendirme,music_likeness
+validation_1625,öğleden önce mi sonra mı,alarm_query
+validation_1637,son yahoo haber makaleleri nedir,news_query
+validation_1664,bana son altı saat ten çok temiz bir haber bul,news_query
+validation_1678,şu anda doksan dokuz çalıyor bu hangi müzik,music_query
+validation_1680,müziğin sesini doksana çıkar,audio_volume_up
+validation_1687,yarınki hava sıcak olacak evet mi hayır mı,weather_query
+validation_1688,bu haftanın hava tahmini nedir,weather_query
+validation_1696,şu an çalan şarkının sanatçısı kim,music_query
+validation_1698,o şarkıyı sevmiyorum kapat,music_dislikeness
+validation_1702,her gün sabah on ile onbir arası elektrikli süpürgemi çalıştır,iot_cleaning
+validation_1726,önümüzdeki hafta en yüksek sıcaklık kaç derece olacak,weather_query
+validation_1732,bugün sabah ona alarm kurulu mu kontrol et,alarm_query
+validation_1770,enrique çal,play_music
+validation_1771,tarkan çal,play_music
+validation_1791,bana müziğimin like larını vermen mümkün mü,music_query
+validation_1793,suriye'den son haberler neler,news_query
+validation_1805,biraz daha fazla ışık lazım,iot_hue_lightup
+validation_1818,mevcut saati ver,datetime_query
+validation_1823,benim favori şarkıcım shakira,music_likeness
+validation_1827,samsun'da neler oluyor,news_query
+validation_1834,benim en çok dinlediğim şarkıları çal,play_music
+validation_1839,youtube a git ve en güzel dans şarkıları kolleksiyonunu çal,play_music
+validation_1858,bana en son teknoloji haberlerini getir,news_query
+validation_1871,o şarkıyı en iyi on favori listeme ekle,music_likeness
+validation_1877,bu şarkı harikaydı tekrar çalabilir misin,music_likeness
+validation_1888,bana mutfakta loş ışık ver,iot_hue_lightdim
+validation_1894,o şarkıyı ve benim fikrimi kaydet,music_likeness
+validation_1901,seçim sonuçları ile ilgili beni güncel tut,news_query
+validation_1902,analistler yeni göçmen politikaları hakkında ne dyor,news_query
+validation_1910,restoran sipariş durumu,takeaway_query
+validation_1914,beş saat içinde beni uyar,alarm_set
+validation_1925,robot süpürgemi çalıştır,iot_cleaning
+validation_1928,müzik çal,play_music
+validation_1934,mevcut tarih saat grubu hangisi,datetime_query
+validation_1943,ev temizliğine başla,iot_cleaning
+validation_1945,ışığı kapat,iot_hue_lightoff
+validation_1948,komik espri,general_joke
+validation_1953,şua nda hangi şarkı çalıyor,music_query
+validation_1971,bu şarkıda apple music tarafından sağlanan bilgiyi kaydet,music_likeness
+validation_1988,hey alexa dairemde disko ışıklarını aç ve parti başlasın,iot_hue_lighton
+validation_2003,lütfen kapat,audio_volume_mute
+validation_2006,lütfen rap çal,play_music
+validation_2009,bu hafta hava durumu ne olacak,weather_query
+validation_2040,ne güneşli bir gün,weather_query
+validation_2042,toplantı yarına planlandımı,calendar_query
+validation_2058,bugün bulutlu,weather_query
+validation_2069,sessiz tuşuna dokun,audio_volume_mute
+validation_2073,bana son aranjmanların hepsini çal,play_music
+validation_2088,amerikadan olmayan batıya ait amerikan folk müziği dinleyelim,play_music
+validation_2092,şu anda çalan müziğin adını kontrol et,music_query
+validation_2095,saklı bahçe teslimat yapıyor mu,takeaway_query
+validation_2103,benim en son kullanılmış playlistimi aç,play_music
+validation_2112,bana ankaradaki saati söyle,datetime_query
+validation_2115,pop çal,play_music
+validation_2118,modu ayarla lütfen,iot_hue_lightchange
+validation_2120,ışıkları maviye çevir,iot_hue_lightchange
+validation_2122,oturma odası ışıklarını kırmızıya çevir,iot_hue_lightchange
+validation_2125,bana antalya konyaaltı havasını söyle olly,weather_query
+validation_2140,siri dışarıda hava nasıl,weather_query
+validation_2144,doğum günüm hangi gün,datetime_query
+validation_2149,çalan şarkının adı ne,music_query
+validation_2154,bana saatin kaç olduğunu söyler misin,datetime_query
+validation_2157,pazartesi hava durumu,weather_query
+validation_2158,salı günü hava,weather_query
+validation_2161,şarkıyı tekrarla,music_settings
+validation_2179,bana mevcut hava durumunu söyler misin,weather_query
+validation_2187,yatak odamın ışığını kapatabilir misin lütfen,iot_hue_lightoff
+validation_2196,hey beni mutlu edecek bir fıkra paylaş,general_joke
+validation_2200,noel e kaç hafta kaldı,datetime_query
+validation_2211,haber siteleri nden hiç haberin var mı,news_query
+validation_2221,gülek yaylasında hava nasıl,weather_query
+validation_2227,lütfen öğleden önce dokuz u erzincan dan sinop a çevir,datetime_convert
+validation_2246,gardırop ışığını kapat,iot_hue_lightoff
+validation_2259,barikat 'ı aç,play_music
+validation_2272,en iyi değerlendirilmiş pop şarkılarımı çal lütfen,play_music
+validation_2282,evimdeki bütün ışıkları mavi renge ayarla,iot_hue_lightchange
+validation_2303,mahvettim hip hop,music_likeness
+validation_2312,olly ışıkları yediye indir,iot_hue_lightdim
+validation_2313,ışıklar yediye insin,iot_hue_lightdim
+validation_2318,ışığın gücünü en aza indir,iot_hue_lightdim
+validation_2321,yedisinde hava nasıl olacak,weather_query
+validation_2323,hoparlörü sessize al lütfen,audio_volume_mute
+validation_2353,şu an çalan müziğin adı ne,music_query
+validation_2360,sesi aç,audio_volume_up
+validation_2364,bu şarkı hangisi,music_query
+validation_2392,iltimas ı dinlemek istiyorum,play_music
+validation_2417,mevcut şarkı albümlerini karıştır,music_settings
+validation_2419,haber bülteni den hangi haber güncellemeleri var,news_query
+validation_2420,news express de yeni ne var,news_query
+validation_2421,news express de neler oluyor,news_query
+validation_2425,saatin kaç olduğunu söyle bana,datetime_query
+validation_2428,türkiye deki saati öğrenmek istiyorum,datetime_query
+validation_2431,yaklaşan alarmlar hangileri,alarm_query
+validation_2464,olly ışıkları kapat,iot_hue_lightoff
+validation_2467,erdoğan hakkındaki son dakika haberlerini almanın bir yolu var mı,news_query
+validation_2470,ışıkları aç,iot_hue_lighton
+validation_2478,paket iste,takeaway_order
+validation_2483,tüm ışıkları kısacak mısın,iot_hue_lightdim
+validation_2495,bana haberleri ver,news_query
+validation_2499,ışıkları kıs,iot_hue_lightdim
+validation_2514,bu haftanın hava durumu nasıl,weather_query
+validation_2515,bu hafta için hava durumunu göster,weather_query
+validation_2518,robot süpürgeyi nasıl başlatabilirim,iot_cleaning
+validation_2520,lütfen robot süpürgeyi açmamda bana yardım et,iot_cleaning
+validation_2526,biraz modern rock dinlemek istiyorum,play_music
+validation_2538,son siparişimin durumu nedir,takeaway_query
+validation_2544,dışarıda hava nasıl,weather_query
+validation_2553,sevgililer günü haftanın hangi günü,datetime_query
+validation_2558,miami florida hava durumunu söyle,weather_query
+validation_2562,biraz müzik istiyorum antrenman çalma listemi çalmaya ne dersin,play_music
+validation_2563,yarın sabah sekize alarm kur,alarm_set
+validation_2576,lütfen yatak odasındaki ışıkları kıs,iot_hue_lightdim
+validation_2582,bana sanatçının adını söyle,music_query
+validation_2583,şarkının adı ne,music_query
+validation_2590,bugün dünya haberlerinde neler oluyor,news_query
+validation_2598,en son uluslararası haberler nelerdir,news_query
+validation_2599,şimdi kahve alabilirim,iot_coffee
+validation_2600,başucu lambamı kapat lütfen,iot_hue_lightoff
+validation_2620,lütfen elektrik süpürgesini çalıştır,iot_cleaning
+validation_2621,elektrik süpürgesini çalıştır şimdi,iot_cleaning
+validation_2622,tüm yanıtları şimdi sessize al,audio_volume_mute
+validation_2623,konuşma lütfen,audio_volume_mute
+validation_2625,yeni sağlayıcı dan herhangi güncel bir şey aldık mı,news_query
+validation_2641,blank hakkında yeni ne var,news_query
+validation_2643,adele çal,play_music
+validation_2649,izmir için hava tahmini nasıl,weather_query
+validation_2654,gelecek hafta kar yağacak mı,weather_query
+validation_2665,istanbul il konseyi evsizlik ile ilgili ne yapıyor,news_query
+validation_2668,b. b. c. news den haberleri getir,news_query
+validation_2672,sabah altı ve dokuz arası kaç tane alarm kurdum,alarm_query
+validation_2675,çalma listesini aç,play_music
+validation_2687,siparişi onayla,takeaway_order
+validation_2693,benim için bir fincan kahve yap,iot_coffee
+validation_2699,rock dinlemek istiyorum,play_music
+validation_2701,ok google rock müzik çal,play_music
+validation_2710,akımı kapat,iot_hue_lightoff
+validation_2720,beş buçuğa alarm kur,alarm_set
+validation_2740,bu restoran dan paket sipariş edebiliyor muyum,takeaway_query
+validation_2741,benim favorim lokanta teslimat yapıyor mu,takeaway_query
+validation_2742,paket servis hizmetleri var mı,takeaway_query
+validation_2749,kahve makinesini başlat,iot_coffee
+validation_2757,siyasette son haberler,news_query
+validation_2763,bana saati göster,datetime_query
+validation_2769,jazz türü bir müzik çal,play_music
+validation_2783,önümüzdeki cumartesi ayın kaçı,datetime_query
+validation_2790,yankees geçen gece kazandı mı,news_query
+validation_2797,hoparlörlerden gelen sesi kapat,audio_volume_mute
+validation_2810,oturma odasındaki ışıkların parlaklığını arttır,iot_hue_lightup
+validation_2814,kahve demle,iot_coffee
+validation_2821,ışık renklerini maviden beyaza çevir,iot_hue_lightchange
+validation_2822,evdeki ışıkları kırmızı yap,iot_hue_lightchange
+validation_2825,on altı nisan hangi güne denk geliyor,datetime_query
+validation_2834,elektrik süpürgesini bir saat çalıştır,iot_cleaning
+validation_2835,bana bugünün tarihini söyle,datetime_query
+validation_2841,oturma odasındaki ışıkları kırmızı ayarla,iot_hue_lightchange
+validation_2844,restoranın teslimat durumu nasıl gidiyor,takeaway_query
+validation_2846,bu şarkıyı dinle,music_query
+validation_2851,tadım pizza da paket servis var mı,takeaway_query
+validation_2863,ışık rengini maviye çevir,iot_hue_lightchange
+validation_2869,alarmlarımı bana söyle,alarm_query
+validation_2879,lütfen kurduğum herhangi alarmları kaldır,alarm_remove
+validation_2886,lütfen sabah haberlerinde oturan köpekle ilgili makaleyi aç,news_query
+validation_2889,burada hava nasıl,weather_query
+validation_2901,salcılar dürüm paket iste,takeaway_order
+validation_2919,hürriyet için youtube da hiç yeni video var mı,news_query
+validation_2932,ardından yalan 'ı çal,play_music
+validation_2935,benim country çalma listesi ni çal,play_music
+validation_2936,ikinci çalma listesi ni çal,play_music
+validation_2943,bugünün tarihi ne,datetime_query
+validation_2946,alexa büyük yatak odasındaki klimayı kapat,iot_wemo_off
+validation_2949,lütfen mevcut şarkıyı favorilerime ekle,music_likeness
+validation_2955,hip hop'u seviyorum,music_likeness
+validation_2963,lütfen bruno mars 'dan benim en sevdiğim şarkıyı çal,play_music
+validation_2971,lütfen kahveyi başlat,iot_coffee
+validation_2978,ışıkları kıs,iot_hue_lightdim
+validation_2979,gece zamanı modu,iot_hue_lightdim
+validation_2991,trend teknoloji haberleri,news_query
+validation_2992,günümüz teknoloji haberleri,news_query
+validation_2993,bir sonraki şarkıyı çal,play_music
+validation_3004,şarkı hangi yılda yazılmış,music_query
+validation_3018,yemeğimi bul,takeaway_query
+validation_3028,olly sivas ta kar kalınlığı tahminleri,weather_query
+validation_3041,olly trend olmuş popüler başlıklar,news_query
+validation_3045,sonraki alarm,alarm_query
+validation_3046,canım cidden çok çin yemeği istiyor şu anda lütfen bir paket siparişi oluştur,takeaway_order
+validation_3056,bugün siyaset için haberler nelerdir erdoğan haberlerini filtreler misin,news_query
+validation_3082,iki sucuklu pizza ihtiyacım var,takeaway_order
+validation_3088,bir şarkı çal,play_music
+validation_3094,ışığı kapat,iot_hue_lightoff
+validation_3121,güneyde hava güneşli mi,weather_query
+validation_3123,bana biraz müzik çal,play_music
+validation_3134,en yakın nerelerden paket servisi yapabilirim ben,takeaway_order
+validation_3139,sesini alçalt lütfen,audio_volume_down
+validation_3148,kalkış alarmımı kaça kurdun,alarm_query
+validation_3149,yarın sabah için hiç alarmım var mı,alarm_query
+validation_3151,önceki alarmlarımı sil,alarm_remove
+validation_3160,classical chamber müzik playlisti çal,play_music
+validation_3166,bu şarkıyı bir dahakine koy,play_music
+validation_3177,bu gruptaki solistin adı ne,music_query
+validation_3183,güç kapama açık,iot_wemo_off
+validation_3194,siri benim pop oynatma listemi çal,play_music
+validation_3200,o konuda hiç yeni haber var mı söyle,news_query
+validation_3202,biliyorsun ki caz seviyorum,music_likeness
+validation_3203,lütfen çalma listemi kontrol et,music_likeness
+validation_3242,alarmı bir buçuğa kurabilir misin,alarm_set
+validation_3248,yarın için alarmı iptal et,alarm_remove
+validation_3261,mevcut merkezi saat ne,datetime_query
+validation_3270,yarın için ayarlanmış alarmları kaldır,alarm_remove
+validation_3281,olly ışıkları azalt lütfen,iot_hue_lightdim
+validation_3285,yarın mersin'de yağmur yağacak mı,weather_query
+validation_3287,ankarada saat kaç,datetime_query
+validation_3293,doğu ve pasifik zaman farkı ne kadardır,datetime_convert
+validation_3296,en yakın çin lokantası teslimat yapıyor mu,takeaway_query
+validation_3309,los angeles de hava nasıl,weather_query
+validation_3340,ok google hava nasıl,weather_query
+validation_3377,aydınlatmayı azalt,iot_hue_lightdim
+validation_3394,lütfen wemo prizi aç,iot_wemo_on
+validation_3402,gelecek hafta hava nasıl olacak,weather_query
+validation_3404,şarkı nasıl tekrar edilir,music_query
+validation_3421,o hangi müzik,music_query
+validation_3437,ışıkları artır lütfen,iot_hue_lightup
+validation_3439,romantik playlist aç,play_music
+validation_3443,bu ay yirmi ikinci günü hangi güne denk geliyor,datetime_query
+validation_3454,uyu,audio_volume_mute
+validation_3463,yarın sabah yedide bir uyandırma alarmı istiyorum,alarm_set
+validation_3464,lütfen tüm dış ışıkları aç,iot_hue_lighton
+validation_3466,sesi artır lütfen,audio_volume_up
+validation_3471,resmi kapanma ile ilgili mevcut haberleri getir,news_query
+validation_3496,bandista müziğini aç,play_music
+validation_3511,gece vakti,general_quirky
+validation_3528,bana paket servisi yemek al,takeaway_order
+validation_3530,romantik bir şeyler çal,play_music
+validation_3547,cuma plajda hava güzel olacak mı,weather_query
+validation_3551,sezen aksu nun dördüncü albümünü çal,play_music
+validation_3563,lütfen bana kahve yap,iot_coffee
+validation_3588,bu hafta hangi gün yağmurlu olacak,weather_query
+validation_3589,bu hafta hava nasıl,weather_query
+validation_3599,öğleden sonra bir için çalar saat kur,alarm_set
+validation_3602,türkiyede seçim hakkında en son haberler nelerdir,news_query
+validation_3609,lütfen benim için bir kahve yap,iot_coffee
+validation_3613,bugün güneşli bir gün mü,weather_query
+validation_3620,şu an amasya'da hava nasıl,weather_query
+validation_3632,playlist imi dinlemek istiyorum onu benim için çalar mısın,play_music
+validation_3637,olly tarkan dan ölürüm sana çal,play_music
+validation_3649,antalya'da hava ne kadar sıcak,weather_query
+validation_3651,trabzon'da saat kaç,datetime_query
+validation_3652,izmir de saat kaç,datetime_query
+validation_3665,pazar günü hava elbise giymek için fazla mı soğuk olacak,weather_query
+validation_3676,biraz irem derici dinleyebilir miyim,play_music
+validation_3701,çok parlak,iot_hue_lightdim
+validation_3704,dominoes dan iki pizza ve acılı kanat parçaları sipariş et,takeaway_order
+validation_3705,bugün için tarih ve saat ne,datetime_query
+validation_3712,benim mevcut top çalma listemi çal,play_music
+validation_3713,benim en sevdiğim country şarkılarını çal,play_music
+validation_3720,şu anda zimbabve de saat kaç,datetime_query
+validation_3721,olly şu anda türkiyede saat kaç,datetime_query
+validation_3724,lütfen tarkanın ölürüm sana sını çal,play_music
+validation_3744,bana zamanı bildir,datetime_query
+validation_3754,en son koşu yarışı haberi nedir,news_query
+validation_3758,bundan sonra sevdanın son vuruşunu çal,play_music
+validation_3768,biraz jazz dinlemek istiyorum,play_music
+validation_3801,bana bir haftalık ankara hava durumunu göster,weather_query
+validation_3803,lütfen akıllı prizi kapat,iot_wemo_off
+validation_3804,akıllı prizi aç,iot_wemo_on
+validation_3811,hoparlör sesini azalt,audio_volume_down
+validation_3840,robot süpürgeyi çalıştır,iot_cleaning
+validation_3843,bana çin yemeği sipariş et,takeaway_order
+validation_3863,radyodaki şarkıyı kim yaptı,music_query
+validation_3865,şu anki iki adet şampiyonlar ligi maçı için skorlar nedir,news_query
+validation_3868,yeni asır başlığı nedir,news_query
+validation_3875,haftanın kalanında hava nasıl görünüyor,weather_query
+validation_3876,ani hava değişikliği bekleniyor mu,weather_query
+validation_3880,şimdi hava nasıl,weather_query
+validation_3895,lütfen ışığı artırın,iot_hue_lightup
+validation_3898,önümüzdeki hafta kar olacak mı,weather_query
+validation_3904,lütfen çarşamba akşamı alarmını sil,alarm_remove
+validation_3926,bugün itibariyle maine ne kadar kar aldı,weather_query
+validation_3940,bu şarkıların türünü benim için kaydet,music_likeness
+validation_3941,bu şarkıyı sevdiğimi hatırlamanı istiyorum,music_likeness
+validation_3954,bu şarkıdan sonra yarınım yok u çal,play_music
+validation_3956,üç saat sonra beni uyar,alarm_set
+validation_3968,athena,play_music
+validation_3970,hava şu anda nasıl,weather_query
+validation_3972,bana avrupa siyasetinde neler olduğunu anlat bana,news_query
+validation_3973,şu anda ingiltere premiyer ligin zirvesinde kimin olduğunu öğrenmek istiyorum,news_query
+validation_3997,alexa bölgemdeki haberler neler,news_query
+validation_4003,biraz tarkan dinlemek istiyorum,play_music
+validation_4008,tekrarı aç,music_settings
+validation_4012,süpürgeyi aç,iot_cleaning
+validation_4033,gelecek hafta pizza ya gitme için en iyi gün hangisi,datetime_query
+validation_4046,bugün nasıl bir hava beklemeliyim,weather_query
+validation_4065,istanbul'da saat kaç,datetime_query
+validation_4094,lütfen sabah sekize bir alarm kur,alarm_set
+validation_4114,çalma listesine fikret kızılok barış manço ve tarkan ekle,play_music
+validation_4117,bana biraz dans müziği çalabilir misin,play_music
+validation_4127,çalma listesinden şarkılar çal,play_music
+validation_4129,şuan hangi alarmlarım kurulu,alarm_query
+validation_4131,bugün çeşme izmir için sıcaklık kaç derece olacak,weather_query
+validation_4134,spotify yükle,play_music
+validation_4156,hey olly bana bir fıkra anlat,general_joke
+validation_4161,bu akşam adrese teslim çin yemeği sipariş etmek istiyorum,takeaway_order
+validation_4175,hey siri mevcut ışık ayarlarını değiştir,iot_hue_lightchange
+validation_4191,bu riffi daha önce de duymuştum bu riffi hangi şarkı çalmıştı tıpatıp aynısı,music_query
+validation_4198,gece saat dört için ayarlanmış alarmı kaldır,alarm_remove
+validation_4228,yarın hava otuz derecenin üzerinde olacak mı,weather_query
+validation_4233,geçen yıldan benim favori şarkımı çal,play_music
+validation_4243,lütfen cevap verme,audio_volume_mute
+validation_4277,masa lambamı kapatır mısın,iot_hue_lightoff
+validation_4278,birinci masa lambası kapansın,iot_hue_lightoff
+validation_4287,ışık aç,iot_hue_lightup
+validation_4291,ben bugün işe şemsiye getirmeli miyim,weather_query
+validation_4292,bugün alışveriş yaparken şort giyebilir miyim,weather_query
+validation_4301,teoman dan müzik çal,play_music
+validation_4302,sezen aksu 'nun en yeni albümünü çal,play_music
+validation_4317,yarın sabah saat on için alarm kur,alarm_set
+validation_4318,beni saat onda uyandır,alarm_set
+validation_4326,emre aydın 'dan afilli yalnızlık çal,play_music
+validation_4338,bana yakın adrese teslimat göster,takeaway_order
+validation_4339,interneti aç,takeaway_order
+validation_4359,bana biraz müzik dinlet,play_music
+validation_4360,harika müzik dinlemek istiyorum,play_music
+validation_4387,lambanın ışığını arttır,iot_hue_lightup
+validation_4398,lütfen sesi en yüksek ayara getir,audio_volume_up
+validation_4421,sesi kapat,audio_volume_mute
+validation_4422,sesi durdur,audio_volume_mute
+validation_4424,bu hafta hiç yağmur yağacak mı,weather_query
+validation_4440,tüm iç mekan ışıklarını karart,iot_hue_lightdim
+validation_4481,ben bugün şort ile çıkabilir miyim,weather_query
+validation_4483,bugün kat kat mı giyinmeliyim,weather_query
+validation_4494,ışıklarımı herhangi bir renge çevir,iot_hue_lightchange
+validation_4495,bana en yeni cumhuriyet gazetesini aç,news_query
+validation_4497,ayarları sessize al,audio_volume_mute
+validation_4501,bu hafta kar yağacak mı,weather_query
+validation_4515,ışıkların rengini değiştir,iot_hue_lightchange
+validation_4519,yirmi iki nisan da gün,datetime_query
+validation_4532,ne kadar sonra yağmur beklemeliyiz,weather_query
+validation_4538,bana verdiğin hava durumu tahminleri yanlış şehir için bulunduğum yerin sıcaklığını bilmek istiyorum,weather_query
+validation_4545,duble pastırmalı çizburger pastırma ve amerikan peyniri sipariş et,takeaway_order
+validation_4546,erkin koray 'dan çal,play_music
+validation_4551,hayvanlarla ilgili güncel haberler,news_query
+validation_4558,bu hafta yakınlarımda hava nasıl,weather_query
+validation_4573,buradaki ışıkları daha yükselt lütfen,iot_hue_lightup
+validation_4579,lütfen hoparlör sesini aç,audio_volume_up
+validation_4582,ordu için saat farkı ne,datetime_query
+validation_4600,bana hangi catering paket servislerinin uygun olduğunu söyle,takeaway_query
+validation_4603,hava bulutlu olacak mı,weather_query
+validation_4604,benim pizza hut siparişim yolda mı bir bakıver,takeaway_query
+validation_4619,yeni akıllı soketi çalıştır,iot_wemo_on
+validation_4622,ışıkları iki seviye karart,iot_hue_lightdim
+validation_4623,bu haftanın hava durumu tahmini nedir,weather_query
+validation_4632,yatak odası ışıklarını kapat lütfen,iot_hue_lightoff
+validation_4645,taco bell ne zaman gelecek,takeaway_query
+validation_4664,bu müzik grubunun adı ne,music_query
+validation_4674,trump'ın bir sonraki basın toplantısı ne zaman,news_query
+validation_4675,turkcell için güncel hisse senedi fiyatları nelerdir,qa_stock
+validation_4681,golf maçımda yağmurdan dolayı erteleme olur mu,weather_query
+validation_4687,şikago'da hava nasıl,weather_query
+validation_4693,sabah beşe alarm kur,alarm_set
+validation_4694,lütfen saat akşam ona alarm kur,alarm_set
+validation_4696,yarın hava nasıl olacak,weather_query
+validation_4697,yarın hava güzel olacak mı,weather_query
+validation_4705,bölgemde bugün hava nasıl,weather_query
+validation_4723,farklı alarmımı listele,alarm_query
+validation_4728,borsadaki tüm haberler için bildirim aç,qa_stock
+validation_4729,beni borsadaki en son gelişmelerden haberdar et,qa_stock
+validation_4730,benim müziğimi aç,play_music
+validation_4741,bana son dakika haberlerinin neler olduğunu söyle,news_query
+validation_4745,inek şakası istiyorum,general_joke
+validation_4752,bugün şort giymeli miyim,weather_query
+validation_4775,bana güzel bir fıkra anlatır mısın,general_joke
+validation_4778,son şarkıyı yeniden tekrar et,music_settings
+validation_4779,bu yıl yirmi yedi haziran hangi gün,datetime_query
+validation_4786,ısınmaya ihtiyacım olacak mı,weather_query
+validation_4791,bugün ne var,datetime_query
+validation_4796,yatak odasındaki ışıkları kapat,iot_hue_lightoff
+validation_4810,zaman dilimini değiştir,datetime_convert
+validation_4814,başka bir şehirde saat kaç,datetime_query
+validation_4822,gün batımı ne zaman,qa_factoid
+validation_4823,on günlük hava tahmini,weather_query
+validation_4827,ışıklar yeşile değiştirilebilir mi,iot_hue_lightchange
+validation_4835,bana hürriyet haberlerini göster,news_query
+validation_4836,hiç haber var mı,news_query
+validation_4840,mustafa sandal 'dan araba şarkısını çal,play_music
+validation_4850,beş dakika sonrasına alarm kur,alarm_set
+validation_4853,lütfen alarmımı kur,alarm_set
+validation_4867,pf chang's i ara ve egg foo young iste,takeaway_order
+validation_4872,anlık sıcaklık kaç derece,weather_query
+validation_4892,biraz müzik çal,play_music
+validation_4899,bu şarkı sözlerinden haberin var mı,music_query
+validation_4900,bunu kim söyledi,music_query
+validation_4908,bazı havalı fıkralar aç,general_joke
+validation_4911,bana fıkra anlat,general_joke
+validation_4939,ışıkları söndür,iot_hue_lightoff
+validation_4941,son güncel kasırga haberlerini ver bana,news_query
+validation_4942,bugünün borsa güncellemelerini gönder,qa_stock
+validation_4967,dün gece kazanan powerball numaraları nelerdi,news_query
+validation_4971,şebnem'in yatak zamanı alarmını kaldır,alarm_remove
+validation_4979,benimle daha sessiz konuş lütfen,audio_volume_down
+validation_5004,doğu zaman dilimine göre saat kaç,datetime_query
+validation_5015,lütfen bana eyalet teki seçim senaryosu hakkında en son haberleri söyleyin,news_query
+validation_5021,rb'u seviyorum,music_likeness
+validation_5025,bize kırmızı göster,iot_hue_lightchange
+validation_5028,nisanın yirmi üçü cumartesi mi,datetime_query
+validation_5034,bugün hangi gün,datetime_query
+validation_5035,memleket havası nasıl,weather_query
+validation_5057,bu playlist ten müzik aç,play_music
+validation_5060,yerel haberlerimden yeni haber geldiğinde söyle,news_query
+validation_5063,rengin opaklığını değiştir,iot_hue_lightchange
+validation_5064,rengi açıktan koyuya döndür,iot_hue_lightchange
+validation_5069,wemoyu aç,iot_wemo_on
+validation_5084,sabah altıya alarm kur,alarm_set
+validation_5094,burası karanlık,iot_hue_lighton
+validation_5099,olly alarmları iptal et,alarm_remove
+validation_5100,siri yoga alarmlarını iptal et,alarm_remove
+validation_5105,olly sesi aç,audio_volume_up
+validation_5107,karıştırma çalma listesini googleda ara,music_settings
+validation_5108,sonraki ölürüm sana 'yı çal,play_music
+validation_5113,sonraki gün hava nasıl olacak,weather_query
+validation_5126,u.m.d guam uyuşturucu kullanımının artışta olduğunu bildirdi,news_query
+validation_5142,bana bu hafta için hava tahminini söyler misin,weather_query
+validation_5150,kahve makinesini çalışacak şekilde ayarlar mısın,iot_coffee
+validation_5154,burası çok aydınlık bir ışığı kapatabilir misin,iot_hue_lightoff
+validation_5175,bu hafta hava nasıl olacak,weather_query
+validation_5180,lütfen bu şarkıyı benim çalma listesi favorilerime ekle,music_likeness
+validation_5181,yine bu şarkıyı çal lütfen,play_music
+validation_5182,perşembe rüzgarlı mı olacak,weather_query
+validation_5183,bir fıkra anlat,general_joke
+validation_5184,olly bana donald trump ile ilgili haberleri ver,news_query
+validation_5186,olly başkanlık seçimi hakkında mevcut haber var mı,news_query
+validation_5189,bugün benim buralarda havanın nasıl olma ihtimal i var,weather_query
+validation_5202,salondaki ışıkları kapat,iot_hue_lightoff
+validation_5216,beni en sonki haberlere götür,news_query
+validation_5232,cheteshwar pujara dün kaç koşu attı,news_query
+validation_5236,egzersiz çalma listemi çal,play_music
+validation_5242,banyodaki ışıkları kapat lütfen,iot_hue_lightoff
+validation_5249,olly bugün eldiven giymem gerekiyor mu,weather_query
+validation_5251,dışarı çıkarken şemsiye almam gerekli mi,weather_query
+validation_5267,en son eklenen çalma listesini çalmaya başla,play_music
+validation_5280,b. b. c. den mevcut haberleri göster,news_query
+validation_5282,fox t. v. haberleri göster,news_query
+validation_5290,dışarısı nasıl,weather_query
+validation_5322,bugün miami florida'da hava nasıl,weather_query
+validation_5336,bana ayarladığın alarm zamanlarını söyle,alarm_query
+validation_5342,wayne ilçe şerifleri için yerel haberleri verebilir misin,news_query
+validation_5352,benim çalma listemi çal,play_music
+validation_5359,doğu zaman dilimine çevir,datetime_convert
+validation_5362,gelecek hafta ayın yirmi dördü ne zamana geliyor,datetime_query
+validation_5372,itunesda yeni neler var,music_query
+validation_5376,lütfen bir ocak iki bin yirmi iki için hava durumunu göster bana,weather_query
+validation_5382,irlanda'da haberler nasıl,news_query
+validation_5386,çalan şarkı hangisi,music_query
+validation_5393,sesi aç,audio_volume_up
+validation_5404,mutfağı temizlemek için robot süpürgeyi getir,iot_cleaning
+validation_5408,bana cevapsız çınlama ile ilgili bilgileri ver,music_query
+validation_5436,akşam beş alarmından kurtul,alarm_remove
+validation_5449,türk halk müziği çal,play_music
+validation_5453,sabah saat ondan sonra monta ihtiyacım var mı yok mu,weather_query
+validation_5456,trt haberlerini okumak istiyorum,news_query
+validation_5461,bu gece eldiven getirmem gerekiyor mu,weather_query
+validation_5462,bugün cekete ihtiyacım var mı,weather_query
+validation_5471,olly ışıkların parlaklığını arttır,iot_hue_lightup
+validation_5476,ışıkların rengini değiştir,iot_hue_lightchange
+validation_5478,ışık rengini aktifleştir,iot_hue_lightchange
+validation_5479,farklı bir ışık rengini etkinleştir,iot_hue_lightchange
+validation_5494,kamuoyunun başkan trump'a bakışı hakkındaki son anket nedir,news_query
+validation_5516,bu müziği favori yap,music_likeness
+validation_5518,oda ışığını kapat,iot_hue_lightoff
+validation_5520,mayısın yirmi ikisi hangi gün,datetime_query
+validation_5526,aksi söyleyene kadar sessize ayarla,audio_volume_mute
+validation_5536,şu anki çalan şarkıyı tekrar oynat lütfen,music_settings
+validation_5541,lütfen bana hafta içi sabah alarm bilgisi ver,alarm_query
+validation_5546,fotoğraflar için ayşeye teşekkürler,general_quirky
+validation_5556,biraz eski okul rapi çal,play_music
+validation_5561,bana günün haberlerini oku,news_query
+validation_5565,bedri ile jale tekrar barıştı mı,news_query
+validation_5567,alarmı yirmi beş mayıs saat akşam beşe kur,alarm_set
+validation_5569,benim müziğimi aç lütfen,play_music
+validation_5581,asistan bütün kitaplığı karıştır,play_music
+validation_5596,en yakın altın kebap,takeaway_order
+validation_5604,mavi çalma listesini karıştır ve çal,play_music
+validation_5609,alarm ayarlarını bildir,alarm_query
+validation_5621,anlık sıcaklık,weather_query
+validation_5632,tarkanın tüm şarkılarını karıştır ve çal,play_music
+validation_5636,bu hafta sonu güneş kremine ihtiyacım olur mu,weather_query
+validation_5638,mağaza dan kar tuzu almam gerekiyor mu,weather_query
+validation_5651,wemo prizini aç,iot_wemo_on
+validation_5653,akıllı soketimi aç,iot_wemo_on
+validation_5655,bana bugün hangi gün olduğunu söyle,datetime_query
+validation_5666,anlık hava durumu ya meteoroloji genel müdürlüğü veya accuweather dan güncelleniyor her ikisi de benim sistemde zayıf,weather_query
+validation_5667,başlat'a dokunun ve ardından ayarları seçin,alarm_query
+validation_5672,ankara türkiye de saat kaç,datetime_query
+validation_5684,parti şarkıları oynat,play_music
+validation_5690,sezen aksu,play_music
+validation_5696,ev temizliği başlat,iot_cleaning
+validation_5699,işe giderken ceket giymeli miyim,weather_query
+validation_5726,daha yüksek sesle konuşur musun,audio_volume_up
+validation_5728,odadaki her ışığın şiddetini arttır,iot_hue_lightup
+validation_5735,bana bir ajda pekkan şarkısı çal yine,play_music
+validation_5741,orevana ses kaydedicisi bana şarkı kaydetmek için sistem sayfasını bul,play_music
+validation_5743,iklim,weather_query
+validation_5744,doğum günüm gelecek yıl hangi güne denk geliyor,datetime_query
+validation_5746,on ikisi hangi gün,datetime_query
+validation_5755,ses açık,audio_volume_up
+validation_5763,sanatçı çal,play_music
+validation_5770,hosta restoran paket servis yapıyor mu,takeaway_query
+validation_5782,gün batımından sonra sis olacak mı,weather_query
+validation_5788,dışarısı soğuk,weather_query
+validation_5792,çalar saat,datetime_query
+validation_5793,bu akşam saat beşe alarm kur etiket taksi,alarm_set
+validation_5816,memlekette hava durumu,weather_query
+validation_5824,bu şarkıdan sonra aynı albümden dördüncü şarkıyı çal,play_music
+validation_5832,alexa classic rock aç,play_music
+validation_5854,robot süpürgeyi etkinleştir,iot_cleaning
+validation_5862,bu aydın için en sıcak gün mü,weather_query
+validation_5867,alarm saatlerini bana söyle,alarm_query
+validation_5882,belli bir kelimenin anlamı,general_quirky
+validation_5884,müzik dinlet,play_music
+validation_5937,bana bir akşam yağmurluğu lazım,weather_query
+validation_5943,uluslar arası ticaret ve iş piyasası,news_query
+validation_5957,lütfen bir süre kendini sessize alır mısın,audio_volume_mute
+validation_5968,yemek sipariş istiyorum,takeaway_order
+validation_5982,benim için kaça alarm kurdun,alarm_query
+validation_5989,şimdi kahve istiyorum,iot_coffee
+validation_5990,sabah kahvemi hazırla,iot_coffee
+validation_6001,kahve zamanı,iot_coffee
+validation_6008,tadım pizza daki siparişim hazır mı,takeaway_query
+validation_6009,çin yemeği mi ne zaman alabilirim,takeaway_query
+validation_6035,saati aç,alarm_set
+validation_6044,bir sonraki seçili şarkı,play_music
+validation_6052,alexa ışık parlaklık arttır aşağıda görmek zor,iot_hue_lightup
+validation_6071,siparişim şimdi almaya hazır mı,takeaway_query
+validation_6079,alarm,alarm_set
+validation_6089,bu öğleden sonra yanıma şemsiye almalı mıyım,weather_query
+validation_6096,mor ve ötesi den şarkı çal,play_music
+validation_6104,bugün mersin pozcu'da yağmur yağacak mı,weather_query
+validation_6105,hey olly bodrum muğla'da hava nasıl,weather_query
+validation_6107,can bonomo 'dan ben yağmurum 'u çal,play_music
+validation_6111,hey olly çin yemeği dükkanından iki tavuk kanadı ve patates kızartması sipariş et,takeaway_order
+validation_6115,hey olly ekstra peynirli pizza iste,takeaway_order
+validation_6120,hey olly antakya hatayda saat kaç,datetime_query
+validation_6131,benim yeni çalma listemden bir şeyler çal,play_music
+validation_6132,olly en güncel çalma listemden bana herhangi bir şey çal,play_music
+validation_6135,şu an çalmakta olan şarkı ile ilgili bilgi ver,music_query
+validation_6136,benim için komik ol,general_joke
+validation_6140,olly eldivenlerimi giymeli mi giymemeli miyim,weather_query
+validation_6144,önümüzdeki ayın hava durumunu söyle,weather_query
+validation_6158,elektrik süpürgesini aç,iot_cleaning
+validation_6164,bugün bir ara üstüme bir kat daha giymem gerekecek mi,weather_query
+validation_6169,bu haftanın hava raporunu bak,weather_query
+validation_6170,bana bir haftalık hava tahmini göster,weather_query
+validation_6176,buradan teslimat alabiliyor muyum,takeaway_query
+validation_6183,bugün metro çok yoğundu,general_quirky
+validation_6187,bana günümden bahset,general_quirky
+validation_6188,ayşe dünyanda tuhaf bir şey fark ettin mi,general_quirky
+validation_6193,bugün ne olduğunu duymak ister misin,general_quirky
+validation_6198,beni nasıl tanıyorsun,general_quirky
+validation_6209,şehir merkezinde açılan bu yeni restoran da bir akşam yemeği yemek harika olurdu,general_quirky
+validation_6236,olly nasıl gidiyor,general_quirky
+validation_6240,bugün ödüller aldım olly,general_quirky
+validation_6246,bugün bir sürü toplantım vardı,general_quirky
+validation_6249,nerelisin,general_quirky
+validation_6259,hava bugün güneşli,general_quirky
+validation_6262,hey google bir milyon dolar piyango kazandım,general_quirky
+validation_6265,bana bugünün önemli haberlerini söyle,news_query
+validation_6271,bugün gün nasıl,general_quirky
+validation_6303,sepet sepet yumurta sakın beni unutma,general_quirky
+validation_6314,neler oluyor,general_quirky
+validation_6317,bugün haberlerde ilginç herhangi bir şey var mı,news_query
+validation_6356,cumartesi günü bar daveti aldım,general_quirky
+validation_6361,bana güzel bir alkollü içecek söyle,general_quirky
+validation_6364,bana türkiye hakkında bir şeyler söyle,general_quirky
+validation_6367,spor,general_quirky
+validation_6381,hey yakında çıkacak güzel filmler hangileri,general_quirky
+validation_6389,kişisel verilerimle ne yapıyorsun,general_quirky
+validation_6404,not almasını istediğimde,general_quirky
+validation_6414,haftalık planım,calendar_query
+validation_6420,tırı vırı,general_quirky
+validation_6422,wikipedia konuları,general_quirky
+validation_6425,naber,general_quirky
+validation_6452,en hipoalerjenik olan köpek ırkları,general_quirky
+validation_6482,olly bugün bir enkaza girdim,general_quirky
+validation_6483,bugün boynere gittim,general_quirky
+validation_6490,kinayeli espriler,general_joke
+validation_6493,eğlence haberleri,news_query
+validation_6499,cep telefonu,general_quirky
+validation_6502,yağmurda sırılsıklam oldum,general_quirky
+validation_6513,moda,general_quirky
+validation_6520,program,calendar_query
+validation_6522,bana cevaplar bul,general_quirky
+validation_6540,bugünün kaçamak günü olarak işaretlenmesi gerekiyor,calendar_set
+validation_6548,bugün yorucu bir gündü,general_quirky
+validation_6558,kız arkadaşımı beğendin mi,general_quirky
+validation_6570,bana hadiseden bahset,general_quirky
+validation_6571,istanbul'da neler oluyor,recommendation_events
+validation_6595,bu defa ne yaptım,general_quirky
+validation_6597,günün nasıldı,general_quirky
+validation_6599,kozmoz,general_quirky
+validation_6603,apartmanda ne zaman ısıtma seviyesi,general_quirky
+validation_6607,espriler,general_joke
+validation_6613,pişirmek,cooking_query
+validation_6628,tahmini kurlar,general_quirky
+validation_6638,arabalar,general_quirky
+validation_6640,çok yoğun,general_quirky
+validation_6642,google arama motoru ile ilgili güncel tavsiyeler,general_quirky
+validation_6648,günün şakası,general_joke
+validation_6655,süpermarkette gerekli malzemeler,general_quirky
+validation_6673,nasıl gidiyor,general_quirky
+validation_6675,üç şey hakkında konuşabilseydin bunlar ne olurdu,general_quirky
+validation_6677,uzay araştırması,general_quirky
+validation_6692,kitaplar,general_quirky
+validation_6699,ünlüler hakkında dedikodu yapmak,general_quirky
+validation_6723,olly haftanın geri kalanı için gündemim ne,calendar_query
+validation_6734,günümü toplantılardan temizle,calendar_remove
+validation_6741,lütfen takvimime sabah ona günlük kalkışımı ekler misin,calendar_set
+validation_6751,bir sonraki toplantım ne zaman,calendar_query
+validation_6760,öğleden sonra beşteki günlük telefon görüşmemi iptal et,calendar_remove
+validation_6771,çiğdem ile bir toplantı ayarla,calendar_set
+validation_6775,o ne zaman,general_quirky
+validation_6778,bugün herhangi bir etkinliğim var mı,calendar_query
+validation_6779,yarın için herhangi bir rezervasyonum var mı,calendar_query
+validation_6792,bana etkinliklerimden bahset,calendar_query
+validation_6808,takvimimdeki bütün etkinlikleri kaldır,calendar_remove
+validation_6821,olly bana maçka parkındaki pikniği hatırlat,calendar_set
+validation_6823,olly bu hafta sonu açık hava filmine gitmek istiyorum bana hatırlat,calendar_set
+validation_6827,yarın akşam dokuzda oğuz ile görüşme ekledin mi,calendar_query
+validation_6831,önümüzdeki beş gün tüm etkinlikleri sil,calendar_remove
+validation_6841,yarın akşam dokuzda hiç toplantım var mı,calendar_query
+validation_6858,takvimde şu kişilerle bu etkinliği oluştur,calendar_set
+validation_6873,ziyaret ettiğim son etkinliği silebilir misin,calendar_remove
+validation_6875,takvimimde bugün için yaklaşan bir etkinliğim var mı,calendar_query
+validation_6881,takvimimdeki bir sonraki randevu ne zaman,calendar_query
+validation_6883,yarın öğleden sonra ikideki doğum günü partisini sil,calendar_remove
+validation_6898,takvimimdeki tüm etkinlikleri silebilir misin,calendar_remove
+validation_6905,burası çok ağır,general_quirky
+validation_6908,her gün sabah dokuzda bir hatırlatmaya ihtiyacım var,calendar_set
+validation_6912,bugün toplantıda kimin olmasını beklemeliyim,calendar_query
+validation_6914,her pazartesi takvimime pazartesi toplantısı koy,calendar_set
+validation_6920,altı mart için öğleden önce on birde dernek toplantısı olduğuna dair bir bildirim ayarla,calendar_set
+validation_6925,yarın akşam için herhangi bir program var mı,calendar_query
+validation_6927,tüm olayları ve bilgileri sil,calendar_remove
+validation_6929,bütün etkinlikler ve programları kaldır,calendar_remove
+validation_6932,benim yarınki etkinlik programım nedir,calendar_query
+validation_6939,bana yarın sabah ondaki toplantımı hatırlat,calendar_set
+validation_6948,bu hafta kaç tane toplantım var,calendar_query
+validation_6952,takvimi tamamen sil,calendar_remove
+validation_6963,lütfen yarın sabah yapacağım toplantıdan bir saat önce bana hatırlat,calendar_set
+validation_6985,yarın öğleden sonraki program ne,calendar_query
+validation_6990,yaklaşan etkinlikler,calendar_query
+validation_6991,en sonki etkinlikler,calendar_query
+validation_7007,muzaffer için yarına bir randevu ayarla,calendar_set
+validation_7016,takvimimde yaklaşan etkinlikler var mı,calendar_query
+validation_7034,gelecek ay tatil için bir hatırlatıcı oluştur,calendar_set
+validation_7035,bu ay için takvimi temizle,calendar_remove
+validation_7043,iki saat sonraya alarm kur lütfen,alarm_set
+validation_7052,bu cumartesi öğleden sonra iki ile akşam dört arasında bir şeyim var mı,calendar_query
+validation_7064,lütfen günün geri kalanı için tüm takvim etkinliklerimi sil,calendar_remove
+validation_7065,bugün benim takvim imde hangi etkinlikler var,calendar_query
+validation_7066,takvim etkinliğim nedir,calendar_query
+validation_7070,bugün hiç hatırlatıcım var mı,calendar_query
+validation_7086,bugün akşamki toplantıyı kaldır,calendar_remove
+validation_7101,on ikisi sabahı doktor randevumu hatırlat,calendar_set
+validation_7104,cumartesi sabahı mete yıldırım ve nihat ile brunch için bir takvim girişi yap,calendar_set
+validation_7108,bugün akşam altıda nermin ile buluşacağımı hatırlat,calendar_set
+validation_7112,haftaya benim patronumla olan toplantı ne zaman,calendar_query
+validation_7131,ayın onunda olacak düğünü takvimimden sil,calendar_remove
+validation_7134,etkinliklerde sırada ne var,calendar_query
+validation_7136,yarın randevum var hatırlat,calendar_set
+validation_7164,öğleden sonra dört,calendar_set
+validation_7169,olly her perşembe öğleden sonra iki için terapist ime gideceğim,calendar_set
+validation_7174,iptal et,calendar_remove
+validation_7184,cumartesi akşam onda seherin doğum gününe gitmek istiyorum,calendar_set
+validation_7201,gelecek haftaki planım ne,calendar_query
+validation_7223,bana arkadaşım ahmet'in resmen işe başlama tarihini söyle,calendar_query
+validation_7229,lütfen benim takvimimde iki nisan'a türkiye'de tatil ekle,calendar_set
+validation_7239,akşam sekizde ilaç almam gerektiğini hatırlat,calendar_set
+validation_7244,maç kaçta başlayacak,calendar_query
+validation_7255,ben yarın için iptal etmem gereken ne planladım,calendar_remove
+validation_7260,hatırlatıcıyı yarın öğleden sonra üçteki toplantıya ayarla,calendar_set
+validation_7279,bana gelecek pazartesi kuru temizlemeden kıyafetleri almam gerektiğini hatırlat,calendar_set
+validation_7300,yarın babamı ziyaret etmem gerektiğini hatırlat,calendar_set
+validation_7305,takvime bu öğleden sonra için bir birleşme etkinliği ekle,calendar_set
+validation_7309,bugünkü ilk randevum ne,calendar_query
+validation_7310,bugün programımda ne var,calendar_query
+validation_7312,bana yarın öğle yemeğinde ali ile buluşmayı hatırlat,calendar_set
+validation_7317,bu etkinlik için ablamın evinin yerini ayarlayabilir misin,calendar_set
+validation_7341,bir sonraki etkinliği takvimden kaldır,calendar_remove
+validation_7345,takvimime on iki temmuz yasin doğum günü ekle,calendar_set
+validation_7351,takvime dokuz ağustos akşamı saat sekizde frank ile akşam yemeği yiyeceğimizi yaz,calendar_set
+validation_7357,mart ayında takvimimdeki etkinliklerin listesi nelerdir,calendar_query
+validation_7373,düğün ne zaman planlanıyor,calendar_query
+validation_7374,mart ayında hangi toplantılar mevcut,calendar_query
+validation_7381,lütfen iki bin on yedi martının yirmi ikisinde bulunan üçüncü etkinliği kontrol et,calendar_query
+validation_7401,yarın onunla sevgililer günü ekle,calendar_set
+validation_7402,önümüzdeki ay için annemle doğum günü ekle,calendar_set
+validation_7421,arkadaşınla bir toplantı oluştur,calendar_set
+validation_7424,toplantıdan önce partiye katıl,calendar_set
+validation_7445,lütfen yalnızca bu kişilerle bir etkinlik oluştur,calendar_set
+validation_7458,beni öğlen on iki de havaalanından almayı unutma öğleden sonra üçte bir toplantım var,calendar_set
+validation_7470,ercüment ile olan toplantıyı on marta ayarla,calendar_set
+validation_7474,yarın akşam yedide oyuncularla benim aramda bir toplantı ayarlamayı unutma,calendar_set
+validation_7486,mevcut uyarılarım neler,calendar_query
+validation_7495,bana yarınki mülakatı hatırlat,calendar_set
+validation_7505,yaklaşan etkinlikler,calendar_query
+validation_7516,etkinliği tekrar eden olarak ayarla,calendar_set
+validation_7517,salıya bir toplantı ayarla,calendar_set
+validation_7523,dün yapılan toplantıda neleri not aldık,calendar_query
+validation_7530,lütfen bir sonraki toplantımı ekle,calendar_set
+validation_7541,bu öğe için yarın için hatırlatıcı ayarla,calendar_set
+validation_7555,toplantı için kişi a yı ara,calendar_set
+validation_7571,fatura döngüsü ne zaman,calendar_query
+validation_7595,çerezler için beş dakikalık bir zamanlayıcı ayarlayın,calendar_set
+validation_7617,hokey maçı cuma günü ne zaman başlıyor,calendar_query
+validation_7620,lütfen tüm takvim etkinliklerimi sil,calendar_remove
+validation_7627,bana yarın sabah pizza yapmam gerektiğini hatırlat,calendar_set
+validation_7631,her cuma öğle namazı için onikiye ayarla,calendar_set
+validation_7646,bekleyen bir hatırlatıcım var mı,calendar_query
+validation_7653,bana erkek kardeşimin yirmi nisandaki doğum gününü hatırlatmayı unutma,calendar_set
+validation_7665,mike jim ve bob ile bir öğle yemeği randevusu eklemek istiyorum,calendar_set
+validation_7675,bana bugün sabah dörtte yaklaşan toplantıyı hatırlat,calendar_set
+validation_7676,yaklaşan toplantıyı listele,calendar_set
+validation_7682,evan parker ile yapacağım tüm hafta sonu etkinliklerimi bul ve sil,calendar_remove
+validation_7684,bu etkinliği takvimime not düş,calendar_set
+validation_7688,bekleyen herhangi bir hatırlatıcım var mı,calendar_query
+validation_7699,bunu bana mutlaka hatırlat,calendar_set
+validation_7703,hey olly lütfen yarın sabah ondaki toplantı için bir hatırlatıcı ayarla,calendar_set
+validation_7720,lütfen bana saklı anımsatıcıları bildir,calendar_query
+validation_7723,bu hafta olan toplantımı söyle bana,calendar_query
+validation_7727,pazartesi bir doğum günüm var etkinliği ayarla,calendar_set
+validation_7729,on beşinde bir bilet almam lazım,calendar_set
+validation_7731,akşam için bir etkinlik ayarla,calendar_set
+validation_7732,her üç temmuza bob'un doğum gününü ayarla,calendar_set
+validation_7734,bana her cuma mağazaya gitmeyi hatırlat,calendar_set
+validation_7738,cumartesi programımdan market alışverişini sil,calendar_remove
+validation_7747,takvimimdeki tüm verileri kaldır,calendar_remove
+validation_7753,pazartesi günü ne yapmalıyım,calendar_query
+validation_7755,takvimimde bir etkinliği tekrarla,calendar_set
+validation_7766,o ay için takvimimi temizlemenin ve ilerlemenin yolları var mı,calendar_remove
+validation_7769,dört şubat öğleden sonra ikiye atatürk parkında antreman ekle,calendar_set
+validation_7780,bana selinin doğum gününü hatırlat,calendar_set
+validation_7782,bugünün programı nasıl,calendar_query
+validation_7801,katılım için bir not ekle,calendar_set
+validation_7804,her gün sabah sekizde iş konularım için yinelenen bir anımsatıcı yap,calendar_set
+validation_7830,programımı temizle,calendar_remove
+validation_7840,bugün sabah sekiz ile akşam beş arasında olmam gereken bir yer var mı,calendar_query
+validation_7846,bu haftanın hatırlatıcıları neler,calendar_query
+validation_7852,bu gece akşam beşe beyzbol antremanı etkinliği ekle,calendar_set
+validation_7867,yarın benim sabahım nasıl görünüyor,calendar_query
+validation_7871,bu cuma toplantıya kimler katılıyor,calendar_query
+validation_7877,ikisi ile on beşi arasında meler oldu,news_query
+validation_7880,bana bugün ile yirmi biri arasındaki etkinlikleri söyle,calendar_query
+validation_7893,lütfen her otuz dakikada bir seçimle ilgili bir güncelleme verin,calendar_set
+validation_7907,bugün hiç randevum var mı,calendar_query
+validation_7920,takvimi aç tüm etkinlikleri kaldır,calendar_remove
+validation_7930,cuma günü benim gazideki biyoloji testimi hatırlat,calendar_set
+validation_7945,yirmi kasımda ne var,calendar_query
+validation_7947,gelecek haftaki irem derici konseri için program nedir,calendar_query
+validation_7968,show ile ilgili neler bilmem gerekiyor,calendar_query
+validation_7969,bu akşam tiyatroda kim ve neden var,recommendation_events
+validation_7977,bugün kurulmuş herhangi bir hatırlatıcım var mı,calendar_query
+validation_7999,yedi mart için düzenlenen veli toplantısını kaldır,calendar_remove
+validation_8014,benim takvim imde bugün için benim bir toplantı m var mı,calendar_query
+validation_8039,on dakika içinde işe gitmem için bir anımsatıcı kut lütfen,calendar_set
+validation_8046,gelecek hafta kaç toplantım var,calendar_query
+validation_8047,on dört şubat için restoranda akşam yemeği rezervasyonu yap,calendar_set
+validation_8057,bu hafta sonu ne oluyor,calendar_query
+validation_8059,bu hafta çöp toplama haftası mı,calendar_query
+validation_8061,akşam yemeği partisi bu gece saat kaçta başlıyor,calendar_query
+validation_8063,bir sonraki hatırlatıcım ne zaman,calendar_query
+validation_8068,bana yirmi iki mart'taki turnuva detaylarını anlat,calendar_query
+validation_8069,yarın öğlen istanbul beşiktaşda madoda öğle yemeği ayarla,calendar_set
+validation_8072,cuma günü bir randevum var mı,calendar_query
+validation_8078,öğleden sonra bir de kuaför den köpeğimi almak için bir anımsatıcı gönder,calendar_set
+validation_8089,benim toplantı ne zaman,calendar_set
+validation_8101,olly benim randevularımın saatini değiştirmek için email gönder,email_sendemail
+validation_8122,her cuma öğle yemeği etkinliğini yineleye değiştir,calendar_set
+validation_8127,takvimimdeki toplantıyı güncelle ve toplantıyı yansıt,calendar_set
+validation_8132,yarın trenler kaçta hareket ediyorlar,calendar_query
+validation_8133,cemi almak için öğleden sonra üçe hatırlatma koy,calendar_set
+validation_8146,benim on dördündeki toplantımı iptal et,calendar_remove
+validation_8152,bana salı gecesi konser hakkında bilgi ver,calendar_query
+validation_8160,pelinin emekliliği için buluşma olduğu konusunda hatırlatma lazım salı günü öğleden sonra saat üçe hatırlatıcı kur,calendar_set
+validation_8192,o etkinlikte neler oluyor,recommendation_events
+validation_8207,bu sabah on ile on iki arasında ne işim var,calendar_query
+validation_8208,john ile yapacağım akşamki toplantının saati nedir,calendar_query
+validation_8253,her sabah saat beşte uyanmam gereken bir hatırlatıcı ayarla,alarm_set
+validation_8258,istiklal caddesindeki konser hakkında daha fazla bilgi,calendar_query
+validation_8263,olly bu gece yarınki toplantıyı hatırlat,calendar_set
+validation_8270,çarşamba günü toplantı duyurusu,calendar_set
+validation_8272,yaklaşan toplantımı takvimime ekle,calendar_set
+validation_8282,lütfen takvimimi tamamen temizle,calendar_remove
+validation_8287,bu gece ozan ile yapacağım toplantıyı sil,calendar_remove
+validation_8311,çarşambaları öğleden sonra iki için bir hatırlatıcı ayarla,calendar_set
+validation_8315,ayşenin doğum günü martın birinde olduğu doğrumu,calendar_query
+validation_8323,yarınki toplantıyı takvimime ekledin mi,calendar_query
+validation_8325,bu hafta her gün için öğle yemeği toplantıları ekle,calendar_set
+validation_8329,cuma günü öğleden sonra üçteki toplantı için bir hatırlatıcı ayarla,calendar_set
+validation_8333,her şeyi takvimden kaldır,calendar_remove
+validation_8372,selam siri takvimimin yarın tamamen temizlendiğinden emin ol,calendar_remove
+validation_8373,iki saat içinde yeni toplantı bildirimi,calendar_set
+validation_8377,bana takvimi hatırlat,calendar_set
+validation_8384,bu sabah bekleyen randevu var mı,calendar_query
+validation_8385,bu hafta maaş haftası mı,calendar_query
+validation_8417,takvimimdeki tüm randevuları iptal et,calendar_remove
+validation_8418,hangi hatırlatmaları ayarlamalıyım,calendar_query
+validation_8425,bugün sabah altı kırk beş haberlerinde ne var,calendar_query
+validation_8434,takvimimdeki öğlen birdeki etkinliğimi kaldır,calendar_remove
+validation_8446,bana bugünden itibaren bir hafta sonra saat beşte kütüphanede olmam gerektiğini hatırlat,calendar_set
+validation_8447,gelecek cumartesi saat beşte kütüphaneye gitmek için bir hatırlatıcı ayarla,calendar_set
+validation_8451,bana yaklaşan milli bayramları hatırlat,calendar_set
+validation_8463,bugün öğleden sonra birdeki etkinliği takvimimden kaldır,calendar_remove
+validation_8479,akşam beşte ki toplantım için hatırlatma ayarla,calendar_set
+validation_8487,lütfen çarşamba sabah dokuzda doktor mahmut ofisinde randevusunu ekle,calendar_set
+validation_8491,bu akşamki futbol maçında önemli yerler nelerdi,calendar_query
+validation_8493,bana bugün programımda ne olduğunu söyle,calendar_query
+validation_8510,tarkan izmir'e ne zaman geliyor,calendar_query
+validation_8522,takvimime bir şeyler eklemek istiyorum,calendar_set
+validation_8528,etkinliği takvimden temizle ve yenile,calendar_remove
+validation_8543,gelecek etkinliklerim neler,calendar_query
+validation_8548,takvimdeki son etkinliği sil,calendar_remove
+validation_8549,lütfen takvimdeki bir sonraki etkinliği iptal edin,calendar_remove
+validation_8578,bugün sekiz ile on arasında hangi görüşmeler var,calendar_query
+validation_8592,yarın öğleden sonra iki de bana hatırlat,calendar_set
+validation_8594,bu cumartesi cenkin evindeki havuz partisi için takvimimde bir etkinlik ayarla,calendar_set
+validation_8602,bir ocak için planlanmış etkinliği adresi nedir,calendar_query
+validation_8606,yarın ayşe ile buluşmak istiyorum,calendar_set
+validation_8609,elif ile salı günü olan toplantımı iptal et ve toplantıyı perşembeye al,calendar_set
+validation_8612,takvimimden perşembe günündeki öğle yemeğini kaldır,calendar_remove
+validation_8619,internet faturamı ödememi hatırlatmak için her ayın on beşinde bir etkinlik ayarla,calendar_set
+validation_8622,takvimime aşağıdaki tarih ve saati ekle,calendar_set
+validation_8626,etkinlik ne zaman,calendar_query
+validation_8655,goshen new york 'ta beş mayısta öğleden sonra üçten başlayarak dan'in mezuniyeti için bir etkinlik ekle,calendar_set
+validation_8668,geçen sene kaç saatim toplantılarda geçti,calendar_query
+validation_8677,toplantıyı sil,calendar_remove
+validation_8697,ali ile yirmi bir mart onda bir toplantım var,calendar_set
+validation_8699,toplantı için hazırlanmam gerek ti,calendar_query
+validation_8707,yaklaşan etkinliklerimi göster,calendar_query
+validation_8714,bir sonraki etkinliği takvimden sil,calendar_remove
+validation_8723,takvim benim bir kasım iki bin yirmi birde boş olduğumu söylüyor mu,calendar_query
+validation_8729,haftalık randevu anımsatıcısı oluştur,calendar_set
+validation_8749,bugünden iki gün sonrasını tatilim olarak bayrakla,calendar_set
+validation_8751,salı öğle toplantısı,calendar_set
+validation_8752,on yedi mart için herhangi bir planım var mı,calendar_query
+validation_8753,olly doktor randevumu cuma günü öğleden sonra ikiye ayarla,calendar_set
+validation_8755,takvimime akşam yemeği rezervasyonlarını ekleyebilir misin,calendar_set
+validation_8778,hüseyinin nikahı için takvim bilgisi oluştur,calendar_set
+validation_8783,bugün hiç takvim etkinliklerim var mı,calendar_query
+validation_8786,benim lokasyonumda tatil araştır,recommendation_events
+validation_8788,belirli tarihlerde son günlerdeki olayları aramak,recommendation_events
+validation_8800,listemde herhangi bir hatırlatıcı var mı,calendar_query
+validation_8802,lütfen bana hatırlat,calendar_set
+validation_8803,lütfen alarm kur,alarm_set
+validation_8808,pazartesi günü toplantılar hakkında herhangi bir anımsatmaya ihtiyacım var mı,calendar_set
+validation_8829,takvim etkinliği yanlış mı,calendar_query
+validation_8834,haftanın geri kalanı için tüm toplantılarımı iptal et,calendar_remove
+validation_8842,iki mayıs ı mervenin doğum günü olarak her sene yinelenen takvime ekle,calendar_set
+validation_8847,yağmurluğumu almamı hatırlatmanı istiyorum çünkü yağmur yağabilir,calendar_set
+validation_8848,lütfen bana şemsiyemi almamı söyle çünkü bugün çok sıcak olacak,calendar_set
+validation_8859,on dört haziran iki bin on yedi için programım nedir,calendar_query
+validation_8863,lütfen pazar günü için tüm anımsatmaları sil,calendar_remove
+validation_8873,perşembe günü uludağ kebapda akşam yemeğini hatırla,calendar_set
+validation_8890,hatırlatıcıyı ayarla,calendar_set
+validation_8895,bu insanlarla takvim etkinliği,calendar_set
+validation_8896,bugünkü programımı temizle,calendar_remove
+validation_8899,detaylar,calendar_query
+validation_8903,son etkinliklerden bahset,calendar_query
+validation_8928,toplantılar ne zaman,calendar_query
+validation_8933,parti ne zaman için programlanmış,calendar_query
+validation_8934,sonraki bir hafta olacak tüm etkinlikler ile ilgili beni bilgilendir,calendar_set
+validation_8938,cemal evlilik yıl dönümü,calendar_set
+validation_8941,bu ay tatil ne zaman,calendar_query
+validation_8953,salı günkü toplantı ile ilgili bilgilendir,calendar_set
+validation_8959,bana akşam programını hatırlatmanı istiyorum,calendar_set
+validation_8984,takvimden orçunun doğum gününü sil,calendar_remove
+validation_9002,tamam google departman başkan yardımcısı ile yirmi bir mart iki bin on yedide bir toplantı ayarla,calendar_set
+validation_9004,perşembe günü finansal i̇şler müdürü ile bir toplantıya ihtiyacım var,calendar_set
+validation_9008,takvimimden doğum günü etkinliğini kaldır,calendar_remove
+validation_9013,bana beş nisanda patronla bir toplantı olduğunu hatırlat,calendar_set
+validation_9023,bu perşembe vize başvurusu için bir hatırlatma oluştur,calendar_set
+validation_9040,takvimde üç temmuzu boş bırak,calendar_remove
+validation_9049,salı akşam dörde alarm kur,alarm_set
+validation_9051,salı günü ahmet'in düğünü için bir etkinlik hatırlatıcı oluştur,calendar_set
+validation_9065,takvime yinelenen bir etkinlik koy,calendar_set
+validation_9067,bu hafta sonu meşgul müyüm,calendar_query
+validation_9069,olly haftaya randevum var mı,calendar_query
+validation_9082,etkinlikten sonraki günü sil,calendar_remove
+validation_9097,sıfırlanması gereken etkinlikleri hatırlat,calendar_set
+validation_9123,kız kardeşimin ziyaretini aile takvimime ekle,calendar_set
+validation_9127,kongre merkezi nerede,qa_factoid
+validation_9136,cuma günü herhangi bir toplantı,calendar_query
+validation_9144,bana cumartesi günü saat on ikideki randevumu hatırlat,calendar_set
+validation_9164,olly bu ay hiç takvim etkinliğim var mı,calendar_query
+validation_9171,olly önümüzdeki cumartesi sabah on için takvimde bir kayıt oluştur,calendar_set
+validation_9179,bana ocak ayının yirmi ikisindeki toplantıyı hatırlat,calendar_set
+validation_9189,bir saat içerisindeki toplantıyı bana hatırlat,calendar_set
+validation_9190,bana bir saat içinde toplantımı hatırlat,calendar_set
+validation_9208,biraz radyo çal,play_radio
+validation_9211,vitrin radyoyu aç,play_radio
+validation_9214,pandora yı aç rock kanalı çal,play_radio
+validation_9215,iheartradio rov rock aç,play_radio
+validation_9228,güzel fıkralar için bir radyo kanalı aç,play_radio
+validation_9249,radyoyu başlat,play_radio
+validation_9253,alemfm nokta com,play_radio
+validation_9256,radyo aç,play_radio
+validation_9280,radyo kanalını aç lütfen,play_radio
+validation_9281,bu radyo kanalını dinlemek istiyorum,play_radio
+validation_9287,radyo aç,play_radio
+validation_9299,kral f. m. radyo kanalını başlatabilir misin,play_radio
+validation_9310,tunes çal,play_radio
+validation_9325,frekans dokuz yüz doksan yedi aç,play_radio
+validation_9340,kanal dokuz yüz elli bir'i aç,play_radio
+validation_9343,lütfen radyo çal,play_radio
+validation_9355,radyo açık,play_radio
+validation_9369,benim favori radyo kanalıma git,play_radio
+validation_9371,beni gülümsetecek bir şarkı çal,play_music
+validation_9375,number one turk çal,play_radio
+validation_9382,a. t. v. radyo 'yu aç,play_radio
+validation_9383,radyo d çal,play_radio
+validation_9391,benim fm radyomu aç ve radyo d çal,play_radio
+validation_9425,olly rnb çalan istasyon dinlemek istiyorum,play_radio
+validation_9428,radyoda futbol maçı çal,play_radio
+validation_9432,spor podcastlerimin kaçının henüz dinlemediğim yeni bölümleri var,play_radio
+validation_9442,pandorayı aç ve top hitleri çal,play_radio
+validation_9447,lütfen pandora'da popüler müzik çal,play_radio
+validation_9453,benim için radyo d çal,play_radio
+validation_9454,bana trt fm 'den biraz radyo müziği çal,play_radio
+validation_9459,en iyi amerikan folk müziği aç lütfen,play_music
+validation_9489,radyoda müzik programları aç,play_radio
+validation_9492,güncel çalma listesini çal,play_music
+validation_9500,sirius 'da sezen aksu'nun bir parçasını bul,play_radio
+validation_9512,radyo d kanalını çal the buzz,play_radio
+validation_9518,f. m. de haberleri çal,play_radio
+validation_9521,geveze 'li fularsız entellik de sezen aksu lu bölümü aç,play_radio
+validation_9534,doksan üç nokta beş f.m. çal,play_radio
+validation_9580,ntv radyo 'yu aç,play_radio
+validation_9589,ok google hasan dinç 'i başlatabilir misin,play_radio
+validation_9593,akşam dokuzda benim favori istasyonumu çal,play_radio
+validation_9599,power fm,play_radio
+validation_9606,bu program için gerekli podcastleri çal,play_radio
+validation_9612,bu sabah hangi istasyonlar iyi müzik çalıyor,play_radio
+validation_9614,radyo d 'ye bağlan,play_radio
+validation_9615,bir country station aç,play_radio
+validation_9633,radyo programı nihat ve sivrisinek'i aç,play_radio
+validation_9642,a. t. v. radyo çal,play_radio
+validation_9660,bu programı aç,play_radio
+validation_9673,harry potter'ın benim favori sesli kitabımı çalar mısın,play_audiobook
+validation_9677,burak soyer sesli kitabını açabilir misin,play_audiobook
+validation_9688,unutkan aşk bölüm yediyi başlat,play_audiobook
+validation_9692,osmanlıyı yeniden keşfetmek sesli kitabına devam et,play_audiobook
+validation_9709,sesi durdurur musun,play_audiobook
+validation_9712,benim sesli kitabımı çalmaya devam et,play_audiobook
+validation_9725,sesli kitabı durdur,play_audiobook
+validation_9733,vatan yahut silistre yi kaldığım yerden aç,play_audiobook
+validation_9734,can sesli kitabını başlat,play_audiobook
+validation_9736,en son eklenen sesli kitap ı çal,play_audiobook
+validation_9743,audio çal,play_audiobook
+validation_9756,en son ara verdiğimiz yerden benim sesli kitap a devam et,play_audiobook
+validation_9765,en son çaldığın sesli kitap la devam et,play_audiobook
+validation_9771,son zamanlarda durdurulmuş audio yu çal,play_audiobook
+validation_9775,sesli kitabıma benim başladığım son bölümün başından devam et,play_audiobook
+validation_9778,kiralık konak çal,play_audiobook
+validation_9783,beş dakika mola verelim,play_audiobook
+validation_9787,kitap okumaya başla,play_audiobook
+validation_9798,benim için kuran a devam et,play_audiobook
+validation_9811,mai ve siyah sesli kitabını aç ve en son çalınan yerden çal,play_audiobook
+validation_9816,bu playbacki sesli kitapta ara ve benim için çal,play_audiobook
+validation_9817,bu sesli kitabı kaldığı yerden devam ettir,play_audiobook
+validation_9822,downpourdan kara kitabı dinle,play_audiobook
+validation_9831,bölüm dörtten kuran okumaya başla,play_audiobook
+validation_9834,yıldız tilbe den sesli kitap tan bir şarkı ile devam et,play_audiobook
+validation_9838,sesli kitap kuran çal,play_audiobook
+validation_9840,kuyucaklı yusuf adlı sesli kitaba devam edebilir misin,play_audiobook
+validation_9849,sesli kitap ta greya yı çal,play_audiobook
+validation_9863,fransızca dersinde okuma kısmına devam et,play_audiobook
+validation_9872,lütfen dağılmak istiyorum u çal,play_audiobook
+validation_9874,o sabahattin ali kitap ını okumaya başla,play_audiobook
+validation_9876,benim sesli kitabımla devam et,play_audiobook
+validation_9889,benim sinekli bakkal kitabımı oynatmaya devam et,play_audiobook
+validation_9892,kürk mantolu madonna'yı kaldığı yerden devam ettir,play_audiobook
+validation_9907,bu sesli kitap ta bu nokta dan çal,play_audiobook
+validation_9921,bana sarımsaklı ekmek tarifi ver,cooking_recipe
+validation_9926,makarna pişirmek için ne kadar zaman gerekli,cooking_recipe
+validation_9934,brokoli ve tavukla ne pişirebilirim,cooking_recipe
+validation_9951,yemek yaparken beni yönlendir,cooking_recipe
+validation_9965,nasıl makarna yapabilirim,cooking_recipe
+validation_9968,beyaz şarap yerine ne kullanılabilir,cooking_recipe
+validation_9978,antep yemekleri videoları oynatabilir misin lütfen,cooking_recipe
+validation_9982,olly nasıl deniz mahsulleri çorbası yaparım,cooking_recipe
+validation_9993,tantuni nasıl yapılır,cooking_recipe
+validation_9996,en seksi yemek hangisi,cooking_recipe
+validation_9999,pizza yı çıtır yapmak için ne kadar süre pişirmem gerekir,cooking_recipe
+validation_10017,börülceyi nasıl pişirirsin,cooking_recipe
+validation_10020,bana tarifler ver,cooking_recipe
+validation_10022,nasıl pişireceğimi göstermek için google ı kullan,cooking_recipe
+validation_10037,bana en iyi pişirme fikirlerini ver,cooking_recipe
+validation_10039,kurabiye tarifi göster,cooking_recipe
+validation_10041,nasıl kurabiye yaparım,cooking_recipe
+validation_10058,bir litrede kaç fincan var,cooking_recipe
+validation_10070,fırında patates nasıl yapabilirim,cooking_recipe
+validation_10086,pizza tarifi ara,cooking_recipe
+validation_10110,nasıl rulo köfte yaparım,cooking_recipe
+validation_10129,bana bir erişteli tavuk çorbası tarifi bul,cooking_recipe
+validation_10135,glütensiz menüler ara,cooking_recipe
+validation_10138,bana yemek tarifini nasıl pişireceğimi göster,cooking_recipe
+validation_10143,buzlu turtayı ne kadar soğutayım,cooking_recipe
+validation_10146,dört kişilik sufle nasıl yapılır,cooking_recipe
+validation_10152,sosisli tarifi bul,cooking_recipe
+validation_10154,güveç kabında tavuk güveç tarif i,cooking_recipe
+validation_10157,spagetti tarifi getirebilir misin,cooking_recipe
+validation_10162,hindi köfte tarifi getir,cooking_recipe
+validation_10169,yemek tarifleri,cooking_recipe
+validation_10186,tavuk göğsünü fırında ne kadar pişirmeliyim,cooking_recipe
+validation_10195,yengeç eti için tarif,cooking_recipe
+validation_10196,meksika yemeği için öneriye ihtiyacım var,cooking_recipe
+validation_10210,yorum yok,cooking_recipe
+validation_10218,haşlanmış yumurta için pişirme süresi ne kadar,cooking_recipe
+validation_10237,badem sütü için kolay tarif bul,cooking_recipe
+validation_10238,tavuklu güveç tarifi bul,cooking_recipe
+validation_10242,yemek tarifi ara,cooking_recipe
+validation_10245,alexa benimle satranç oyna,play_game
+validation_10255,satranç oynamak istiyorum oynatabilir misin,play_game
+validation_10267,güzel bir satranç oyununa ne dersin,play_game
+validation_10273,solitaire aç,play_game
+validation_10279,yarış oyunu oyna,play_game
+validation_10290,hadi langırt oynayalım,play_game
+validation_10291,örümcek oyununu başlat,play_game
+validation_10293,benle oyun oynamak ister misin,play_game
+validation_10295,benim futbol oyunumu beşinci levelden oynatmanı istiyorum,play_game
+validation_10301,trivia oyununu oynamak istiyorum,play_game
+validation_10303,oyun bul,play_game
+validation_10324,yılan koynumda oyna,play_game
+validation_10327,bulmaca çözelim,play_game
+validation_10351,papa pear saga 'yı aç,play_game
+validation_10361,hadi tavla oynayalım,play_game
+validation_10364,oyun aç,play_game
+validation_10367,clash of clans oyununda düşman rolünü alabilir misin,play_game
+validation_10374,lütfen benimle satranç oyna,play_game
+validation_10388,bu şarkıya isim verebilir misin,play_game
+validation_10397,benimle poker oynayabilir misin,play_game
+validation_10412,millionaires oynayalım,play_game
+validation_10415,tic tac toe oynayalım,play_game
+validation_10424,benim alışveriş listemdeki öğeleri listele olly,lists_query
+validation_10449,önümüzdeki hafta olan kıbrıs gezisini iptal etmek istiyorum,lists_remove
+validation_10450,bugün alışveriş listemde ne var,lists_query
+validation_10453,alışveriş listesinden ekmeği çıkar,lists_remove
+validation_10457,parti alışveriş listeme votka ekle,lists_query
+validation_10458,alınacaklar listesini kaldır,lists_remove
+validation_10468,yeni bir liste oluşturabilir misin,lists_createoradd
+validation_10470,geçen hafta satın alınan ürünleri yiyecek listesinden kaldır,lists_remove
+validation_10475,görünüşe göre,lists_remove
+validation_10486,listeyi temizle,lists_remove
+validation_10488,liste yap,lists_createoradd
+validation_10496,hangi marketler için liste yaptım,lists_query
+validation_10506,listelerim neler,lists_query
+validation_10518,hangi listeler mevcut,lists_query
+validation_10520,listeyi bul ve elmayı kaldır,lists_remove
+validation_10521,osmanlıca şarkı listemi sil,lists_remove
+validation_10526,lütfen bir listeyi kaldır,lists_remove
+validation_10529,bu öğeyi listeye ekle,lists_createoradd
+validation_10532,yaptığım son beş liste neydi,lists_query
+validation_10539,bana en son yüklenen listeyi gönder,lists_query
+validation_10545,benim için bir numara listesi yap,lists_createoradd
+validation_10548,benim için yeni bir liste oluştur lütfen,lists_createoradd
+validation_10551,bugün yapılacaklar listemde ne var,lists_query
+validation_10554,bugün neler yapıyorum,general_quirky
+validation_10555,yapılacaklar listemdeki beş numaralı maddeyi kontrol et,lists_query
+validation_10557,lütfen benim listemi göster,lists_query
+validation_10589,excel dosyasını listeden kaldır,lists_remove
+validation_10602,bana bir oynatma listesi söyle,music_query
+validation_10605,listede kaç tane yiyecek var,lists_query
+validation_10614,liste ön eki kuru olan tüm gıda maddelerini içermemelidir,lists_remove
+validation_10616,yarına kadar yeni bir liste oluştur,lists_createoradd
+validation_10626,yeni bir liste yap,lists_createoradd
+validation_10627,yeni bir market listesine kalem ekle,lists_createoradd
+validation_10629,lütfen bu öğeyi listeden kaldırın,lists_remove
+validation_10648,market listesine ekle,lists_createoradd
+validation_10666,listeyi oku,lists_query
+validation_10672,listemi doldur,lists_query
+validation_10685,hangi listelere sahip olduğumu söyle,lists_query
+validation_10689,üçüncü öğeyi kaldır,lists_remove
+validation_10697,liste ne içeriyor,lists_query
+validation_10700,lütfen bu öğeyi listeye ekleyin,lists_createoradd
+validation_10728,mevcut listeleri göster,lists_query
+validation_10730,lütfen bana listemde ne olduğunu söyler misin,lists_query
+validation_10732,market listemden karabiberi çıkar,lists_remove
+validation_10741,listeme bir şey ekle,lists_createoradd
+validation_10746,şu öğeyi listemden kaldır,lists_remove
+validation_10751,google çeviri,lists_query
+validation_10754,bu hafta için yapılacaklar listeme ne eklediğimi oku,lists_query
+validation_10758,alışveriş listesi öğelerini oku,lists_query
+validation_10763,alışveriş listeme kahvaltılık gevrek ekle,lists_createoradd
+validation_10767,benim alışveriş listemde yumurta var mı,lists_query
+validation_10775,planladığım parti için bir irtibat listem var mı,lists_query
+validation_10784,yapılacaklar listemi sil,lists_remove
+validation_10791,kalemi listeden çıkart,lists_remove
+validation_10797,lütfen bakkal listesine süt ekle,lists_createoradd
+validation_10806,lütfen bana listelerimi gösterir misin,lists_query
+validation_10817,listeleri aç listeyi kaldır,lists_remove
+validation_10830,olly listemde sırada ne var,lists_query
+validation_10844,benim bakkal listemden sütü çıkar,lists_remove
+validation_10850,lütfen ben hangi listeleri yaptım söyle,lists_query
+validation_10854,onu listeden yeniden düzenle,lists_remove
+validation_10860,onu listeden çıkar,lists_remove
+validation_10865,olly listede başka neyim var,lists_query
+validation_10870,bugün yapılacaklar listeme yiyecek satın almayı ekle,lists_createoradd
+validation_10883,lütfen bana öğeyi nasıl kaldırabileceğimi söyle,lists_remove
+validation_10886,listelerimi kontrol edebilir miyim,lists_query
+validation_10889,ben alışveriş listesi yaptım mı,lists_query
+validation_10896,öğeyi listemden kaldır,lists_remove
+validation_10901,yeni bir liste oluştur,lists_createoradd
+validation_10904,bana listeyi anlat,lists_query
+validation_10916,lütfen ilk listeyi kaldır,lists_remove
+validation_10924,çarşamba sabahki toplantıyı kaldır,calendar_remove
+validation_10925,bekleyen faturalarımın yeni bir listesini oluştur,lists_createoradd
+validation_10928,listemi bana oku,lists_query
+validation_10929,bana listemi ver,lists_query
+validation_10941,iş için bir liste yap,lists_createoradd
+validation_10952,lütfen futbol başlıklı listeyi sil,lists_remove
+validation_10962,bu listeyi artık istemiyorum,lists_remove
+validation_10965,yapılacaklar listemde herhangi bir şey var mı,lists_query
+validation_10967,şu anda hangi listeler mevcut,lists_query
+validation_10969,son satırı sil,lists_remove
+validation_10973,okul malzemeleri için yeni bir liste oluştur,lists_createoradd
+validation_10988,tatil listemden gazeteyi aramayı sil,lists_remove
+validation_11004,bugünkü alışveriş listemi oku,lists_query
+validation_11007,bugün için listede ne var,lists_query
+validation_11014,bir listeye bir madde eklemek,lists_createoradd
+validation_11020,market alışverişini listeden çıkar,lists_remove
+validation_11022,boyamız bitti o yüzden banyo badanasını listeden çıkar,lists_remove
+validation_11041,bana daha fazla sabun sipariş etmemi hatırlat,lists_createoradd
+validation_11045,listemi aç,lists_query
+validation_11047,son çalınan şarkıyı kaldır,lists_remove
+validation_11061,lütfen ali'yi kişi listeme ekle,email_addcontact
+validation_11063,bana listelerimi okuyabilir misin,lists_query
+validation_11064,hey listelerim neler,lists_query
+validation_11065,hey olly benim listelerim neler,lists_query
+validation_11070,market listemdeki eşyaların neler olduğunu söyler misin,lists_query
+validation_11076,o listede ne var,lists_query
+validation_11077,bana listemde ne olduğunu söyle,lists_query
+validation_11079,bir liste kaldır,lists_remove
+validation_11084,sütü alışveriş listesinden çıkar,lists_remove
+validation_11086,market listeme süt ekle,lists_createoradd
+validation_11096,tarkan müzik listesini kaldır,lists_remove
+validation_11109,bu belirli listede neler var,lists_query
+validation_11119,iş listelerimi görebilir miyim,lists_query
+validation_11122,bunu bir listeye ekle,lists_createoradd
+validation_11131,lütfen bugün yapılacaklar listemi kaldır,lists_remove
+validation_11160,yumurta istemiyorum,lists_remove
+validation_11169,mevcut olanları listele,lists_query
+validation_11178,satın alınacak aylık alışverişlerin bir listesini oluştur,lists_createoradd
+validation_11181,çalışma planım,calendar_query
+validation_11182,benim sağlık planım,lists_query
+validation_11196,yeni yıl listesine hamur işleri ekle,lists_createoradd
+validation_11200,yapılacak şeyler listesini sil,lists_remove
+validation_11212,eski çalma listesini sil ve yenisini oluştur,lists_createoradd
+validation_11214,listeyi kontrol et,lists_query
+validation_11245,yapılacaklar listemde kaç madde var,lists_query
+validation_11256,listemi kontrol et,lists_query
+validation_11281,podcastteki bir bölümü iletebilir misin,play_podcasts
+validation_11283,sonraki bölümü çal,play_podcasts
+validation_11294,benim podcast ımı yerleştir,play_podcasts
+validation_11300,sonraki bölüme geç,play_podcasts
+validation_11305,en yeni rabarba yı çal,play_podcasts
+validation_11324,sıradaki bölüm e git,play_podcasts
+validation_11326,rabarba nın yedinci bölümünü çal,play_podcasts
+validation_11332,en son dans parçalarını bul ve bir çalma listesi yap,play_music
+validation_11333,ceza 'dan tüm şarkıları düzenle ve çal,play_music
+validation_11338,podcasti en baştan çalar,play_podcasts
+validation_11348,hey benim geçen gece durdurduğum o podcast ı çal,play_podcasts
+validation_11358,bir sonraki podcast a atla,play_podcasts
+validation_11363,bir sonraki podcast ı yeniden çal,play_podcasts
+validation_11364,sıradaki podcast a atla,play_podcasts
+validation_11370,mesut süre podcast ı dinlemek istiyorum,play_podcasts
+validation_11372,favori,play_podcasts
+validation_11374,devam et lütfen,play_podcasts
+validation_11377,podcast bul ve onu aç,play_podcasts
+validation_11385,benim müzik klasörümü çalabilir misin,play_music
+validation_11399,sıradaki bölüme atla,play_podcasts
+validation_11406,bu podcast i bitir ve yenisini başlat,play_podcasts
+validation_11419,tarkanın en son podcastini dinle,play_podcasts
+validation_11440,gelecek bölümü çal,play_podcasts
+validation_11450,haber saati podcastini başlat,play_podcasts
+validation_11463,bana en yüksek derecelendirilen podcastler i göster,play_podcasts
+validation_11477,sıradaki bilmeniz gereken şeyler bölümünü oynat,play_podcasts
+validation_11487,klasik parçalar çal,play_music
+validation_11496,berkcan güven podcastini çal,play_podcasts
+validation_11500,bölüm bire dön,play_podcasts
+validation_11503,butonu geri al,play_podcasts
+validation_11509,bana en son bölümü göster,play_podcasts
+validation_11513,olly ağır sıklet podcastini aç,play_podcasts
+validation_11530,cihaza kayıtlı beyaz podcastini aç,play_podcasts
+validation_11548,ağ podcast,play_podcasts
+validation_11552,çok daha net ve kişiye yönelik,play_podcasts
+validation_11553,yüksek sadakat,play_podcasts
+validation_11557,barış özcan son bölümü çal,play_podcasts
+validation_11562,bu podcasti dinlemek istiyorum,play_podcasts
+validation_11583,bu hafta sinemalarda oynayan yeni filmler hangileri,recommendation_movies
+validation_11596,eskişehir yakınlarında devam eden köpek gösterileri var mı,recommendation_events
+validation_11608,şehirdeki en yakın pub nerede,recommendation_locations
+validation_11611,yakınlarda gerçekleşecek konserler,recommendation_events
+validation_11615,cinemaximumda vizyonda hangi filmler var,recommendation_movies
+validation_11617,büyükşehir tiyatrolarında hangi gösteriler veya sergiler programlanmış,recommendation_events
+validation_11621,yakınımda hangi olaylar oluyor,recommendation_events
+validation_11624,meksika yemeği yemek için yakınımda nereye gitmeliyim,recommendation_locations
+validation_11631,biraz sushi ihtiyacım var en yakını hangisi,recommendation_locations
+validation_11654,yakınlarda çin restoranı ara,recommendation_locations
+validation_11658,bu gece yemek festivali nerede,recommendation_events
+validation_11666,butik mağazaları arıyorum bana bir kilometrelik uzaklıkta giyim dükkanları bulabilir misin,recommendation_locations
+validation_11675,en yakın restoran nerede,recommendation_locations
+validation_11690,olly bana dükkanın yerini sapta,recommendation_locations
+validation_11693,bugün hangi yeni filmler var,recommendation_movies
+validation_11699,konumuma en yakın kebapçıları göster,recommendation_locations
+validation_11708,boğaziçindeki iyi bisikletçiler,recommendation_locations
+validation_11711,mahalledeki en iyi bar,recommendation_locations
+validation_11712,bana tüm yerel etkinlikleri söyle,recommendation_events
+validation_11716,bakkalın yanında,recommendation_locations
+validation_11721,adana civarında sinemada hangi komedi filmini izleyebilirim,recommendation_movies
+validation_11729,gülhane parkını gezerken bir yapılacaklar listesi hazırla,recommendation_events
+validation_11730,yellowstone milli parkını ziyaret ettiğimde ne yapmalıyım,recommendation_events
+validation_11732,çevremde neler oluyor,recommendation_events
+validation_11740,yakınımdaki tiyatrolar,recommendation_movies
+validation_11743,gelecek hafta ankarada hangi kitap fuarı etkinlikleri düzenleniyor,recommendation_events
+validation_11745,yeni vin diesel filminin oynadığı en yakın tiyatro hangisi,recommendation_movies
+validation_11762,istanbul'da hangi etkinlikler oluyor,recommendation_events
+validation_11785,düğün dernek,recommendation_movies
+validation_11795,beşiktaşta en ucuz dizüstü bilgisayarları kim satıyor,recommendation_locations
+validation_11800,buradaki en iyi giysici nedir,recommendation_locations
+validation_11819,bira satan bir market bul,recommendation_locations
+validation_11849,bana yakın sinemalarda hangi filmler oynuyor,recommendation_movies
+validation_11851,yakınımda oynayan popüler filmler neler,recommendation_movies
+validation_11857,i. m. d. b. oylamaları iyi filmler,recommendation_movies
+validation_11876,civarımda hangi etkinlikler gerçekleşiyor,recommendation_events
+validation_11883,hangi lunapark araçları en iyisi,recommendation_events
+validation_11899,ne izlemeye değer,recommendation_movies
+validation_11906,bu haftasonu bölgemde hangi aktiviteler var bildir,recommendation_events
+validation_11928,istanbulda neler oluyor,recommendation_events
+validation_11933,benim muhite yakın ne tür mağazalar var,recommendation_locations
+validation_11945,bu bölgede ucuz restoran tavsiye edebilir misin,recommendation_locations
+validation_11948,olly yakınımdaki restoranlar neler,recommendation_locations
+validation_11952,bölgemdeki en yakın irlanda barını nerede bulabilirim,recommendation_locations
+validation_11962,olly çevremde hangi barlar var,recommendation_locations
+validation_11980,bana milano'da olan tüm etkinlikleri göster,recommendation_events
+validation_11998,bana şehrimde neler olduğunu söyle,recommendation_events
+validation_12006,bugün istanbul 'da neler var,recommendation_events
+validation_12022,mahallemde kaç tane market var,recommendation_locations
+validation_12039,bölgemdeki bir restoranı sor,recommendation_locations
+validation_12044,çok açım adanada ne yenir,recommendation_locations
+validation_12045,olly batı ataşehirde nereden içecek alabilirim,recommendation_locations
+validation_12055,bugünün yerel etkinlikleri,recommendation_events
+validation_12076,civardaki tüm dükkanları listele,recommendation_locations
+validation_12095,yavuz selim caddesinde bir pub önerebilir misin,recommendation_locations
+validation_12096,mahallede neler oluyor,recommendation_events
+validation_12107,tekirdağda bana pizza getirecek bir yere ihtiyacım var,recommendation_locations
+validation_12108,lara 'da hangi çin lokantaları var,recommendation_locations
+validation_12119,lütfen konumumdaki etkinlikleri ara,recommendation_events
+validation_12125,hey olly çarşamba günü muğla ya giden trenleri öğrenmek istiyorum,transport_ticket
+validation_12134,kayseri ye bir sonraki tren ne zaman,transport_query
+validation_12136,yunanistan 'a en iyi yol hangisi,transport_query
+validation_12144,yarım saat içinde çin mahallesine gidiyorum bana bir uber ayarla,transport_taxi
+validation_12149,olly bu cuma ö. s. beş için istanbul a eurostar da bilet ayarla,transport_ticket
+validation_12165,manhattan 'dan new york 'a benim a. c. sınıf tren koltuğumu ayırt,transport_ticket
+validation_12168,bağdat caddesi 'nde trafik durumu nasıl,transport_traffic
+validation_12174,bana şimdi bir uber çağır,transport_taxi
+validation_12177,nilüfer sokakta trafik daha mı sıkışık,transport_traffic
+validation_12178,kadife sokakta şu anda ne kadar trafik var,transport_traffic
+validation_12181,bana hemen bir uber gönder,transport_taxi
+validation_12185,tren istasyonu nerede,transport_query
+validation_12205,uber'in on beş dakika içinde evimde olmasını rica eder misin,transport_taxi
+validation_12206,havalimanına gitmek için bir taksi ihtiyacım var,transport_taxi
+validation_12217,bana bir uçak bileti ayırt,transport_ticket
+validation_12232,eve gitmek için taksi ara,transport_taxi
+validation_12236,evimden alacak uber çağır,transport_taxi
+validation_12247,mersin istikametine programlı bir sonraki dört treni bana bildirebilir misin lütfen,transport_query
+validation_12253,mahmutbey gişelerde trafik nasıl,transport_traffic
+validation_12258,trafik nasıl,transport_traffic
+validation_12260,bana gelecek perşembe için has turizmden bir antakya bileti al daha ileri gün varsa daha iyi,transport_query
+validation_12267,ankara 'dan kastamonu 'ya giden trenin saatleri ne,transport_query
+validation_12284,susam sokağı na bir sonraki tren saat kaçta,transport_query
+validation_12298,hadi bir taksi tutalım,transport_taxi
+validation_12302,beni en yakın tren istasyonuna yönlendir,transport_query
+validation_12303,feneryolu 'ndan bostancı 'ya tren zamanları,transport_query
+validation_12307,salı günü paris 'e giden tren için iki bilet al,transport_ticket
+validation_12317,işten eve trafik durumu nedir,transport_traffic
+validation_12318,buradan eve olan trafik durumunu söyle,transport_traffic
+validation_12322,taksi ayırt,transport_taxi
+validation_12325,antrenör ve ücret,transport_ticket
+validation_12345,istanbul'da trafik çok yoğundur,transport_traffic
+validation_12352,yarın sabah için havalimanı na gitmek için bir taksi ayarla,transport_taxi
+validation_12358,trafik durumunu öğrenmek istiyorum,transport_traffic
+validation_12363,bana en yakın müsait taksiyi çağır,transport_taxi
+validation_12368,izmir'e nasıl gidebilirim,transport_query
+validation_12372,bana uber çağır,transport_taxi
+validation_12373,taksi çağır,transport_taxi
+validation_12380,sirkeci için son trene yeniden bilet al,transport_ticket
+validation_12394,bana bugün i̇stanbul a giden tren biletini satın al,transport_ticket
+validation_12408,en yakın apple mağazası yol tarifi,transport_query
+validation_12414,bana mevcut trafik durumu hakkında fikir ver,transport_traffic
+validation_12438,nevşehir 'den yozgat istikametine giden tren zamanları nedir,transport_query
+validation_12439,istanbul'dan ankara'ya nasıl giderim,transport_query
+validation_12441,evden işe trafik nasıl,transport_traffic
+validation_12451,bir araç bul,transport_taxi
+validation_12455,yirmi üçünde kadıköy 'e tren zamanları nedir,transport_query
+validation_12461,tren bileti satın al,transport_ticket
+validation_12464,yarın sabah sekizde bana bir taksi lazım,transport_taxi
+validation_12470,sabah giden bir bilet ayırt,transport_ticket
+validation_12478,bugün ö. s. on dan sonra uygun bir uber şoförü bul,transport_taxi
+validation_12484,aydın istikameti için tren kaçta alkıyor,transport_query
+validation_12488,gelecek salı için bana ankaraya bir tren bileti ayarlayabilir misin,transport_ticket
+validation_12504,tren aydın dan kaçta kalkıyor,transport_query
+validation_12505,istanbul istikametine bir sonraki pegasus treni ne zaman,transport_query
+validation_12527,bana yerel taksi servisinin numarasını bul,transport_taxi
+validation_12533,bana yerin tarifini ver,transport_query
+validation_12550,tatilya için rota,transport_query
+validation_12554,lokasyona gitmem lazım taksi çağır,transport_taxi
+validation_12565,bu konum için tüm tren bilet fiyatlarının bir listesini istiyorum lütfen,transport_query
+validation_12575,aydına gitmem lazım bana bir tren bileti ayarla,transport_ticket
+validation_12587,istanbul'dan eskişehir'e tren saatleri nedir,transport_query
+validation_12593,olly lütfen bana atlantaya bir tren bileti al,transport_ticket
+validation_12602,bir tren bileti ne kadar,transport_query
+validation_12617,istanbula bir tren bileti nasıl satın alınacağı ile ilgili bana bilgi gönder lütfen,transport_query
+validation_12625,bana samsun için tren saatlerini verebilir misin,transport_query
+validation_12627,yarın sabah on dan önce aydın için bir tren bilet i ayarla,transport_ticket
+validation_12651,akbanka gitmek istiyorum bana yol tarifi ver,transport_query
+validation_12654,lütfen bana bir erzuruma tren bileti siparişi ver,transport_ticket
+validation_12656,beni işe götürmek için yarın sabah sekize bir taksiye ihtiyacım var,transport_taxi
+validation_12665,anlık trafik,transport_traffic
+validation_12667,tren sefer saatleri ne zaman,transport_query
+validation_12669,bizim eve kadar olan trafiği kontrol edebilir misin,transport_traffic
+validation_12674,trafik yoğun mu,transport_traffic
+validation_12680,ankara'ya giden trene binmek için bana bir bilet al,transport_ticket
+validation_12692,aydın da genellikle ne kadar trafik var,transport_traffic
+validation_12706,bu sefer bi tren bileti ayırt,transport_ticket
+validation_12711,uber ayarla,transport_taxi
+validation_12712,akmerkez'e bir araba bul lütfen,transport_taxi
+validation_12715,beni hemen alması için bir taksi çağır,transport_taxi
+validation_12729,trafikte herhangi bir problem var mı,transport_traffic
+validation_12740,en yakın mcdonaldsa yol tarifi,transport_query
+validation_12741,şehir merkezine gitmek için hangi caddeye girmeliyim,transport_query
+validation_12748,bir tren bileti almam gerek,transport_ticket
+validation_12764,bir tren bileti ayırtın,transport_ticket
+validation_12768,aydına bir tren bileti kaç para,transport_query
+validation_12781,çiçek taksiden bir taksi iste,transport_taxi
+validation_12783,bu sabah trafik nasıl,transport_traffic
+validation_12787,şimdi trafik nasıl,transport_traffic
+validation_12791,yakınımdaki trafik nasıl,transport_traffic
+validation_12810,orduda şu anda trafik durumu nasıl,transport_traffic
+validation_12827,ny için tüm tren saatlerini listele,transport_query
+validation_12828,aydın için bütün tren ve saatini de göster,transport_query
+validation_12834,bugün bana iskenderun'a bir tren bileti al,transport_ticket
+validation_12840,maçka parkı 'na en hızlı yol hangisi,transport_query
+validation_12854,irctc uygulamasını açın ve bilet rezervasyonuna gidin,transport_ticket
+validation_12872,benim için aydın a bir tren bileti ayırt,transport_ticket
+validation_12877,bir saatlik bir süre içinde beni şu anki konumumdan alacak bir taksi ayarla,transport_taxi
+validation_12885,bugün hangi rotada trafik daha az,transport_traffic
+validation_12886,izmir'e tren biletimi ayırt,transport_ticket
+validation_12888,beni cuma günü sabah beş otuz da havalimanı na götürecek bir taksi bul,transport_taxi
+validation_12891,nj 'den ny 'a banliyö treninde bir yer al,transport_ticket
+validation_12892,ertesi gün ankara istikametinde olan trenlerin listesini sayabilir misin,transport_query
+validation_12895,belli bir bölgede yollar dar mı geniş mi,transport_traffic
+validation_12899,benim için yirmi bir marta bir tren koltuğu rezerve et,transport_ticket
+validation_12901,lütfen bana kuzey demiryolu tren inin saatini bildir,transport_query
+validation_12904,lütfen sonraki taksiyi ayarla,transport_taxi
+validation_12919,uber uygulama aç ve bana bir araba çağır lütfen,transport_taxi
+validation_12923,hey bana en yakın trene saat kaçta yetişebilirim,transport_query
+validation_12944,bir tanım bul,qa_definition
+validation_12947,polonyanın cumhurbaşkanı kimdir,qa_factoid
+validation_12950,hırvatistan hangi para birimini kullanır,qa_currency
+validation_12952,zürafa ne kadar uzundur,qa_factoid
+validation_12956,zahmet kelimesi hangi durumda kullanılır,qa_definition
+validation_12974,bu direncin rezistansını hesapla,qa_factoid
+validation_12977,google,qa_maths
+validation_12978,tarama merkezleri,qa_maths
+validation_12980,bana tahliyenin kısaca tanımını söyle,qa_definition
+validation_13011,sizce zamanda yolculuk mümkün mü,general_quirky
+validation_13022,sertap erenerin yaşı ne,qa_factoid
+validation_13024,arkadaşa e-posta at,email_sendemail
+validation_13029,bana vahiy kitabında hangi farklı ülkelerin temsil edildiğini açıkla,general_quirky
+validation_13033,üç kere yedi ne eder,qa_maths
+validation_13037,bu gece ne pişirsem,general_quirky
+validation_13038,bana öldüğümüzde neler olacağını söyle,general_quirky
+validation_13051,nuri bilge ceylan hangi ilden,qa_factoid
+validation_13063,sadece sen ve benim için bir gün ayarla,general_quirky
+validation_13071,kırk ikinin karekökü kaç,qa_maths
+validation_13075,söyle bana neden cem yılmaz gülse birselden daha iyi bir komedyen,qa_factoid
+validation_13076,bana şener şenin göbek adını söyle,qa_factoid
+validation_13084,zürafa kelimesi nasıl yazılır,qa_definition
+validation_13085,tedavülden kaldırma kelimesini söyleyebilir misin,qa_definition
+validation_13100,dünyanın en uzun binaları hangileriydi,qa_factoid
+validation_13106,duman şarkılarını duyuyor musun,music_query
+validation_13107,meslektaşımla bir toplantı ayarla,calendar_set
+validation_13110,rol yapan oyuncu,qa_definition
+validation_13113,lütfen bana cüneyt arkının bir sonraki filmi hakkında bilgi verin,qa_factoid
+validation_13118,yok,qa_factoid
+validation_13125,yalan söyleyebilir misin,general_quirky
+validation_13139,kasırga nedir,qa_definition
+validation_13157,kelimeyi googleda ara,qa_definition
+validation_13185,ankaradan istanbula olan mesafeyi hesapla,qa_factoid
+validation_13198,hesabı çöz,qa_maths
+validation_13202,izmirin nüfusu nedir,qa_factoid
+validation_13211,ana dilin nedir,general_quirky
+validation_13224,hülya avşar kaç yaşında,qa_factoid
+validation_13227,kendimi daha mutlu etmek için bana yapabileceğim her şeyi özetle,general_quirky
+validation_13228,on kolay adımda zengin olabilseydim bunlar ne olurdu,general_quirky
+validation_13230,en büyük hayvan,qa_factoid
+validation_13231,en yüksek bina,qa_factoid
+validation_13271,tarkanın yaşadığı yer neresi,qa_factoid
+validation_13275,konumum neresi,general_quirky
+validation_13280,internetten toplayabildiğin tüm bilgiler dahilinde başkan kennedyyi kimin öldürdüğüne dair en iyi açıklamayı bana verebilir misin,qa_factoid
+validation_13281,karım için orijinal romantik mesajlar yazmak istiyorum,general_quirky
+validation_13284,bana cahit arf ve onun matematiksel macerası ile ilgili hikaye yi anlat,qa_factoid
+validation_13316,aşağıdaki soru öğretmenin amaçlarını ve eylemlerini analiz etmenizi istiyor,qa_factoid
+validation_13319,en büyük hip hop sanatçıları kimlerdir,qa_factoid
+validation_13338,ikiyüzlülük ne demektir,qa_definition
+validation_13339,riyakarlık kelimesi ne anlama gelir,qa_definition
+validation_13349,şu soruyu cevapla süper mario kardeşlerde en baş olmak ne demek,general_quirky
+validation_13353,cümle içinde kullan,qa_definition
+validation_13354,iki artı ikinin cevabı ne,qa_maths
+validation_13355,sapmayı tanımla,qa_definition
+validation_13367,kelimeleri tanımlarken eş anlamlılar sözlüğü ver ve daha açık hale getirmek için bir cümle içinde kullan,general_quirky
+validation_13373,tüm zamanların en iyi beş n. h. l. golcüleri kimlerdir,general_quirky
+validation_13382,ismet inönü ne zaman doğdu,qa_factoid
+validation_13384,ankara valisi kim,qa_factoid
+validation_13387,kişisel dijital asistanın tanımı nedir,qa_definition
+validation_13419,erdoğanın kamuoyu desteği nedir,qa_factoid
+validation_13455,bunun cevabını nasıl alacağım söyler misin,general_quirky
+validation_13462,matematik problemini çöz,qa_maths
+validation_13465,diğer gezegenlerde yaşam var mı,general_quirky
+validation_13469,en sevdiğin renk hangisi,general_quirky
+validation_13470,robotiklerin üç kanunu ile ilgili ne düşünüyorsun,general_quirky
+validation_13480,bana bugünün şanslı rengini söyle,general_quirky
+validation_13481,benim için bir şiir oku,general_quirky
+validation_13490,borsa ile geçen hafta ankara daki hava durumu arasında bir ilişki var mı,general_quirky
+validation_13496,mehmet ali alabora tek çocuk mu,qa_factoid
+validation_13499,lütfen bu kelime yi araştır,qa_definition
+validation_13502,gökyüzü neden mavidir,qa_factoid
+validation_13510,yirmi dört kere yirmi dört nedir,qa_maths
+validation_13515,bir dünya günü ne kadardır,qa_factoid
+validation_13517,inşallah bir öğle yemeği yeriz beraber,general_quirky
+validation_13519,beyaz kelebekler kimlerdi,qa_factoid
+validation_13522,dünyanın sonu ne zaman gelecek,general_quirky
+validation_13530,gergin ne demek,qa_definition
+validation_13533,manitam şu anda nerede,general_quirky
+validation_13540,ambulansın tanımına bak,qa_definition
+validation_13544,votkalı jöle kalorisiz mi,qa_factoid
+validation_13549,kıyma almak için en ucuz yeri söyler misin,recommendation_locations
+validation_13563,patates ne demek,qa_definition
+validation_13572,bana bununla ilgili ilginç bir gerçek söyle,general_quirky
+validation_13576,bir sonraki tur ne zaman,general_quirky
+validation_13583,şu anda dolar ve avro arasındaki döviz kuru nedir,qa_currency
+validation_13587,çerçeveyi tanımla,qa_definition
+validation_13588,patatesin tanımını yap,qa_definition
+validation_13615,adel kaç kere elmas oldu,qa_factoid
+validation_13617,bana bugün dünyada gerçekleşen en garip olayları anlat,general_quirky
+validation_13624,saati söyle,datetime_query
+validation_13643,metinseli nasıl tanımlarsın,qa_definition
+validation_13645,bulgaristana bedava seyahat etmek istiyorum beni oraya götürür müsün,general_quirky
+validation_13647,yen amerikan doları takas oranları,qa_currency
+validation_13651,beş kilometrede kaç mil var,qa_maths
+validation_13658,aslı enver kaç yaşında,qa_factoid
+validation_13667,tarsus içel nerede,qa_factoid
+validation_13682,recep tayyip erdoğan şu anda ne yapıyor,qa_factoid
+validation_13704,baz istasyonu nedir,qa_definition
+validation_13708,tl nin frank karşılığı ne,qa_currency
+validation_13710,aydın izmir arası kaç kilometre,qa_factoid
+validation_13720,kanada doları karşısında birleşik devletler doları döviz takas oranı nedir,qa_currency
+validation_13724,anıtkabir hakkında ne biliyorsun,qa_definition
+validation_13737,a. b. d. ve çin arasındaki döviz kurları ne kadar,qa_currency
+validation_13756,bana bilgi ver,qa_definition
+validation_13788,amerika birleşik devletlerinin ortalama rakımı nedir,qa_factoid
+validation_13795,birleşik devletler ve fransa arasındaki döviz kuru nedir,qa_currency
+validation_13797,istanbulda ne kadar insan yaşıyor,qa_factoid
+validation_13804,siri bir amerikan doları kaç japon yeni eder,qa_currency
+validation_13806,mehmet günsür kaç yılında doğdu,qa_factoid
+validation_13812,bana kültür mantarından bahset,qa_definition
+validation_13816,migros hisse senedi fiyatları,qa_stock
+validation_13836,hangi din en doğrudur,general_quirky
+validation_13842,hatay ve içel arasında kaç mil var,qa_factoid
+validation_13844,şener şen kaç yaşında,qa_factoid
+validation_13846,demet akbağ hiç akademi ödülü kazandı mı,qa_factoid
+validation_13848,yen için döviz kurunu söyle,qa_currency
+validation_13859,tl karşısında abd doları takas oranı nedir,qa_currency
+validation_13861,lütfen bana dolar ve yen arasındaki kur farkıını göster,qa_currency
+validation_13870,golün tanımı ne,qa_definition
+validation_13875,binali yıldırım kaç yaşında,qa_factoid
+validation_13892,iki çocuğu meşgul etmem lazım ne yapabilirim söyle,general_quirky
+validation_13914,doların rupi cinsinden döviz kurunu bana verebilir misin,qa_factoid
+validation_13919,bana güneş enerjili bahçe kazıklarından bahset,qa_definition
+validation_13924,adananın en büyük ilçesi hangisi,qa_factoid
+validation_13935,sanal gerçeklik gözlüğünün tanımı nedir,qa_definition
+validation_13938,yeni tinder eşleşmem var mı,calendar_query
+validation_13957,muz neye benzer,qa_definition
+validation_13978,ali ağaoğlu kimdir,qa_factoid
+validation_13988,danimarka nerededir,qa_factoid
+validation_14007,fiyort ne demek,qa_factoid
+validation_14010,bülent ersoy ne zaman doğmuştur,qa_factoid
+validation_14012,tweet ne demek,qa_definition
+validation_14014,sakarya nerede,qa_factoid
+validation_14018,zafer ne demek,qa_definition
+validation_14039,hangi abd eyaleti en kuzeydedir,qa_factoid
+validation_14062,stonehenge nerede,qa_factoid
+validation_14069,bizim toptan için hisse fiyatına ihtiyacım var,qa_stock
+validation_14073,hint rupisi kuru ne kadar,qa_currency
+validation_14078,bermuda şeytan üçgeni nedir,qa_factoid
+validation_14087,filipin pesosu kuru nedir,qa_currency
+validation_14088,turkcellin güncel hisse senedi oranı nedir,qa_stock
+validation_14125,hadisenin biyografisini göster,qa_factoid
+validation_14144,avro'dan abd doları'na,qa_currency
+validation_14145,lütfen bana atatürkün doğum gününü verir misin,qa_factoid
+validation_14152,külot ne tür bir don,qa_factoid
+validation_14156,wikipediayı dene,qa_definition
+validation_14173,olly doların değeri brezilyada daha mı fazla yoksa daha mı az,qa_currency
+validation_14175,gömlek neye benzer,qa_definition
+validation_14195,danışmanıma sor,qa_stock
+validation_14203,dow jones bugün kaçta,qa_stock
+validation_14205,lütfen bana bugün dow hisselerine yatırım yaparsam ne zaman zengin olabileceğimi ve beş yıl sonra getirisi ne olacağını söyle,qa_stock
+validation_14207,tarkan hangi yılda doğdu,qa_factoid
+validation_14212,mekanların tam yerini bul,recommendation_locations
+validation_14218,bir fit kaç inç eder,qa_maths
+validation_14227,kanada doları karşısında euro kuru ne kadar,qa_currency
+validation_14230,meltem cumbulun en iyi beş filmini listele,qa_factoid
+validation_14263,amerikan doları ve avro arasındaki döviz kuru nedir,qa_currency
+validation_14267,altı eksi dört nedir,qa_maths
+validation_14269,bir avro kaç dolara eşittir bana söyle,qa_currency
+validation_14273,ingiltere ne kadar büyük,qa_factoid
+validation_14285,bana izmirden bahset,qa_factoid
+validation_14291,dünyadaki çeşitli bitkileri göster,qa_factoid
+validation_14301,coca-cola hissesi bugün nasıl gidiyor,qa_stock
+validation_14320,ecevitin karısı kim,qa_factoid
+validation_14341,google için bugünün kapanış fiyatı,qa_stock
+validation_14343,akbank hisse fiyatını söyle,qa_stock
+validation_14346,hipotez ne demek,qa_definition
+validation_14358,özgürlük heykeli ne zaman yapıldı,qa_factoid
+validation_14361,mete gazoz kaç yaşında evlendi,qa_factoid
+validation_14377,cüneyt arkın kimdir,qa_factoid
+validation_14380,gelişmemiş tanımı nedir,qa_definition
+validation_14384,empire state binasının yüksekliği ne kadar,qa_factoid
+validation_14390,amerikan doları ve hint rupisi arasındaki döviz kuru nedir,qa_currency
+validation_14393,siyasetin şu anki halini anlat,qa_factoid
+validation_14397,edis ne zaman doğdu,qa_factoid
+validation_14408,kendini bir kelimeyle tanımla,general_quirky
+validation_14421,en yakın italyan restoranı nerede,recommendation_locations
+validation_14430,yahninin neye benzediğini söyler misin,qa_definition
+validation_14450,hande yener yeni bir albüm kaydediyor mu,qa_factoid
+validation_14452,obje adı tanımı,qa_definition
+validation_14458,volkswagen golf araba nasıl görünüyor,qa_definition
+validation_14460,ipad air özellikleri,general_quirky
+validation_14479,bana güneş ve ay arasındaki mesafeyi söyle,qa_factoid
+validation_14492,sözlükte dünya için tanımı bul,qa_definition
+validation_14516,iki bin on yedinin en iyi akıllı telefonu hangisi,qa_factoid
+validation_14527,dövizle alacağım döviz kuru,qa_currency
+validation_14541,bana bu kişinin ayrıntılarını al,general_quirky
+validation_14542,lütfen bu kişi hakkında birkaç ayrıntı söyle,general_quirky
+validation_14565,bugün türkiye deki en büyük kaygı ne ve bunu gidermek için yapılacak en etkili şey nedir,general_quirky
+validation_14574,türkiye cumhuriyetinin yirmi beşinci başkanı kimdir,qa_factoid
+validation_14582,bana uçaksız en düşük maliyetle baliye nasıl gideceğimi söyle seçenek süresi önemli değil iki yüz gün seyahat zamanım ve harcayacak sadece dolarım var,general_quirky
+validation_14593,bana diz üstü bilgisayarın devresini tarif et,qa_definition
+validation_14596,iphone hisseleri genellikle ne zaman düşer,qa_stock
+validation_14604,açıkla,qa_definition
+validation_14609,bana yerçekiminin nasıl çalıştığını açıkla,qa_factoid
+validation_14617,ajda pekkan ve mirkelam ne zaman evlendi,qa_factoid
+validation_14621,dolar ile euro arasında döviz takas oranları,qa_currency
+validation_14635,hipertrofinin ne anlama geldiğini söyler misin,qa_definition
+validation_14645,borsa şirket ismi,qa_stock
+validation_14654,robotum işimi benim için yapsa çok sevinirim,general_quirky
+validation_14657,bana laptop devresinin tanımını ver,qa_definition
+validation_14669,xyyi tanımla,qa_definition
+validation_14677,turkcell hisse senedi açılış fiyatını bana ver,qa_stock
+validation_14704,organik buğdayı nereden alabilirim,recommendation_locations
+validation_14708,hisseler lütfen,qa_stock
+validation_14719,dolar ı tl kuruna çevir,qa_currency
+validation_14721,dolar rupi döviz takas kuru,qa_currency
+validation_14727,erdoğanın seçimi kazanmasını sağlayan faktör nedir,general_quirky
+validation_14731,deprem tahmini,general_quirky
+validation_14737,google hindi pişirmenin en kolay ve hızlı yolu nedir,cooking_query
+validation_14744,ızgara ne tür bir alettir ve nasıl kullanırım,general_quirky
+validation_14745,benim için pilici tanımla,qa_definition
+validation_14755,anıtkabir nerede,qa_factoid
+validation_14764,bana topun neye benzediğini tarif et,qa_definition
+validation_14773,alexa kamer gençle ilgili bildiğin her şeyi bana göster,qa_factoid
+validation_14774,bana vestelin hisse senedi fiyatlarını söyle,qa_stock
+validation_14775,aksa hisse senedi fiyatları nedir,qa_stock
+validation_14796,google hissesinin değeri nedir,qa_stock
+validation_14803,yeni planlar getirdin,general_quirky
+validation_14808,bir sterlini abd dolarına çevir,qa_currency
+validation_14819,yüksek hisse senedi fiyatı,qa_stock
+validation_14827,canonun açıklamasında kaç mega piksel yazıyor,qa_factoid
+validation_14848,paris hilton nasıl ünlü oldu,qa_factoid
+validation_14849,iki kere üçün cevabı ne,qa_maths
+validation_14850,on iki bölü dört kaç eder,qa_maths
+validation_14852,beren saatin doğal saç rengi nedir,qa_factoid
+validation_14861,eğer beş amerikan dolarım varsa bu kaç avustralya doları eder,qa_currency
+validation_14865,benim için ay tarifi yap,qa_definition
+validation_14866,dünyada kaç tane nehir var,qa_factoid
+validation_14868,oğlak burcu olan ünlüleri bul,qa_factoid
+validation_14872,bir tüketici malı ise müşteri geri bildirimi nedir,general_quirky
+validation_14882,hint rupisi nin abd doları karşısında döviz takas fiyatı ne,qa_currency
+validation_14888,şu nesneyi tarif eder misin lütfen,qa_definition
+validation_14897,nasanın fırlattığı ilk uydu nedir,qa_factoid
+validation_14901,lütfen bir fili tarif et,qa_definition
+validation_14906,bugün amerikan doları kuru ne kadar,qa_currency
+validation_14918,hürrem sultan ne kadar zamandır hamile,qa_factoid
+validation_14920,kipa hisse senedi fiyatı nedir,qa_stock
+validation_14924,kolayca envanter tutmak ve bir şeyler azaldığında bana haber vermeni istiyorum,general_quirky
+validation_14930,ali ağaoğlu bu hafta neler yaptı,qa_factoid
+validation_14946,makarna sosu tanımı nedir,qa_definition
+validation_14950,insanlar nasıl oluyor da her şeyi tanrıdan gizleyebileceklerini düşünüyorlar,general_quirky
+validation_14952,döviz kuru ücretleri,qa_currency
+validation_14953,by nedir,qa_definition
+validation_14961,merve ildeniz kaç yaşında,qa_factoid
+validation_14971,söyle bana dünya nasıl başladı,general_quirky
+validation_14985,bana on dolar ın euro karşılığını söyle,qa_currency
+validation_14987,bilgisayar nedir,qa_definition
+validation_14989,dünyanın en küçük adası hangisidir,qa_factoid
+validation_15014,japonya ne kadar büyük,qa_factoid
+validation_15015,istanbul almanya arası mesafe ne,transport_query
+validation_15017,bana bu gece sinemalarda hangi filmlerin oynadığını söyler misin,recommendation_movies
+validation_15030,olly sorun kelimesinin tanımı nedir,qa_definition
+validation_15033,olly amerikan doları ile avustralya doları arasındaki döviz kuru nedir,qa_currency
+validation_15043,apple kaçta işlem görüyor,qa_stock
+validation_15047,hey olly pasifin anlamı nedir,qa_definition
+validation_15057,albert einstein görelilik teorisini bulduğunda kaç yaşındaydı,qa_factoid
+validation_15064,sıfırdan beşe üstel fonksiyonun yakın bir integralini hesapla,qa_factoid
+validation_15065,brexitin a. b. vatandaşlarını uzun ve orta vadede nasıl etkileyeceğini söyle,qa_factoid
+validation_15090,bizimle meksika pezosu arasındaki kuru ara lütfen,qa_currency
+validation_15093,olly vestel televizyon ile ilgili tanım bul,qa_definition
+validation_15097,vestel için takas fiyatları nedir,qa_currency
+validation_15100,ne kadar uzakta,qa_factoid
+validation_15125,bu şey ne,qa_definition
+validation_15134,vestel hisseleri ne kadar,qa_stock
+validation_15145,twitterda hakkında en çok konuşulan konu ne,social_query
+validation_15157,annemin söylediği son şey neydi,social_query
+validation_15171,bana hafta sonundan itibaren kardelen'in facebook'undan güncellemeleri al,social_query
+validation_15174,bana benim facebook'umdan yeni yorumlar bul,social_query
+validation_15180,son instagram fotoğrafım kaç beğeni aldı,social_query
+validation_15182,bana sabah gazetesi yazısındaki son tweeti oku,social_query
+validation_15193,kutlamak için facebook'ta yeni durum at,social_post
+validation_15207,benim her üç saatte bir olan facebook güncellememin çalışıyor olması lazım,social_query
+validation_15215,onu facebooka koy,social_post
+validation_15219,bu makale çok iyi linki benim için facebooktan paylaşabilir misin,social_post
+validation_15221,youtube'da bir video yayınla,social_post
+validation_15242,facebook statüsü yoğun gün,social_post
+validation_15245,lütfen cemil ile gönderi paylaş,social_post
+validation_15247,lütfen durumu facebooka gönder,social_post
+validation_15252,akrabalarımın fotoğraflarına dayanarak gittikleri yerlerin bir listesini göster,social_query
+validation_15258,facebooktaki güncel haber akışı,social_query
+validation_15265,bana toplam takipçi sayısı da dahil olmak üzere twitter kullanıcı profilimin ayrıntılarını ver,social_query
+validation_15269,güzel bunu facebookuma atarmısın,social_post
+validation_15272,sosyal medyama ne olduğunu söyler misin,social_query
+validation_15294,benim akışıma en son gelen nedir,social_query
+validation_15297,lütfen beni yeni durum güncellemelerinden haberdar et,social_query
+validation_15301,trend olan sosyal medya,social_query
+validation_15319,yeni tweet,social_post
+validation_15342,facebook u aç ve amerika birleşik devletlerine mutlu yıllar dile,social_post
+validation_15349,metrodan memnun değilim lütfen bana yardım et,social_post
+validation_15370,monitise uygulamalarının çöktüğünü söyleyen bir tweet gönderebilir misin,social_post
+validation_15374,aşağıdakileri facebookta bir durum olarak yayınla,social_post
+validation_15375,lütfen twitterda bir durum paylaş ve,social_post
+validation_15379,lütfen bu resmi facebook hesabımda paylaş,social_post
+validation_15381,lale emlağa tweet at ve onlara uygulamamın bozuk olduğunu bildir,social_post
+validation_15388,facebook grubuma geldiğimi söyle,social_post
+validation_15396,lütfen levise şikayet et,social_post
+validation_15397,onlara sıralarının çok uzun olduğunu söyle,social_post
+validation_15414,bana yemlik lazım,general_quirky
+validation_15421,bu mesajı twitter'da microsoft'a gönder,social_post
+validation_15427,benim telefonumdaki facebook a resim postala alexa,social_post
+validation_15436,vestel elektroniğe bir şikayet tweeti at,social_post
+validation_15455,türk havayollarına tweet gönder çantalarımı kaybettiğiniz için kızgınım,social_post
+validation_15458,pizza hutda korkunç bir hizmetim vardı bunu tweetlemem gerekiyor,social_post
+validation_15460,twitter tüketici servisi aracılığıyla şikayet gönder,social_post
+validation_15462,nossa mobilya müşterine hizmetlerine bir şikayet tweeti gönderebilir misin,social_post
+validation_15466,superonline a halen beklediğimi söyle,social_post
+validation_15471,bugün aldığım tablet için vatana şikayet yaz,social_post
+validation_15475,ulusal şebeke elektriğin tekrar kesildiğini bilsin,social_post
+validation_15478,twitter aracılığıyla amazon müşteri hizmetleri,social_post
+validation_15512,lütfen beni benim sosyal medya hesaplarım hakkında bilgilendir,social_query
+validation_15514,samsung'a şikayet tweet'i at,social_post
+validation_15516,lütfen dizüstü bilgisayarın hatalı servisi hakkında dell firmasına bir tweet at,social_post
+validation_15531,şoka tweet at ve müşteri hizmetlerinin çok kötü olduğunu söyle,social_post
+validation_15533,olly makara ya bir tweet gönder onlara en kötü müşteri hizmetlerine sahip olduklarını söyle,social_post
+validation_15538,müşteri hizmetlerine takip eden mesajın şikayet tweetini oluştur,social_post
+validation_15540,metin facebookta yeni bir şey yayınladı mı,social_query
+validation_15541,kötü teslimat hakkında dominosa bir tweet gönder,social_post
+validation_15545,bu firmaya tweet atmam gerektiğini hatırlat,calendar_set
+validation_15558,facebooka off hastayım yaz,social_post
+validation_15559,tumblra gönderi paylaş ve eğlendiğimi söyle,social_post
+validation_15562,durumu ele al,general_quirky
+validation_15572,burger kinge şikayet tweet at,social_post
+validation_15581,olly şirkete bir tweet gönder,social_post
+validation_15583,boscha buzdolabımla ilgili bir şikayet tweeti at,social_post
+validation_15588,galeri yi aç video ismi postala,social_post
+validation_15596,twittera gönderi yoğun bir gün var önümde,social_post
+validation_15609,twitter hesabımda müşteri hizmetlerine litre başına gram hizmeti için iyi değil tweet'i at,social_post
+validation_15625,şikayeti tweet at,social_post
+validation_15630,instagram hesabımdaki en son fotoğraflar neler,social_query
+validation_15632,ok google moenun lokantasındaki servis korkunç olduğunu tweetle,social_post
+validation_15639,drenaj tıkanmasıyla ilgili şikayeti benim için tweet at,social_post
+validation_15645,sosyal bilgi,social_query
+validation_15695,tüketici servisine en sonki iletişimimiz konusunda hayal kırıklığına uğradığımı belirten bir tweet at,social_post
+validation_15725,twitterda bir durum paylaşmak istiyorum,social_post
+validation_15753,sabahattin önderden araba kazası hakkında ne zaman bir eposta aldım,email_query
+validation_15761,yeni e-postalarım olursa bana haber ver,email_query
+validation_15778,emilia ya akşam yemeği için beklediğimizi söyleyen bir email gönder,email_sendemail
+validation_15786,emilia dan herhangi bir e-posta var mı,email_query
+validation_15795,lütfen chelsea'ya bir e-posta gönderebilir misin,email_sendemail
+validation_15798,gelen kutumu kontrol et,email_query
+validation_15805,david'e bir yarın olacak toplantı için bir email at ve david öğleden sonra buluşabilir miyiz de,email_sendemail
+validation_15812,olly zeynepin partisi hakkında bilgi almak istiyorum,general_quirky
+validation_15836,benim en yakın zamanlı epostamı aç ve yanıtla,email_sendemail
+validation_15858,bu içeriği e-posta aracılığıyla gönder,email_sendemail
+validation_15861,anneme bir email gönder konu hava durumu vücut bu hafta orada hava nasıl,email_sendemail
+validation_15863,annemden gelen okunmamış epostalar için epostaları kontrol et,email_query
+validation_15867,lütfen bana kişilerimden zeynebin ayrıntılarını ver,email_querycontact
+validation_15868,listemde ali isminde olan bir kişi var mı,email_querycontact
+validation_15897,mehmet gmail.com'a yeni yıl e-postası gönder,email_sendemail
+validation_15900,kadir'in soyadı ne,email_querycontact
+validation_15903,arkadaşımın sorusuna yanıt gönder,email_sendemail
+validation_15909,son iki saat içindeki e-postaları kontrol et,email_query
+validation_15910,son oniki saatte gelen epostaları kontrol et,email_query
+validation_15921,alexa mvay at hotmail nokta comu yeni kişi olarak muhammed veysel ay adına ekle,email_addcontact
+validation_15930,hepsiburadadan yeni epostalar varsa bana bildir,email_query
+validation_15939,gelecek mesajı bu kişiye eposta ile gönder lütfen,email_sendemail
+validation_15973,emre rahmet'ten bütçelerle ilgili hiç e-posta alıp almadığımı kontrol et ve bak,email_query
+validation_15986,bu epostayı kişiye kaydet,email_addcontact
+validation_15993,ahmete mevcut en son teknoloji konularını gönder,email_sendemail
+validation_16007,cansu bana e-posta gönderdiğinde bana haber ver,email_query
+validation_16020,öğleden sonra saat üç den beri gelen kutumda ne biriktiğini bana bildir,email_query
+validation_16025,arkadaşım ahmet'e yarın meşgul olacağıma dair bir e-posta gönderebilir misin,email_sendemail
+validation_16026,mahmut son teslim tarihlerini ara,email_query
+validation_16027,hey iş arkadaşına bir email başlat,email_sendemail
+validation_16030,bu iş arkadaşına bu eposta adresinden yeni eposta aç,email_sendemail
+validation_16037,lütfen gmail gelen kutumu yenile,email_query
+validation_16066,selam gönder,email_sendemail
+validation_16078,macitden en son maili göster,email_query
+validation_16081,müdürüme bir e-posta gönder,email_sendemail
+validation_16083,en son e-postaları göster olly,email_query
+validation_16085,george brown'a e-posta at,email_sendemail
+validation_16090,son beş dakika içinde gelen herhangi bir eposta,email_query
+validation_16104,arkadaşıma bir eposta gönder doğum günü dilekleri ilet,email_sendemail
+validation_16107,annemin mail adresi nedir,email_querycontact
+validation_16132,bu yeni e-postanın kişilerime eklenmesini istiyorum,email_sendemail
+validation_16135,enese email gönder dosyaları yarın göndereceğim,email_sendemail
+validation_16140,son zamanlarda alınan tüm epostaları zaman damgasıyla göster,email_query
+validation_16144,bana yeni eposta göster,email_query
+validation_16160,yanıtlayı aç,email_sendemail
+validation_16161,bu maile cevap ver,email_sendemail
+validation_16173,gbaby e eposta gönder ve ona büyük annesinin onu sevdiğini ve harika bir hafta sonu geçirmesini dilediğini söyle,email_sendemail
+validation_16176,cevap yaz,email_sendemail
+validation_16184,bana abimin iletişim bilgilerini söyle,email_querycontact
+validation_16206,bu mesajı aile grubuna gönder a ile başlar,email_sendemail
+validation_16214,son zamanlarda bana kim eposta gönderdi ve epostaların konuları nelerdir,email_query
+validation_16232,olly lütfen ahmetin fikrinin harika olduğunu belirterek epostasına yanıt ver,email_sendemail
+validation_16241,performans incelemesi için buluşmak üzere patrona eposta gönder,email_sendemail
+validation_16244,uğur türkiye de mi yaşıyor,email_querycontact
+validation_16249,yeni email hesabıma herhangi bir email gelirse beni bilgilendir,email_query
+validation_16279,selam bu gece akşam yemeği için bana gel kardeşim mesajını email olarak gönder,email_sendemail
+validation_16286,tekneyi satan adama paranın bende olduğunu söyleyen bir eposta gönder,email_sendemail
+validation_16288,bana dün patronla ilgili e-postayı kimin gönderdiğini söyle,email_query
+validation_16289,klinik tetkiklerim hakkında ne söyledi,email_query
+validation_16290,kişi hakkında bilgi bulabilir miyim,email_querycontact
+validation_16294,okunmamış epostalarımı oku,email_query
+validation_16298,yeni epostaları kontrol et,email_query
+validation_16303,son zamanlarda hiç e-posta uyarıları alıp almadığımı kontrol edebilir misin,email_query
+validation_16305,benim için bir eposta gönder,email_sendemail
+validation_16319,herkese cevap ver,email_sendemail
+validation_16322,osman çelik'e söyle,email_sendemail
+validation_16330,teşekkür cevabı yaz,email_sendemail
+validation_16334,hazel kurada'dan gelen hiç yeni bir e-postam var mı,email_query
+validation_16372,promosyonumla ilgili herhangi bir e-posta var mı,email_query
+validation_16386,hey epostaları kontrol et,email_query
+validation_16393,geçen hafta bana gelen tüm e-postaların konularını ve gönderenlerini listele,email_query
+validation_16394,son zamanlarda bana kim eposta gönderdi ve ne hakkında eposta attılar,email_query
+validation_16396,epostayı metine gönder,email_sendemail
+validation_16407,eposta başlat,email_sendemail
+validation_16421,kaç tane okunmamış epostam var,email_query
+validation_16423,ahmet'e akşam yemeğinin kaçta olduğunu soran bir e-posta gönder,email_sendemail
+validation_16442,kablonete hizmetlerinin berbat olduğunu bildiren bir e-posta gönder,email_sendemail
+validation_16445,lütfen bu gönderenden gelen son eposta çalışmasını kontrol edin,email_query
+validation_16448,benim eposta hesabımı aç ve yeni eposta olup olmadığını kontrol et,email_query
+validation_16454,patronuma geç kalacağımı söyleyen bir eposta gönder,email_sendemail
+validation_16462,ne gibi yeni mesajlarım var,email_query
+validation_16463,yeni emaillerimi aç,email_query
+validation_16478,simgeden gelen emailleri kontrol et,email_query
+validation_16479,alinin epostasını yanıtla,email_sendemail
+validation_16487,bugün kaç eposta,email_query
+validation_16493,annem bana hiç email gönderdi mi,email_query
+validation_16512,anneme eposta gönder yarın alışverişe gitmek istiyorum,email_sendemail
+validation_16525,ibrahimden gelen tüm mailleri kontrol et,email_query
+validation_16533,pınara bir eposta yazmama yardım eder misin,email_sendemail
+validation_16543,olly lütfen annemden email alıp almadığımı kontrol et,email_query
+validation_16570,tüm şirket çalışanlarıma bir eposta gönder,email_sendemail
+validation_16573,adrese email mesajı gönder,email_sendemail
+validation_16574,yeni adres,email_sendemail
+validation_16580,google cuma eklediğim hakan için yeni eposta adresini bul,email_query
+validation_16582,bu patronum için doğru alan kodu mu,email_querycontact
+validation_16586,yanıtla,email_sendemail
+validation_16588,lütfen üç aydır konuşmadığım kişileri sil,email_querycontact
+validation_16601,can at gmail nokta com adresine bir e-posta göndermek istiyorum,email_sendemail
+validation_16611,kızıma seni seviyorum diye eposta gönder,email_sendemail
+validation_16612,anneme doğum günün kutlu olsun diye eposta gönder,email_sendemail
+validation_16615,lütfen bana meltemin bana herhangi bir eposta gönderip göndermediğini söyle,email_query
+validation_16641,patrondan hiç yeni gelen eposta var mı,email_query
+validation_16653,son bir saat içinde herhangi bir eposta aldım mı,email_query
+validation_16685,henüz hiç kişisel e-posta geldi mi,email_query
+validation_16699,kız kardeşimden dün gelen e-postamı aç yanıt ver'e tıkla ve benim yanıtım için ses aktivasyonunu aç,email_sendemail
+validation_16709,telefon rehberimde kaç kişi var,email_querycontact
+validation_16723,ahmet'in bana ne hakkında e-posta gönderdiğini görebiliyor musun,email_query
+validation_16726,bob'dan toplantı kelimesini içeren konuyla ilgili e-postaları bulmak istiyorum,email_query
+validation_16744,lütfen benim annem e email gönder,email_sendemail
+validation_16745,cengiz bana bir e-posta gönderdi mi,email_query
+validation_16750,e-postama bak,email_query
+validation_16768,ayşe'nin son e-postasını aç,email_sendemail
+validation_16769,iletişim için eposta ara,email_query
+validation_16770,kişi bul,email_query
+validation_16774,e-postamı aç,email_query
+validation_16779,can adındaki kişiyi aç,email_querycontact
+validation_16788,en son kime e-posta gönderdim,email_query
+validation_16795,bugünün gelen kutusundaki emaillerin konu satırı ne ve gönderenleri kimler,email_query
+validation_16818,lütfen kişi listemi aç,email_querycontact
+validation_16821,deryanın iletişim bilgilerini aç,email_querycontact
+validation_16825,hasan lidar dan gelen tüm emailleri kontrol et,email_query
+validation_16829,melihe yanıt gönder,email_sendemail
+validation_16833,yeni herhangi bir e-postam var mı,email_query
+validation_16840,tayfuna eposta gönder,email_sendemail
+validation_16843,benim mailimi kontrol et,email_query
+validation_16848,sunaya email göndermem ve bir şeyden bahsetmem gerek,email_sendemail
+validation_16850,okunmamışları göster,email_query
+validation_16877,gelen kutumda yeni e-postalar var mı,email_query
+validation_16881,maili cevapla,email_sendemail
+validation_16885,bayan palmer'a bir e-posta gönderin ve ona dean'in son ödevini teslim edip etmediğini sorun,email_sendemail
+validation_16903,son e-postama bir yanıt gönder,email_sendemail
+validation_16929,muratın epostasını altı otuz yanıtıyla cevapla,email_sendemail
+validation_16945,e-postalarım neler,email_query
+validation_16971,jean'in e-postasını yanıtlamak istiyorum,email_sendemail
+validation_16991,jane doe'den gelen e-postaları kontrol et,email_query
+validation_17006,hiç yeni e-posta var mı,email_query
+validation_17009,benim için gelen kutusuna göre kontrol et,email_query
+validation_17017,bu emaili yeni kişi yap,email_addcontact
+validation_17018,kişilere kaydet,email_addcontact
+validation_17034,bana yakın tarihli tüm e-postaları ver,email_query
+validation_17035,son e-posta etkinliğim nedir,email_query
+validation_17037,bana ilgili kişi e-posta bilgilerini ver,email_querycontact
+validation_17046,lütfen bana mahmut dan yeni epostalar bildir,email_query
+validation_17048,bana sadece ceren'den gelen yeni e-postaları bildir,email_query
+validation_17074,öğleden sonra beşten beri hiç e-posta aldım mı,email_query
+validation_17076,bugün aliden hiç eposta aldım mi,email_query
+validation_17080,şirket çalışanıma bugünkü planlanmış toplantı bilgilerini içeren bir e-posta gönder,email_sendemail
+validation_17082,azradan bugün yeni email almış mıyım,email_query
+validation_17093,meliha ya eposta gönder,email_sendemail
+validation_17102,raci'nin telefon numarasını ara,email_querycontact
+validation_17121,yeni mailleri bildir,email_query
+validation_17137,okunmamış kaç mesajım var,email_query
+validation_17140,lütfen az önce okuduğum epostayı yanıtla,email_sendemail
+validation_17153,bert bugün bana yazdı mı,email_query
+validation_17167,alex'in adresi nedir,email_querycontact

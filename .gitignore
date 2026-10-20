@@ -1,0 +1,37 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Hugging Face cache
+.cache/
+.huggingface/
+
+# Raw datasets
+data/raw/
+
+# Generated experiment outputs
+outputs/
+
+# Trained model files
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# OS files
+.DS_Store
+Thumbs.db
