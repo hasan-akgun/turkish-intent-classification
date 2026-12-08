@@ -1,0 +1,2 @@
+# Install after requirements.txt. For CUDA-specific wheels, see https://pytorch.org/get-started/locally/.
+torch>=2.6,<3
