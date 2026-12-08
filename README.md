@@ -1,6 +1,6 @@
 # Turkish Intent Classification
 
-An NLP course project comparing lightweight Turkish intent classifiers with larger language models. We use the **Turkish subset of [Amazon MASSIVE](https://huggingface.co/datasets/AmazonScience/massive)** (60 intent classes) and investigate classification accuracy, out-of-distribution (OOD) detection, latency, and resource usage.
+An NLP and deep learning course project comparing lightweight Turkish intent classifiers with larger language models. We use the **Turkish subset of [Amazon MASSIVE](https://huggingface.co/datasets/AmazonScience/massive)** (60 intent classes) and investigate classification accuracy, out-of-distribution (OOD) detection, latency, and resource usage.
 
 ## Requirements
 
@@ -75,6 +75,7 @@ The dataset contains **60 intent labels**. Use **train** for fitting, **validati
 configs/               Intent-to-ID mapping
 src/data/              Dataset preparation and analysis
 src/evaluation/        Shared evaluation code
+src/models/            Train-from-scratch neural baselines
 data/raw/              Locally cached dataset
 data/processed/        Prepared CSV splits
 outputs/               Analysis and model results
@@ -93,6 +94,54 @@ Run this command **after** generating the prediction file. It writes accuracy, m
 
 ## Planned Experiments
 
-TF-IDF + Logistic Regression, small/strong Turkish transformer encoders, frontier LLM comparison, OOD rejection, followed by quantization, knowledge distillation, and LLM fallback experiments.
+TF-IDF + Logistic Regression, TextCNN and BiLSTM baselines, small/strong Turkish transformer encoders, frontier LLM comparison, OOD rejection, followed by quantization, knowledge distillation, and LLM fallback experiments.
 
 **Dataset source:** [Amazon MASSIVE on Hugging Face](https://huggingface.co/datasets/AmazonScience/massive).
+
+## Deep Learning Baselines
+
+Two small PyTorch models are trained **from scratch** on the existing MASSIVE Turkish train split:
+
+- **TextCNN:** trainable 64-dimensional word embeddings, parallel 1D convolutions (kernel sizes 3, 5, and 7), ReLU, masked global max pooling, dropout and a 60-class linear head.
+- **BiLSTM:** trainable 64-dimensional word embeddings, bidirectional LSTM with 64 hidden units per direction, dropout and a 60-class linear head. Packed sequences exclude padding from recurrence.
+
+The vocabulary is built only from the training split. Both architectures use identical tokenization, cross-entropy loss, AdamW, gradient clipping, validation Macro-F1 checkpoint selection and early stopping. Official data splits and the shared evaluation script remain unchanged.
+
+Install the additional dependency in the existing virtual environment:
+
+```bash
+python -m pip install -r requirements-deep-learning.txt
+```
+
+From the repository root, train the two models on CPU (CUDA is optional via `--device cuda`):
+
+```bash
+python -m src.models.train_neural --model textcnn
+python -m src.models.train_neural --model bilstm
+```
+
+Each training run saves:
+
+- `outputs/neural/<run-name>/best.pt`: best checkpoint, vocabulary and label mapping.
+- `outputs/neural/<run-name>/history.csv`: epoch-level train/validation loss, accuracy and Macro-F1 for learning curves.
+- `outputs/neural/<run-name>/summary.json`: hyperparameters, parameter count, training time and best validation score.
+- `outputs/predictions/<run-name>_validation.csv`: sample ID, predicted intent and maximum softmax confidence.
+- `outputs/metrics/<run-name>/`: shared evaluation reports and confusion matrix.
+
+Default run names are `textcnn` and `bilstm`. Use a unique `--run-name` for each additional experiment to avoid overwriting its outputs. For example, a simple regularization ablation:
+
+```bash
+python -m src.models.train_neural --model textcnn --dropout 0 --run-name textcnn_no_dropout
+python -m src.models.train_neural --model bilstm --dropout 0 --run-name bilstm_no_dropout
+```
+
+Select configurations using validation scores. Once the model configurations are fixed, evaluate their saved checkpoints on the untouched test split:
+
+```bash
+python -m src.models.train_neural --model textcnn --test-only
+python -m src.models.train_neural --model bilstm --test-only
+```
+
+For an alternative run, pass its original `--run-name` and matching `--model` with `--test-only`. Do not tune hyperparameters using test results. Compare the final models using the same official split, Macro-F1, accuracy, parameter count and training time. Keep the classical and pretrained Transformer baselines for the NLP comparison. Review the existing cross-split duplicate analysis when interpreting results.
+
+No benchmark scores are claimed until training and evaluation on MASSIVE have been completed. Softmax confidence is recorded for future OOD experiments; it is not itself a validated OOD detector.
