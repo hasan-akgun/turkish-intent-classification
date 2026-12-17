@@ -145,3 +145,20 @@ python -m src.models.train_neural --model bilstm --test-only
 For an alternative run, pass its original `--run-name` and matching `--model` with `--test-only`. Do not tune hyperparameters using test results. Compare the final models using the same official split, Macro-F1, accuracy, parameter count and training time. Keep the classical and pretrained Transformer baselines for the NLP comparison. Review the existing cross-split duplicate analysis when interpreting results.
 
 No benchmark scores are claimed until training and evaluation on MASSIVE have been completed. Softmax confidence is recorded for future OOD experiments; it is not itself a validated OOD detector.
+
+## Small Turkish Transformer (DistilBERTurk)
+
+After preparing MASSIVE, install the transformer dependencies and run a short pilot:
+
+```bash
+python -m pip install -r requirements-transformer.txt
+python -m src.models.train_transformer --pilot --run-name distilberturk_pilot
+```
+
+After a successful pilot, run full training (add `--device cuda` if available):
+
+```bash
+python -m src.models.train_transformer --run-name distilberturk_seed42
+```
+
+Use unique run names for alternative learning rates, batch sizes and seeds. The best checkpoint is selected by validation Macro-F1. The tokenizer and model are saved under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover only a sampled subset and are not passed to the full evaluator. No test data is used.
