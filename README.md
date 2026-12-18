@@ -155,10 +155,28 @@ python -m pip install -r requirements-transformer.txt
 python -m src.models.train_transformer --pilot --run-name distilberturk_pilot
 ```
 
-After a successful pilot, run full training (add `--device cuda` if available):
+After a successful pilot, run full training on CPU:
 
 ```bash
 python -m src.models.train_transformer --run-name distilberturk_seed42
 ```
 
-Use unique run names for alternative learning rates, batch sizes and seeds. The best checkpoint is selected by validation Macro-F1. The tokenizer and model are saved under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover only a sampled subset and are not passed to the full evaluator. No test data is used.
+Use unique run names. The trainer selects the best checkpoint by validation Macro-F1 across all 60 labels and saves the model and tokenizer under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover a sampled subset. All runs use train and validation only.
+
+### Reproduce the Windows CUDA validation run
+
+The reported run used Python 3.13.1 on Windows, PyTorch `2.11.0+cu128`, and Transformers `5.24.1`. From the repository root, use the project `.venv`. If it does not exist, create it with `py -3.13 -m venv .venv` using Python 3.13.1.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install 'torch==2.11.0+cu128' --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-transformer.txt 'transformers==5.24.1'
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(), 'CUDA is unavailable'; print(torch.cuda.get_device_name(0))"
+```
+
+```powershell
+$env:HF_HOME = Join-Path $PWD.Path '.venv\huggingface'
+.\.venv\Scripts\python.exe -m src.models.train_transformer --run-name distilberturk_full_seed42_bs16 --device cuda --epochs 3 --batch-size 16 --learning-rate 2e-5 --seed 42
+```
+
+With an empty cache, leave `HF_HUB_OFFLINE` unset so the trainer can download the pinned model and tokenizer. Once they are cached, set `$env:HF_HUB_OFFLINE = '1'` to run offline. The trainer uses four CPU threads by default.
