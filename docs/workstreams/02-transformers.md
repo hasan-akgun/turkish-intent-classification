@@ -12,7 +12,7 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 - [x] Fine-tune BERTurk using the same splits and evaluator, with comparable tuning budget. Compare per-class F1/confusion matrices with the smaller encoder.
 - [x] Run a small validation-only learning-rate and batch-size sweep. Record parameters, checkpoint size, training time and learning curves.
 
-- [ ] If resources permit, repeat the selected configurations with multiple seeds (target three).
+- [x] Repeat the selected configurations with three seeds and summarize validation Macro-F1.
 - [x] Save checkpoint and tokenizer together. Verify independent reload and arbitrary unlabeled text inference, including OOD inputs. Export one ID prediction per sample, maximum softmax confidence and optional ordered logits.
 
 - [ ] Run final test evaluation after the team freezes configurations.
@@ -105,9 +105,34 @@ On 2026-12-18, all four new runs completed with trainer commit `1703db4`. The fo
 | BERTurk | `3e-5` | 16 | 0.7687, 0.8004, **0.8248** | 86.47% | 250.90 s | 262.21 s |
 | BERTurk | `2e-5` | 32 | 0.6481, 0.7667, 0.7870 | 85.88% | 187.04 s | 198.36 s |
 
-Use `distilberturk_sweep_lr3e5_bs16_seed42` and `berturk_sweep_lr3e5_bs16_seed42` as the validation-selected candidates for the freeze. Improvements over the original configurations were 0.0442 and 0.0193 Macro-F1, respectively, at seed 42. A repeat across seeds is optional, pending GPU time. Parameter counts and checkpoint sizes matched the original runs. Peak PyTorch CUDA allocations were 1.29–1.30 GiB for DistilBERTurk and 2.09–2.10 GiB for BERTurk. These command timings measure training and evaluation wall time on the sweep host. The inference benchmark has its own workload and timing protocol.
+The seed-42 sweep selected `3e-5` / batch 16 for both models. Improvements over the original configurations were 0.0442 and 0.0193 Macro-F1 for DistilBERTurk and BERTurk, respectively. Parameter counts and checkpoint sizes matched the original runs. Peak PyTorch CUDA allocations were 1.29–1.30 GiB for DistilBERTurk and 2.09–2.10 GiB for BERTurk. These command timings measure training and evaluation wall time on the sweep host. The inference benchmark has its own workload and timing protocol.
 
 The six full prediction exports were checked against the official validation IDs and had one row per ID. Recomputed shared-evaluator metrics matched the saved metrics and selected-epoch scores. The local sweep comparison CSV, per-command timings and commands are under `outputs/transformer/validation_sweep_seed42/`. Per-run epoch histories, checkpoint/tokenizer pairs, predictions and evaluator reports use the existing transformer output paths.
+
+### Three-seed validation repeat
+
+Repeat the validation-selected `3e-5` / batch 16 configuration with seeds 43 and 44 for each encoder. Keep the pinned weights, official train and validation splits, three epochs, CUDA and four PyTorch CPU threads from seed 42. Each run starts from its pinned pretrained encoder. The trainer chooses the checkpoint with the highest validation Macro-F1 over all 60 labels. Compute the mean and sample standard deviation (denominator `n - 1`) from the three selected-checkpoint scores per encoder. This repeat does not retune the configuration or use the test split.
+
+The estimate was 14–17 minutes on the RTX 3050 Laptop GPU. Two repetitions of the measured seed-42 commands (154.56 seconds for DistilBERTurk and 262.21 seconds for BERTurk) give 13m 54s before smoke checks. Both encoders passed a seed-43 CUDA smoke test with one epoch on 128 train and 64 validation examples. The smoke scores are excluded from the aggregate.
+
+```powershell
+$env:HF_HOME = Join-Path $PWD.Path '.venv/huggingface'
+$env:HF_HUB_OFFLINE = '1'
+foreach ($seed in 43, 44) {
+    foreach ($model in 'distilberturk', 'berturk') {
+        .\.venv\Scripts\python.exe -m src.models.train_transformer --model $model --run-name "${model}_repeat_lr3e5_bs16_seed$seed" --device cuda --epochs 3 --batch-size 16 --learning-rate 3e-5 --seed $seed --threads 4
+    }
+}
+```
+
+All four repeats completed on 2026-12-18 at trainer commit `e4f08f5`. Their combined command wall time was 839.34 seconds (13m 59s), plus about 21 seconds for the two pilots. The repeats spent 794.12 seconds in the trainer epoch loops. Every full run selected epoch 3 by validation Macro-F1. Recomputed scores using the shared evaluator matched the saved results on all 2,033 validation samples per run.
+
+| Encoder | Seed 42 | Seed 43 | Seed 44 | Mean Macro-F1 | Sample SD |
+|---|---:|---:|---:|---:|---:|
+| DistilBERTurk | 0.77920 | 0.76178 | 0.77341 | 0.77146 | 0.00887 |
+| BERTurk | 0.82482 | 0.82090 | 0.81825 | 0.82133 | 0.00331 |
+
+Seed 42 also informed configuration selection in the sweep. The aggregate describes seed variability on the same validation split. Per-seed results, aggregate statistics, commands and timings are in `outputs/transformer/validation_seed_repeats/`. Each run's checkpoint, tokenizer, epoch history and evaluator outputs use the existing output paths.
 
 ## Run inference from a saved checkpoint
 
