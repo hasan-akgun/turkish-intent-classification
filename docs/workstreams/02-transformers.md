@@ -10,7 +10,9 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 - [x] Implement one reusable Transformer training CLI for both models. Read existing CSVs, use exact numeric label_to_id mapping and inverse id2label, tokenize using the model's tokenizer, apply padding/truncation and attention masks. Choose max length from train length distribution and record truncation.
 - [x] Fine-tune DistilBERTurk with a 60-class classification head on train. Select the best checkpoint by validation Macro-F1 over 60 labels and record the configuration.
 - [x] Fine-tune BERTurk using the same splits and evaluator, with comparable tuning budget. Compare per-class F1/confusion matrices with the smaller encoder.
-- [ ] Run a small validation-only learning-rate/batch-size sweep; if resources permit repeat the chosen configuration with multiple seeds (target three). Record parameters, checkpoint size, training time, learning curves and resource constraints.
+- [x] Run a small validation-only learning-rate and batch-size sweep. Record parameters, checkpoint size, training time and learning curves.
+
+- [ ] If resources permit, repeat the selected configurations with multiple seeds (target three).
 - [x] Save checkpoint and tokenizer together. Verify independent reload and arbitrary unlabeled text inference, including OOD inputs. Export one ID prediction per sample, maximum softmax confidence and optional ordered logits.
 
 - [ ] Run final test evaluation after the team freezes configurations.
@@ -75,6 +77,38 @@ The shared evaluator wrote each run's `validation_metrics.json`, `validation_cla
 
 BERTurk used 110,663,484 parameters, a 443,436,759-byte checkpoint including the tokenizer, 277.48 seconds in the trainer's epoch loop and 2.09 GiB peak PyTorch CUDA allocation. DistilBERTurk used 68,134,716 parameters, 273,310,619 checkpoint bytes, 182.84 seconds in the epoch loop and 1.29 GiB peak allocation. The BERTurk command took 301.28 seconds end to end. Checkpoints, summaries and epoch histories are under `outputs/transformer/<run-name>/`.
 
+### Validation-only learning-rate and batch-size sweep
+
+The sweep reused each encoder's `2e-5` / batch 16 baseline and trained two alternatives per encoder. The learning-rate run used `3e-5` / batch 16, and the batch-size run used `2e-5` / batch 32. Each new run used the same pinned encoder and tokenizer, AdamW, seed 42, four PyTorch CPU threads, three epochs, CUDA and the official train and validation splits. Batch size 32 changes the number of optimizer steps per epoch. The sweep did not combine the two alternative settings or use the test split.
+
+The estimate was 15–19 minutes on the RTX 3050 Laptop GPU, based on the previous 200.82-second and 301.28-second runs. Before the full runs, both encoders completed a one-epoch CUDA smoke test at batch size 32 and learning rate `3e-5` on 128 training and 64 validation examples. Peak PyTorch CUDA allocations were 1.30 GiB for DistilBERTurk and 2.10 GiB for BERTurk. Pilot scores were excluded from selection.
+
+From the repository root, with the pinned weights already cached, the four full commands can be reproduced as follows. Use new run names when repeating the sweep.
+
+```powershell
+$env:HF_HOME = Join-Path $PWD.Path '.venv/huggingface'
+$env:HF_HUB_OFFLINE = '1'
+foreach ($model in 'distilberturk', 'berturk') {
+    .\.venv\Scripts\python.exe -m src.models.train_transformer --model $model --run-name "${model}_sweep_lr3e5_bs16_seed42" --device cuda --epochs 3 --batch-size 16 --learning-rate 3e-5 --seed 42 --threads 4
+    .\.venv\Scripts\python.exe -m src.models.train_transformer --model $model --run-name "${model}_sweep_lr2e5_bs32_seed42" --device cuda --epochs 3 --batch-size 32 --learning-rate 2e-5 --seed 42 --threads 4
+}
+```
+
+On 2026-12-18, all four new runs completed with trainer commit `1703db4`. The four commands took 726.53 seconds (12m 7s) end to end, including 682.07 seconds in the trainers' epoch loops. The earlier estimate included both pilots. Each full run used 11,514 train and 2,033 validation examples and a 20-token cap. Epoch 3 had the highest validation Macro-F1 over 60 labels in all six runs.
+
+| Encoder | Learning rate | Batch | Validation Macro-F1 by epoch | Validation accuracy | Epoch-loop time | Command time |
+|---|---:|---:|---|---:|---:|---:|
+| DistilBERTurk | `2e-5` | 16 | 0.4826, 0.6777, 0.7350 | 83.37% | 182.84 s | 200.82 s |
+| DistilBERTurk | `3e-5` | 16 | 0.6002, 0.7176, **0.7792** | 84.75% | 143.31 s | 154.56 s |
+| DistilBERTurk | `2e-5` | 32 | 0.3122, 0.5964, 0.6942 | 81.85% | 100.82 s | 111.41 s |
+| BERTurk | `2e-5` | 16 | 0.7122, 0.7916, 0.8055 | 86.23% | 277.48 s | 301.28 s |
+| BERTurk | `3e-5` | 16 | 0.7687, 0.8004, **0.8248** | 86.47% | 250.90 s | 262.21 s |
+| BERTurk | `2e-5` | 32 | 0.6481, 0.7667, 0.7870 | 85.88% | 187.04 s | 198.36 s |
+
+Use `distilberturk_sweep_lr3e5_bs16_seed42` and `berturk_sweep_lr3e5_bs16_seed42` as the validation-selected candidates for the freeze. Improvements over the original configurations were 0.0442 and 0.0193 Macro-F1, respectively, at seed 42. A repeat across seeds is optional, pending GPU time. Parameter counts and checkpoint sizes matched the original runs. Peak PyTorch CUDA allocations were 1.29–1.30 GiB for DistilBERTurk and 2.09–2.10 GiB for BERTurk. These command timings measure training and evaluation wall time on the sweep host. The inference benchmark has its own workload and timing protocol.
+
+The six full prediction exports were checked against the official validation IDs and had one row per ID. Recomputed shared-evaluator metrics matched the saved metrics and selected-epoch scores. The local sweep comparison CSV, per-command timings and commands are under `outputs/transformer/validation_sweep_seed42/`. Per-run epoch histories, checkpoint/tokenizer pairs, predictions and evaluator reports use the existing transformer output paths.
+
 ## Run inference from a saved checkpoint
 
 Give collaborators the run directory's `best/` and `summary.json` together. The inference command loads the tokenizer and weights from `best/` and uses the training run's recorded maximum sequence length. Use the run name as the checkpoint identifier and keep the accompanying summary for the pinned model revision.
@@ -90,7 +124,7 @@ For arbitrary text, supply a UTF-8 CSV with `sample_id,text` and unique sample I
 
 On 2026-12-18, offline reloads of both full runs reproduced all 2,033 validation labels per model and matched the original shared-evaluator metrics. DistilBERTurk on CUDA reproduced confidence exactly. BERTurk on CPU differed by at most `3.9e-6` from the original CUDA confidence. A three-row unlabeled Turkish smoke test exercised both models on CPU, including unsupported requests and an input longer than the training token cap. It verified row order, leading-zero IDs, all 60 logit columns and softmax consistency. The reload predictions and evaluator reports are under `outputs/predictions/transformer_reload/` and `outputs/metrics/<run-name>_reload/`.
 
-The remaining validation-only learning-rate and batch-size sweep can run independently once the GPU time budget is agreed. Final ID test evaluation requires a team freeze. Final OOD evaluation also requires Member 3's reviewed splits and validation-selected thresholds. Cross-model speed comparisons require Member 4's common benchmark workload and timing settings.
+Final ID test evaluation requires a team freeze. Final OOD evaluation also requires Member 3's reviewed splits and validation-selected thresholds. Cross-model speed comparisons require Member 4's common benchmark workload and timing settings.
 
 ## Handoff and acceptance
 Member 3 receives tokenizer/checkpoint loading instructions, confidence and optional logits in label ID order. Member 4 receives exact model revisions, checkpoint locations, parameter counts, size, training time, settings, prediction files and benchmark adapter. Done when both encoders have runnable training and independent inference, saved tokenizer/checkpoint, validation metrics, training curves, shared evaluator results, frozen configuration and final test results. If GPU access prevents training, record the blocker and pilot evidence.
