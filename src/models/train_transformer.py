@@ -23,6 +23,7 @@ from src.evaluation.evaluate import evaluate
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "outputs"
 MODEL = "dbmdz/distilbert-base-turkish-cased"
+MODEL_REVISION = "8ecd4d034c2612d4c5940795b4f2552a9f3543d6"
 
 
 def load_split(name):
@@ -99,7 +100,7 @@ def main():
         parser.error("Run already exists; choose a new --run-name.")
 
     train, validation = load_split("train"), load_split("validation")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION)
     lengths = pd.Series([len(ids) for ids in tokenizer(train["text"].tolist(), truncation=False, verbose=False)["input_ids"]])
     max_length = min(128, max(8, int(lengths.quantile(0.99, interpolation="higher"))))
     truncation_rate = float((lengths > max_length).mean())
@@ -108,7 +109,9 @@ def main():
         validation = validation.sample(n=min(64, len(validation)), random_state=args.seed)
     train_loader = make_loader(train, tokenizer, labels, max_length, args.batch_size, True, args.seed)
     validation_loader = make_loader(validation, tokenizer, labels, max_length, args.batch_size)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL, num_labels=len(labels), label2id=labels, id2label=id_to_label).to(device)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        MODEL, revision=MODEL_REVISION, num_labels=len(labels), label2id=labels, id2label=id_to_label
+    ).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
     run_dir.mkdir(parents=True)
     history, best_f1, best_epoch = [], -1.0, 0
@@ -136,7 +139,7 @@ def main():
     pd.DataFrame({"sample_id": validation["sample_id"].tolist(), "predicted_label": [id_to_label[index] for index in predictions], "confidence": confidences}).to_csv(path, index=False)
     if not args.pilot:
         evaluate("validation", path, args.run_name)
-    summary = {"config": vars(args), "model": MODEL, "model_revision": getattr(model.config, "_commit_hash", None), "max_length": max_length, "train_truncation_rate": truncation_rate, "train_samples": len(train), "validation_samples": len(validation), "parameters": parameters, "best_epoch": best_epoch, "best_validation_macro_f1_60": best_f1, "training_seconds": elapsed, "peak_cuda_allocated_bytes": peak_cuda, "torch_version": str(torch.__version__), "transformers_version": transformers.__version__}
+    summary = {"config": vars(args), "model": MODEL, "model_revision": MODEL_REVISION, "max_length": max_length, "train_truncation_rate": truncation_rate, "train_samples": len(train), "validation_samples": len(validation), "parameters": parameters, "best_epoch": best_epoch, "best_validation_macro_f1_60": best_f1, "training_seconds": elapsed, "peak_cuda_allocated_bytes": peak_cuda, "torch_version": str(torch.__version__), "transformers_version": transformers.__version__}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"Results: {run_dir}")
 
