@@ -1,0 +1,94 @@
+{
+  "command": "python -m src.models.train_tfidf --run-name tfidf_charwb35_c5_seed42 --analyzer char_wb --ngram-range 3 5 --c 5 --seed 42 --threads 4",
+  "git_head": "5b889a834256973d7629d25ac12340bc368e4d87",
+  "trainer_sha256": "0e3d94e3a47f86eca290c0043b6186760a2c151447967b89fd9a5613d37ec9f3",
+  "dataset": "MASSIVE tr-TR",
+  "train_samples": 11514,
+  "input_sha256": {
+    "train.csv": "58c495c32e05c71edfcba59c5e043f4f974a8abf01ec785b0bb06854ad560ca3",
+    "validation.csv": "972662afc6567472d45519c730daf8b821f9a4e583ee21084158c274aa6ec740",
+    "label_to_id.json": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d"
+  },
+  "config": {
+    "run_name": "tfidf_charwb35_c5_seed42",
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "c": 5.0,
+    "seed": 42,
+    "threads": 4
+  },
+  "tfidf": {
+    "analyzer": "char_wb",
+    "binary": false,
+    "decode_error": "strict",
+    "dtype": "float64",
+    "encoding": "utf-8",
+    "input": "content",
+    "lowercase": true,
+    "max_df": 1.0,
+    "max_features": null,
+    "min_df": 1,
+    "ngram_range": [
+      3,
+      5
+    ],
+    "norm": "l2",
+    "preprocessor": null,
+    "smooth_idf": true,
+    "stop_words": null,
+    "strip_accents": null,
+    "sublinear_tf": false,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "tokenizer": null,
+    "use_idf": true,
+    "vocabulary": null
+  },
+  "classifier": {
+    "C": 5.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 500,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "iterations": [
+    84
+  ],
+  "vocabulary_size": 43778,
+  "classifier_parameters": 2626740,
+  "precision": "float64",
+  "device": "cpu",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.13.17",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "training_seconds": 26.71517159999985,
+  "checkpoint": "outputs/tfidf/tfidf_charwb35_c5_seed42/model.joblib",
+  "checkpoint_bytes": 21839029,
+  "checkpoint_sha256": "fb62a4b8848839ae3214aaf0c62afc43ff54f6297032fced291bb7f7b5825085",
+  "validation": {
+    "samples": 2033,
+    "present_classes": 59,
+    "accuracy": 0.8278406296114117,
+    "macro_f1_present": 0.8100381492093779,
+    "macro_f1_60": 0.7965375133892215
+  }
+}
