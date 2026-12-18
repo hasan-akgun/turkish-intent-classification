@@ -145,3 +145,38 @@ python -m src.models.train_neural --model bilstm --test-only
 For an alternative run, pass its original `--run-name` and matching `--model` with `--test-only`. Do not tune hyperparameters using test results. Compare the final models using the same official split, Macro-F1, accuracy, parameter count and training time. Keep the classical and pretrained Transformer baselines for the NLP comparison. Review the existing cross-split duplicate analysis when interpreting results.
 
 No benchmark scores are claimed until training and evaluation on MASSIVE have been completed. Softmax confidence is recorded for future OOD experiments; it is not itself a validated OOD detector.
+
+## Small Turkish Transformer (DistilBERTurk)
+
+After preparing MASSIVE, install the transformer dependencies and run a short pilot:
+
+```bash
+python -m pip install -r requirements-transformer.txt
+python -m src.models.train_transformer --pilot --run-name distilberturk_pilot
+```
+
+After a successful pilot, run full training on CPU:
+
+```bash
+python -m src.models.train_transformer --run-name distilberturk_seed42
+```
+
+Use unique run names. The trainer selects the best checkpoint by validation Macro-F1 across all 60 labels and saves the model and tokenizer under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover a sampled subset. All runs use train and validation only.
+
+### Reproduce the Windows CUDA validation run
+
+The reported run used Python 3.13.1 on Windows, PyTorch `2.11.0+cu128`, and Transformers `5.24.1`. From the repository root, use the project `.venv`. If it does not exist, create it with `py -3.13 -m venv .venv` using Python 3.13.1.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install 'torch==2.11.0+cu128' --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-transformer.txt 'transformers==5.24.1'
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.version.cuda); assert torch.cuda.is_available(), 'CUDA is unavailable'; print(torch.cuda.get_device_name(0))"
+```
+
+```powershell
+$env:HF_HOME = Join-Path $PWD.Path '.venv\huggingface'
+.\.venv\Scripts\python.exe -m src.models.train_transformer --run-name distilberturk_full_seed42_bs16 --device cuda --epochs 3 --batch-size 16 --learning-rate 2e-5 --seed 42
+```
+
+With an empty cache, leave `HF_HUB_OFFLINE` unset so the trainer can download the pinned model and tokenizer. Once they are cached, set `$env:HF_HUB_OFFLINE = '1'` to run offline. The trainer uses four CPU threads by default.
