@@ -41,3 +41,22 @@ def test_failures_are_not_rejections():
     assert metrics["id_false_rejection_rate"] == 0.5
     assert metrics["ood_correct_rejection_rate"] == 0.5 and metrics["ood_failure_rate"] == 0.5
     assert metrics["auroc"] == 1.0
+
+
+def test_annotation_sheet_roundtrip():
+    import annotation_sheets as sheets
+
+    pool = pd.DataFrame({
+        "text": ["uçak modunu aç", "bu kodu düzelt", "hava nasıl"],
+        "ood_type": ["near", "far", "near"], "source": ["m"] * 3, "group_id": ["a", "b", "c"],
+        "annotator_1": [""] * 3, "annotator_2": [""] * 3, "adjudicated": [""] * 3,
+    })
+    sheet = sheets.export_sheet(pool, "annotator_1")
+    assert list(sheet.columns) == ["row_id", "text", "label"]
+    sheet["label"] = sheet["text"].map({"uçak modunu aç": "near", "bu kodu düzelt": "far", "hava nasıl": "id"})
+    merged, done, empty = sheets.merge_sheet(pool, sheet, "annotator_1")
+    assert (done, empty) == (3, 0)
+    assert list(merged["annotator_1"]) == ["near", "far", "id"]
+    merged["annotator_2"] = ["near", "near", "id"]
+    adjudication = sheets.export_sheet(merged, "adjudicated", disagreements_only=True)
+    assert list(adjudication["text"]) == ["bu kodu düzelt"]

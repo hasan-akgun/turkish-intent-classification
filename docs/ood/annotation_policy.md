@@ -1,4 +1,4 @@
-# OOD annotation policy (draft v0.1)
+# OOD annotation policy (draft v0.2)
 
 Workstream: Member 3, feature/ood-detection. Status: draft, needs team review.
 
@@ -6,7 +6,7 @@ Workstream: Member 3, feature/ood-detection. Status: draft, needs team review.
 - **ID (supported):** the request clearly belongs to one of the 60 labels in `configs/label_to_id.json`.
 - **OOD (unsupported):** no supported label fits; the expected decision is `UNKNOWN`.
   - **near:** assistant-style request that resembles supported intents but asks for an unsupported operation
-    (e.g. `uçak modunu aç`, `annemi görüntülü ara`).
+    (e.g. `uçak modunu aç`, `ahmet'e beş yüz lira gönder`).
   - **far:** request from an unrelated domain (e.g. `bu python kodundaki hatayı bul`).
 
 ## Rules
@@ -21,6 +21,14 @@ Workstream: Member 3, feature/ood-detection. Status: draft, needs team review.
    - `calendar_set`: reminders, including `faturalarımı ödemem gerektiğini hatırlat`.
    - `iot_*`: light brightness/colour (`parlaklığı yüzde elliye ayarla` is `iot_hue_lightchange`) and smart
      plugs; train even labels `kablosuz interneti kapat` as `iot_wemo_off`, so wifi requests are not safe OOD.
+   - `iot_wemo_on`/`iot_wemo_off` also cover appliances switched on or off: train has `çamaşır makinesini başlat`,
+     `fırını çalıştır`, `akıllı şarjı aç` and `klimayı kapat`.
+   - Phone calls are not safe OOD: train labels `sarah'ı ara` as `calendar_set` and `benim için arar mısın` as
+     `general_quirky`.
+   - Restaurant booking is ID: train labels `sushico'ya iki kişilik rezervasyon yapın` as `recommendation_locations`.
+   - `general_quirky` also contains a few requests for help the assistant cannot give, such as
+     `kodlama hatalarını ayıklama konusunda yardımcı olmanı istiyorum` and `matematik problemleri çözmek istiyorum`.
+     Concrete task requests (`bu python kodundaki hatayı bul`) are proposed as far OOD; see the open questions.
    - `transport_query`: directions (`bana en yakın mcdonalds için yol tarifi ver`); starting turn-by-turn
      navigation is a borderline near case and needs careful review.
    Prefer OOD examples that ask for an unsupported **action**, not a question. Borderline cases go to
@@ -53,14 +61,40 @@ Collect about 20% extra (around 480 candidates) because some rows will be exclud
 exists it is frozen; thresholds and models are selected on validation only.
 
 ## Candidate topics
-- near: device settings (airplane mode, screen lock, bluetooth pairing), phone and video calls, money transfers
-  and bill payment (the action, not a reminder), hotel or restaurant booking, installing or updating apps,
-  photo and file backup, starting turn-by-turn navigation, translation.
+- near: device settings (airplane mode, screen lock, bluetooth pairing, language, battery saver), money transfers
+  and bill payment (the action, not a reminder), banking and investment orders, subscriptions and accounts,
+  installing, updating or removing apps, photo and file backup, camera and screenshots, printing and casting,
+  starting turn-by-turn navigation, translation, thermostats and car remote control, online shopping and returns.
 - far: writing or debugging code, summarising documents, essay or poem writing, citation formatting,
   spreadsheet analysis, image editing, personal legal or medical review.
 Each topic must be checked against train utterances before use (search `data/processed/train.csv`).
 
+## Pool status
+`data/ood/raw_pool.csv` (2026-12-18): 457 candidates in 153 paraphrase groups, 229 proposed near and 228 proposed
+far. 18 rows are `manual_member3` (from the template, without the phone-call group); 439 rows are `llm_assisted`
+drafts made with an LLM assistant on 2026-12-18 (model: to be filled in by Member 3). Every row still needs a
+human edit pass and two independent reviews. Each candidate was checked by word overlap against
+`data/processed/train.csv`; groups whose topic appears in train with an ID label (washing machine, oven, smart
+charging, TV control) were dropped. A dry run of `prepare_ood.py` on the unreviewed pool fills 99 to 100 rows
+per split and type with 60 rows in reserve.
+
+Blind review: `src/ood/annotation_sheets.py export` gives each annotator a shuffled sheet with only `row_id` and
+`text`; `merge` writes their labels back into the pool, and `export --annotator adjudicated
+--disagreements-only` gives the third member only the rows the first two disagree on.
+
+## Scoring the frozen transformer checkpoints
+Member 2's handoff (`results/transformers/HANDOFF.md` on `feature/transformer-models`) lets Member 3 score the
+OOD texts with `src/models/predict_transformer.py`; `--include-logits` adds the `logit_<intent>` columns
+that `detect_ood.py --method energy` reads. For each checkpoint:
+1. Score `data/ood/validation.csv` with `predict_transformer.py --include-logits`.
+2. Run `detect_ood.py --id-val <packaged ID validation predictions> --ood-val <OOD validation predictions>`
+   with the agreed `--id-accept-target`; this writes `results/ood/<name>_threshold.json`.
+3. After the team freeze, score `data/ood/test.csv` and the ID test predictions, apply the frozen threshold with
+   `--apply`, and run `evaluate_ood.py`.
+
 ## Open questions for the team
+- Whether concrete code, writing and maths task requests count as far OOD, given the `general_quirky`
+  examples above.
 - Validation ID acceptance target for the threshold (draft default: accept 95% of ID validation).
 - Model owners' prediction files for OOD texts: confirm `confidence`, optional `logit_<intent>` columns in
   `label_to_id.json` order, and the file names.
