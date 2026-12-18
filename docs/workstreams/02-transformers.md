@@ -15,6 +15,10 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 - [x] Repeat the selected configurations with three seeds and summarize validation Macro-F1.
 - [x] Save checkpoint and tokenizer together. Verify independent reload and arbitrary unlabeled text inference, including OOD inputs. Export one ID prediction per sample, maximum softmax confidence and optional ordered logits.
 
+- [x] Select the final checkpoints on validation and prepare the Member 2 freeze manifest and handoff.
+
+- [ ] Confirm the team freeze and agreed checkpoint store.
+
 - [ ] Run final test evaluation after the team freezes configurations.
 
 ## Implementation files
@@ -152,7 +156,8 @@ On 2026-12-18, offline reloads of both full runs reproduced all 2,033 validation
 Final ID test evaluation requires a team freeze. Final OOD evaluation also requires Member 3's reviewed splits and validation-selected thresholds. Cross-model speed comparisons require Member 4's common benchmark workload and timing settings.
 
 ## Handoff and acceptance
-Member 3 receives tokenizer/checkpoint loading instructions, confidence and optional logits in label ID order. Member 4 receives exact model revisions, checkpoint locations, parameter counts, size, training time, settings, prediction files and benchmark adapter. Done when both encoders have runnable training and independent inference, saved tokenizer/checkpoint, validation metrics, training curves, shared evaluator results, frozen configuration and final test results. If GPU access prevents training, record the blocker and pilot evidence.
+
+Seed 42, epoch 3 had the highest validation Macro-F1 for both encoders. The [freeze manifest](../../results/transformers/freeze_manifest.json) records the exact selections, provenance, and file hashes. The [handoff for Members 3 and 4](../../results/transformers/HANDOFF.md) provides the local checkpoint bundle location, validation OOD scoring commands, and benchmark loading instructions. Team agreement and the shared checkpoint store are pending. Final test evaluation remains on hold.
 
 ## Additional target after core delivery
 If time permits, coordinate with Member 1/3/4 on teacher-student distillation and ONNX/INT8. Choose teacher by validation performance, freeze it, cache train-only logits, compare standard vs distilled student at equal training budget. For INT8, verify FP32 ONNX parity before quantization and reselect OOD thresholds on validation. Do not let these targets delay core delivery.
