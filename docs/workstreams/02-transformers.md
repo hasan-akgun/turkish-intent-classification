@@ -11,10 +11,13 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 - [x] Fine-tune DistilBERTurk with a 60-class classification head on train. Select the best checkpoint by validation Macro-F1 over 60 labels and record the configuration.
 - [x] Fine-tune BERTurk using the same splits and evaluator, with comparable tuning budget. Compare per-class F1/confusion matrices with the smaller encoder.
 - [ ] Run a small validation-only learning-rate/batch-size sweep; if resources permit repeat the chosen configuration with multiple seeds (target three). Record parameters, checkpoint size, training time, learning curves and resource constraints.
-- [ ] Save checkpoint and tokenizer together. Verify independent reload and arbitrary unlabeled text inference, including OOD inputs. Export one ID prediction per sample, maximum softmax confidence and optional ordered logits. Final test only after freeze.
+- [x] Save checkpoint and tokenizer together. Verify independent reload and arbitrary unlabeled text inference, including OOD inputs. Export one ID prediction per sample, maximum softmax confidence and optional ordered logits.
+
+- [ ] Run final test evaluation after the team freezes configurations.
 
 ## Implementation files
 - src/models/train_transformer.py — shared fine-tuning entry point and validation prediction export.
+- src/models/predict_transformer.py — offline checkpoint reload and batch inference for unlabeled CSVs or Python callers.
 - The trainer pins each model and its matching tokenizer to the same revision and records the selection in `summary.json`.
 - requirements-transformer.txt — transformer dependencies, installed after base requirements.
 Keep existing neural baselines and shared evaluator intact. Coordinate any common adapter with Members 1, 3 and 4.
@@ -71,6 +74,23 @@ BERTurk was correct on 116 examples DistilBERTurk missed and missed 58 examples 
 The shared evaluator wrote each run's `validation_metrics.json`, `validation_class_report.csv` and `validation_confusion_matrix.csv` under `outputs/metrics/<run-name>/`. The comparison CSVs under `outputs/metrics/transformer_validation_comparison/` give per-intent F1 and signed matrix differences (BERTurk minus DistilBERTurk, actual intent on rows and predicted intent on columns). Full validation predictions are under `outputs/predictions/`.
 
 BERTurk used 110,663,484 parameters, a 443,436,759-byte checkpoint including the tokenizer, 277.48 seconds in the trainer's epoch loop and 2.09 GiB peak PyTorch CUDA allocation. DistilBERTurk used 68,134,716 parameters, 273,310,619 checkpoint bytes, 182.84 seconds in the epoch loop and 1.29 GiB peak allocation. The BERTurk command took 301.28 seconds end to end. Checkpoints, summaries and epoch histories are under `outputs/transformer/<run-name>/`.
+
+## Run inference from a saved checkpoint
+
+Give collaborators the run directory's `best/` and `summary.json` together. The inference command loads the tokenizer and weights from `best/` and uses the training run's recorded maximum sequence length. Use the run name as the checkpoint identifier and keep the accompanying summary for the pinned model revision.
+
+```powershell
+$run = 'berturk_full_seed42_bs16'  # Or distilberturk_full_seed42_bs16
+$predictions = "outputs/predictions/${run}_reload_validation.csv"
+python -m src.models.predict_transformer --run-dir "outputs/transformer/$run" --input data/processed/validation.csv --output $predictions
+python -m src.evaluation.evaluate --split validation --predictions $predictions --model-name "${run}_reload"
+```
+
+For arbitrary text, supply a UTF-8 CSV with `sample_id,text` and unique sample IDs. Additional input columns are ignored. The output preserves input order and includes `sample_id`, `predicted_label`, `confidence`, `model_version`, and `status`. Confidence is maximum softmax over the 60 intents. Member 3 can use it directly for MSP. Add `--include-logits` for `logit_<intent>` columns ordered by numeric label ID. For benchmarking, Member 4 can instantiate `src.models.predict_transformer.TransformerPredictor(run_dir, device="cpu")` outside the timed section and call `.predict(frame, batch_size=1)` for tokenizer-inclusive predictions. The CLI defaults to four PyTorch threads and accepts `--device cuda`.
+
+On 2026-12-18, offline reloads of both full runs reproduced all 2,033 validation labels per model and matched the original shared-evaluator metrics. DistilBERTurk on CUDA reproduced confidence exactly. BERTurk on CPU differed by at most `3.9e-6` from the original CUDA confidence. A three-row unlabeled Turkish smoke test exercised both models on CPU, including unsupported requests and an input longer than the training token cap. It verified row order, leading-zero IDs, all 60 logit columns and softmax consistency. The reload predictions and evaluator reports are under `outputs/predictions/transformer_reload/` and `outputs/metrics/<run-name>_reload/`.
+
+The remaining validation-only learning-rate and batch-size sweep can run independently once the GPU time budget is agreed. Final ID test evaluation requires a team freeze. Final OOD evaluation also requires Member 3's reviewed splits and validation-selected thresholds. Cross-model speed comparisons require Member 4's common benchmark workload and timing settings.
 
 ## Handoff and acceptance
 Member 3 receives tokenizer/checkpoint loading instructions, confidence and optional logits in label ID order. Member 4 receives exact model revisions, checkpoint locations, parameter counts, size, training time, settings, prediction files and benchmark adapter. Done when both encoders have runnable training and independent inference, saved tokenizer/checkpoint, validation metrics, training curves, shared evaluator results, frozen configuration and final test results. If GPU access prevents training, record the blocker and pilot evidence.
