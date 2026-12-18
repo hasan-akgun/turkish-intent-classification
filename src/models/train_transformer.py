@@ -1,4 +1,4 @@
-"""Fine-tune DistilBERTurk on the official MASSIVE Turkish splits.
+"""Fine-tune DistilBERTurk or BERTurk on the official MASSIVE Turkish splits.
 
 Install requirements.txt, requirements-deep-learning.txt and transformers.
 Run from the repository root: python -m src.models.train_transformer --device cuda
@@ -22,8 +22,16 @@ from src.evaluation.evaluate import evaluate
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "outputs"
-MODEL = "dbmdz/distilbert-base-turkish-cased"
-MODEL_REVISION = "8ecd4d034c2612d4c5940795b4f2552a9f3543d6"
+MODELS = {
+    "distilberturk": (
+        "dbmdz/distilbert-base-turkish-cased",
+        "8ecd4d034c2612d4c5940795b4f2552a9f3543d6",
+    ),
+    "berturk": (
+        "dbmdz/bert-base-turkish-cased",
+        "b6e1de16c983e0f2c70664591ea3f22810072608",
+    ),
+}
 
 
 def load_split(name):
@@ -70,7 +78,8 @@ def run_epoch(model, loader, device, num_classes, optimizer=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--run-name", default="distilberturk")
+    parser.add_argument("--model", choices=MODELS, default="distilberturk", help="Pretrained encoder (default: %(default)s).")
+    parser.add_argument("--run-name", help="Unique output name (defaults to the model name for full runs).")
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--learning-rate", type=float, default=2e-5)
@@ -79,11 +88,13 @@ def main():
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--pilot", action="store_true", help="One epoch on up to 128 training and 64 validation examples.")
     args = parser.parse_args()
+    if args.run_name is None:
+        args.run_name = args.model
     if min(args.epochs, args.batch_size, args.threads) < 1 or args.learning_rate <= 0:
         parser.error("Training parameters must be positive.")
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", args.run_name):
         parser.error("Invalid run name.")
-    if args.pilot and args.run_name == "distilberturk":
+    if args.pilot and args.run_name in MODELS:
         parser.error("Use a separate --run-name for a pilot.")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA is unavailable.")
@@ -100,7 +111,8 @@ def main():
         parser.error("Run already exists; choose a new --run-name.")
 
     train, validation = load_split("train"), load_split("validation")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=MODEL_REVISION)
+    model_id, model_revision = MODELS[args.model]
+    tokenizer = AutoTokenizer.from_pretrained(model_id, revision=model_revision)
     lengths = pd.Series([len(ids) for ids in tokenizer(train["text"].tolist(), truncation=False, verbose=False)["input_ids"]])
     max_length = min(128, max(8, int(lengths.quantile(0.99, interpolation="higher"))))
     truncation_rate = float((lengths > max_length).mean())
@@ -110,7 +122,7 @@ def main():
     train_loader = make_loader(train, tokenizer, labels, max_length, args.batch_size, True, args.seed)
     validation_loader = make_loader(validation, tokenizer, labels, max_length, args.batch_size)
     model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL, revision=MODEL_REVISION, num_labels=len(labels), label2id=labels, id2label=id_to_label
+        model_id, revision=model_revision, num_labels=len(labels), label2id=labels, id2label=id_to_label
     ).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
     run_dir.mkdir(parents=True)
@@ -139,7 +151,7 @@ def main():
     pd.DataFrame({"sample_id": validation["sample_id"].tolist(), "predicted_label": [id_to_label[index] for index in predictions], "confidence": confidences}).to_csv(path, index=False)
     if not args.pilot:
         evaluate("validation", path, args.run_name)
-    summary = {"config": vars(args), "model": MODEL, "model_revision": MODEL_REVISION, "max_length": max_length, "train_truncation_rate": truncation_rate, "train_samples": len(train), "validation_samples": len(validation), "parameters": parameters, "best_epoch": best_epoch, "best_validation_macro_f1_60": best_f1, "training_seconds": elapsed, "peak_cuda_allocated_bytes": peak_cuda, "torch_version": str(torch.__version__), "transformers_version": transformers.__version__}
+    summary = {"config": vars(args), "model": model_id, "model_revision": model_revision, "max_length": max_length, "train_truncation_rate": truncation_rate, "train_samples": len(train), "validation_samples": len(validation), "parameters": parameters, "best_epoch": best_epoch, "best_validation_macro_f1_60": best_f1, "training_seconds": elapsed, "peak_cuda_allocated_bytes": peak_cuda, "torch_version": str(torch.__version__), "transformers_version": transformers.__version__}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"Results: {run_dir}")
 
