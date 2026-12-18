@@ -1,0 +1,46 @@
+{
+  "status": "pending_team_freeze",
+  "workstream": "Member 1",
+  "inference_code_commit": "330ce4c85f940ecd1157381bd82a397a68be2b43",
+  "selection_metric": "validation macro_f1_60",
+  "label_mapping": {
+    "path": "configs/label_to_id.json",
+    "sha256": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d",
+    "classes": 60
+  },
+  "archive": {
+    "filename": "baselines_seed42.zip",
+    "sha256": "3af9171a0fc75cc62a0718624ccb5ce9b45f2bfeeb6b9ba47852449313d07dea",
+    "bytes": 19337219,
+    "files": 26
+  },
+  "models": [
+    {
+      "model": "tfidf",
+      "run_name": "tfidf_charwb35_c5_seed42",
+      "seed": 42,
+      "checkpoint": "outputs/tfidf/tfidf_charwb35_c5_seed42/model.joblib",
+      "sha256": "fb62a4b8848839ae3214aaf0c62afc43ff54f6297032fced291bb7f7b5825085",
+      "validation_predictions": "outputs/inference/tfidf_charwb35_c5_seed42_validation.csv",
+      "summary": "results/baselines/tfidf/summary.json"
+    },
+    {
+      "model": "bilstm",
+      "run_name": "bilstm_lr002_seed42",
+      "seed": 42,
+      "checkpoint": "outputs/neural/bilstm_lr002_seed42/best.pt",
+      "sha256": "a8741944d17585ab90d97b79a750a3ea183010c685fa68158e1e89b3eeeb6213",
+      "validation_predictions": "outputs/inference/bilstm_lr002_seed42_validation.csv",
+      "summary": "results/baselines/bilstm/summary.json"
+    },
+    {
+      "model": "textcnn",
+      "run_name": "textcnn_lr002_seed42",
+      "seed": 42,
+      "checkpoint": "outputs/neural/textcnn_lr002_seed42/best.pt",
+      "sha256": "d0e17d84d91ec3b68aee9fcf2194541f1320fe3a5d4656f9ffcb0094e5cffe02",
+      "validation_predictions": "outputs/inference/textcnn_lr002_seed42_validation.csv",
+      "summary": "results/baselines/textcnn/summary.json"
+    }
+  ]
+}

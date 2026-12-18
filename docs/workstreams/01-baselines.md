@@ -14,7 +14,10 @@ Branch: feature/classical-neural-baselines. Read AGENTS.md and ../EXPERIMENT_PRO
 - [x] Repeat the learning curve and error analysis for BiLSTM and compare the two neural reference runs with the selected TF-IDF model.
 - [x] Load the three selected models for single and batch inference on unlabeled input. Verify class predictions and export confidence and MSP scores.
 - [x] Package the selected checkpoints and validation references and verify inference in a clean directory.
-- [ ] Arrange checkpoint access for Members 3 and 4 and confirm integration with their OOD and benchmark code.
+- [x] Upload the verified checkpoint archive to Google Drive (reported by Member 1).
+- [x] Reproduce all selected validation metrics and reports through the common prediction interface on CPU.
+- [x] Document shared errors, vocabulary coverage, duplicate sensitivity and confidence calibration on validation.
+- [ ] Confirm checkpoint access for Members 3 and 4 and integration with their OOD and benchmark code.
 - [ ] Run final test only after team freeze.
 
 ## Files
@@ -153,7 +156,7 @@ python -m src.models.train_neural --model textcnn
 python -m src.models.train_neural --model bilstm
 python -m src.models.train_neural --model textcnn --dropout 0 --run-name textcnn_no_dropout
 ```
-After freeze: use --test-only with the original --model and --run-name for the chosen checkpoint. CPU is default; optional --device cuda. Use a small smoke test before full runs.
+After team freeze, use the [final evaluation instructions](../../results/baselines/README.md#final-id-evaluation-after-team-freeze) to evaluate all three selected checkpoints. CPU is the proposed device for the common prediction interface.
 
 ## Handoff and acceptance
 Member 3 needs loaders, confidence and optionally logits for ID/OOD. Member 4 needs checkpoint access, prediction CSVs, parameter counts, size, timing and commands. Done when TF-IDF code, all three model results, neural best.pt/history.csv/summary.json, learning curves, evaluator reports and reproducible inference are available. Document blockers instead of marking unfinished work done.

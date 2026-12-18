@@ -12,6 +12,8 @@ The validation split contains 59 labels. The absent label `audio_volume_other` c
 
 ## Reproduce the comparison
 
+The [validation findings](validation_findings.md) explain the vocabulary, shared errors, duplicate sensitivity and confidence results using individual Turkish examples.
+
 - [All commands, settings and metrics](experiments.csv) and [per-class scores](per_class_f1.csv) accompany the [TF-IDF comparison](figures/tfidf_validation.png) and [neural comparison](figures/neural_validation.png).
 - Each selected run links to its original summary. TF-IDF duration covers the CPU pipeline fit. Neural durations include GPU training, epoch validation and checkpoint writes.
 - See [TextCNN history](textcnn/history.csv) and [curves](textcnn/training_curves.png), plus [BiLSTM history](bilstm/history.csv) and [curves](bilstm/training_curves.png). To regenerate a plot, run `python -m src.visualization.training_curves outputs/neural/<run-name>` from the repository root.
@@ -19,7 +21,9 @@ The validation split contains 59 labels. The absent label `audio_volume_other` c
 
 ## Checkpoint handoff for Members 3 and 4
 
-Member 1 prepared `baselines_seed42.zip` (19,337,219 bytes, 26 files) for separate transfer through team storage. Access is pending. Git contains only compact reports and plots in this directory.
+The [checkpoint manifest](checkpoint_manifest.json) lists the three selected runs, inference code revision, model file hashes, label mapping and validation prediction paths. The team freeze decision is pending.
+
+Member 1 prepared `baselines_seed42.zip` (19,337,219 bytes, 26 files) and reported uploading it to Google Drive. Recipient access and integration checks are pending. Git contains only compact reports and plots in this directory.
 
 1. Obtain the archive from Member 1. Before loading any model, run `Get-FileHash .\baselines_seed42.zip -Algorithm SHA256` in PowerShell and compare with `3af9171a0fc75cc62a0718624ccb5ce9b45f2bfeeb6b9ba47852449313d07dea`.
 2. Extract the trusted archive at a clean repository root. It provides the `outputs/` directory. Avoid overwriting existing runs. Keep each checkpoint with its accompanying `summary.json`.
@@ -31,3 +35,34 @@ python -m src.models.predict_baselines --model textcnn --text "yarın sabah saat
 ```
 
 The archive includes evaluator inputs in `outputs/predictions/`, reports in `outputs/metrics/` and scored rows in `outputs/inference/`. Use `sample_id` to join records. Member 3 selects the threshold separately using validation data. Member 4 can use the [batch API](../../docs/workstreams/01-baselines.md#inference-for-members-3-and-4) to measure latency after loading each model.
+
+## Final ID evaluation after team freeze
+
+Once the team freezes its configurations, confirm the three checkpoint hashes and the shared label mapping against the manifest. Run the following PowerShell commands from the repository root with the project environment active. Use the agreed inference settings. The example uses CPU, batch size 64 and four threads, matching the successful validation rehearsal.
+
+```powershell
+$env:OMP_NUM_THREADS = '4'
+$env:OPENBLAS_NUM_THREADS = '4'
+$manifest = Get-Content results/baselines/checkpoint_manifest.json -Raw | ConvertFrom-Json
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $manifest.label_mapping.path).Hash -ne $manifest.label_mapping.sha256) {
+    throw "Label mapping mismatch"
+}
+foreach ($model in $manifest.models) {
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $model.checkpoint).Hash -ne $model.sha256) {
+        throw "Checkpoint mismatch for $($model.model)"
+    }
+}
+$tag = 'baselines_final_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+foreach ($model in $manifest.models) {
+    $name = "$($tag)_$($model.model)"
+    $predictions = "outputs/predictions/${name}_test.csv"
+    python -m src.models.predict_baselines --model $model.model --checkpoint $model.checkpoint --input data/processed/test.csv --output $predictions --device cpu --batch-size 64
+    if ($LASTEXITCODE -ne 0) { throw "Prediction failed for $name" }
+    python -m src.evaluation.evaluate --split test --predictions $predictions --model-name $name
+    if ($LASTEXITCODE -ne 0) { throw "Evaluation failed for $name" }
+}
+```
+
+Retain the prediction CSVs and the three evaluator reports (metrics, class report and confusion matrix) in each new run directory under `outputs/`. Verify the 2,974 test sample IDs per model and record the exact commands, checkpoint versions, inference settings, and resulting metrics in a compact final report.
+
+The corresponding workflow was rehearsed on validation using unlabeled inputs. All 6,099 labels matched their references and all nine shared evaluator reports were identical. Final test metrics are pending the team freeze.
