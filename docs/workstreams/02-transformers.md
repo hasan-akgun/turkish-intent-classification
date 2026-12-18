@@ -9,7 +9,7 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 - [x] Verify the DistilBERTurk model revision and matching tokenizer. Check GPU availability and run a small train/validation pilot before full training.
 - [x] Implement one reusable Transformer training CLI for both models. Read existing CSVs, use exact numeric label_to_id mapping and inverse id2label, tokenize using the model's tokenizer, apply padding/truncation and attention masks. Choose max length from train length distribution and record truncation.
 - [x] Fine-tune DistilBERTurk with a 60-class classification head on train. Select the best checkpoint by validation Macro-F1 over 60 labels and record the configuration.
-- [ ] Fine-tune BERTurk using the same splits and evaluator, with comparable tuning budget. Compare per-class F1/confusion matrices with the smaller encoder.
+- [x] Fine-tune BERTurk using the same splits and evaluator, with comparable tuning budget. Compare per-class F1/confusion matrices with the smaller encoder.
 - [ ] Run a small validation-only learning-rate/batch-size sweep; if resources permit repeat the chosen configuration with multiple seeds (target three). Record parameters, checkpoint size, training time, learning curves and resource constraints.
 - [ ] Save checkpoint and tokenizer together. Verify independent reload and arbitrary unlabeled text inference, including OOD inputs. Export one ID prediction per sample, maximum softmax confidence and optional ordered logits. Final test only after freeze.
 
@@ -38,6 +38,39 @@ The pilot completed one epoch on 128 training and 64 validation examples. An ind
 The BERTurk pilot (`berturk_pilot_pinned`) completed one epoch on 128 training and 64 validation examples at batch size 16 on an RTX 3050 Laptop GPU. Peak PyTorch CUDA allocation was 2.09 GiB. A CPU pilot (`distilberturk_shared_cli_pilot`) also completed using the default model and cached weights. Both pilots saved checkpoints and tokenizers and exported 64 validation predictions. Both tokenizers gave a 20-token cap and 0.87% training truncation using the full training length distribution. Pilot runs are smoke tests on sampled data. Use the shared evaluator on full validation exports for model comparisons.
 
 The full DistilBERTurk run `distilberturk_full_seed42_bs16` completed on 2026-12-18 using trainer commit `9c3793f`, AdamW at `2e-5`, batch size 16, three epochs, seed 42 and a 20-token cap on CUDA. Epoch 3 had the highest validation Macro-F1 over 60 labels (0.7350), with 83.37% accuracy and 0.6450 loss. The trainer took 200.82 seconds wall-clock and peaked at 1.29 GiB of PyTorch CUDA allocation. The checkpoint, run history and validation outputs are under the ignored `outputs/` directory. The test split remains unused for this run.
+
+### Full BERTurk validation run
+
+From the repository root, run with the same optimizer, learning rate, batch size, epochs, seed and PyTorch CPU thread count as the DistilBERTurk run. The command below uses the pinned BERTurk files cached during the pilot.
+
+```powershell
+$env:HF_HOME = Join-Path $PWD.Path '.venv/huggingface'
+$env:HF_HUB_OFFLINE = '1'
+.\.venv\Scripts\python.exe -m src.models.train_transformer --model berturk --run-name berturk_full_seed42_bs16 --device cuda --epochs 3 --batch-size 16 --learning-rate 2e-5 --seed 42 --threads 4
+```
+
+BERTurk completed on 2026-12-18 with trainer commit `4ab2764` and model/tokenizer revision `b6e1de16c983e0f2c70664591ea3f22810072608`. The run used the RTX 3050 Laptop GPU and the Windows environment above. Both runs used 11,514 training examples and 2,033 validation examples, with a 20-token cap and 0.87% training truncation. Epoch 3 was selected for both by validation Macro-F1 over all 60 labels. The test split was unused.
+
+| Validation metric | DistilBERTurk | BERTurk | BERTurk change |
+|---|---:|---:|---:|
+| Macro-F1 (all 60 labels) | 0.7350 | 0.8055 | +0.0705 |
+| Macro-F1 (59 present labels) | 0.7475 | 0.8192 | +0.0717 |
+| Accuracy | 83.37% | 86.23% | +2.85 pp |
+| Errors | 338 | 280 | -58 |
+
+BERTurk was correct on 116 examples DistilBERTurk missed and missed 58 examples DistilBERTurk got right. Per-class F1 improved for 38 of the 59 present labels, fell for 12 and tied for nine. The largest gains were for `audio_volume_down` (0.000 to 0.875, support 8), `music_settings` (0.000 to 0.750, support 8), and `iot_hue_lighton` (0.000 to 0.600, support 5). The largest drop was for `iot_wemo_off` (0.889 to 0.667, support 5). `audio_volume_other` had no validation examples. These results are from one matched seed.
+
+| Actual intent | Predicted intent | DistilBERTurk errors | BERTurk errors |
+|---|---|---:|---:|
+| `music_settings` | `play_music` | 6 | 0 |
+| `audio_volume_down` | `audio_volume_up` | 6 | 1 |
+| `qa_factoid` | `general_quirky` | 9 | 6 |
+| `general_quirky` | `qa_factoid` | 5 | 10 |
+| `general_quirky` | `qa_definition` | 6 | 8 |
+
+The shared evaluator wrote each run's `validation_metrics.json`, `validation_class_report.csv` and `validation_confusion_matrix.csv` under `outputs/metrics/<run-name>/`. The comparison CSVs under `outputs/metrics/transformer_validation_comparison/` give per-intent F1 and signed matrix differences (BERTurk minus DistilBERTurk, actual intent on rows and predicted intent on columns). Full validation predictions are under `outputs/predictions/`.
+
+BERTurk used 110,663,484 parameters, a 443,436,759-byte checkpoint including the tokenizer, 277.48 seconds in the trainer's epoch loop and 2.09 GiB peak PyTorch CUDA allocation. DistilBERTurk used 68,134,716 parameters, 273,310,619 checkpoint bytes, 182.84 seconds in the epoch loop and 1.29 GiB peak allocation. The BERTurk command took 301.28 seconds end to end. Checkpoints, summaries and epoch histories are under `outputs/transformer/<run-name>/`.
 
 ## Handoff and acceptance
 Member 3 receives tokenizer/checkpoint loading instructions, confidence and optional logits in label ID order. Member 4 receives exact model revisions, checkpoint locations, parameter counts, size, training time, settings, prediction files and benchmark adapter. Done when both encoders have runnable training and independent inference, saved tokenizer/checkpoint, validation metrics, training curves, shared evaluator results, frozen configuration and final test results. If GPU access prevents training, record the blocker and pilot evidence.
