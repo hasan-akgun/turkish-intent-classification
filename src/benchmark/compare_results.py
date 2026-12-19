@@ -36,7 +36,7 @@ def collect(split, pairs):
                      "macro_f1_60": metrics["macro_f1_60"], "coverage": 1.0, "p50_ms": b1["p50_ms"] if b1 else NA,
                      "p95_ms": b1["p95_ms"] if b1 else NA, "params": bench.get("parameter_count") if bench else NA,
                      "checkpoint_mb": bench.get("checkpoint_size_mb") if bench else NA, "cost_usd": NA,
-                     "timing": "local CPU, adapter.predict()" if bench else NA})
+                     "timing": f"local {bench['device'].upper()}, batch 1, adapter.predict()" if bench else NA})
     for summary_path in sorted((OUTPUTS / "llm").glob(f"*/{split}_summary.json")):
         s = load_json(summary_path)
         m = s["metrics"]

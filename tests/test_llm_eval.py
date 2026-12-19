@@ -2,6 +2,11 @@ import unittest
 
 import pandas as pd
 
+import json
+import tempfile
+from pathlib import Path
+
+from src.benchmark.adapters import _count_neural_parameters
 from src.llm.evaluate_llm import INVALID_PLACEHOLDER, compute_metrics, parse_response
 from src.llm.manual_eval import parse_answers
 from src.llm.prompts import ALL_LABELS, build_system_prompt, select_few_shot
@@ -61,6 +66,13 @@ class ManualAnswersTest(unittest.TestCase):
     def test_duplicates_are_kept_for_conflict_detection(self):
         text = '{"sample_id": "a", "intent": "alarm_set"}\n{"sample_id": "a", "intent": "alarm_query"}'
         self.assertEqual(len(parse_answers(text)["a"]), 2)
+
+
+class NeuralParameterCountTest(unittest.TestCase):
+    def test_reads_parameters_key_of_member1_summary(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "summary.json").write_text(json.dumps({"parameters": 329340}), encoding="utf-8")
+            self.assertEqual(_count_neural_parameters(Path(d) / "best.pt"), 329340)
 
 
 if __name__ == "__main__":

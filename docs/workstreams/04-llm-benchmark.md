@@ -6,9 +6,9 @@ Branch: feature/llm-benchmark. Read AGENTS.md and ../EXPERIMENT_PROTOCOL.md firs
 - [~] Select at least one accessible frontier LLM; record exact model ID/version, date, access and approved API budget. Store keys in environment variables; do a small validation pilot before paid full runs. (Decision 2026-12-19: no paid API. LLM runs are blind chat/subagent runs on a subscription model; see "Manual chat-based LLM run". Pilot done on claude-sonnet-5-5, self-reported by a subagent; the model for the final run is still to be frozen.)
 - [x] Version prompts with all 60 label names and short descriptions. Zero-shot has no examples; few-shot uses a fixed set from train only. Separate ID-only and UNKNOWN-enabled prompts. (src/llm/prompts.py, v1; descriptions pending review by Member 3.)
 - [~] Evaluator and scorer implemented. evaluate_llm.py (API path) was smoke-tested with a mock provider only; manual_eval.py scored one real blind run (below). Automatic evaluation with structured intent response, raw response, parsed label, sample_id, tokens, latency and retry/error records. Keep every attempted example; apply the agreed invalid-response policy. No manual correction or silent dropping.
-- [~] Skeleton done and tested with a dummy adapter only (src/benchmark/benchmark_models.py); real adapters pending from Members 1/2. Build local benchmark skeleton before checkpoints arrive. Separate loading, warm-up and inference; CPU batch 1 at fixed threads, GPU batch 1 and feasible larger batches if available. Use adapters from model owners.
-- [ ] Record p50/p95 latency, throughput, RAM/VRAM where measurable, checkpoint size, hardware and timing scope. Separate tokenizer-inclusive latency, API network/retries and cost. Use actual token counts and dated prices. Mark unavailable measurements explicitly.
-- [~] Aggregation script exists (src/benchmark/compare_results.py), OOD input pending Member 3. Aggregate ID metrics from Members 1/2, OOD decisions from Member 3, and LLM results. Produce quality/latency/resource comparison and plots. Freeze prompts and settings before final test.
+- [x] Local benchmark skeleton and adapters (src/benchmark/{benchmark_models,adapters}.py) run end to end on all five real checkpoints, CPU and GPU (2026-12-19). Separate loading, warm-up and inference; CPU batch 1 at fixed threads, GPU batch 1 and larger batches. Settings are still proposals pending team approval.
+- [~] p50/p95 latency, throughput, RSS/VRAM, checkpoint size, hardware and timing scope are recorded for the five local models (see "Local benchmark results"). LLM latency, tokens and cost are not measurable (manual chat run) and stay marked unavailable. Not final: settings not yet frozen by the team.
+- [~] Aggregation script runs (ID quality + CPU/GPU latency tables and quality-vs-latency plot in results/llm_benchmark/); OOD input pending Member 3. Aggregate ID metrics from Members 1/2, OOD decisions from Member 3, and LLM results. Produce quality/latency/resource comparison and plots. Freeze prompts and settings before final test.
 
 ## Proposed files
 src/llm/prompts.py, src/llm/evaluate_llm.py, src/benchmark/benchmark_models.py, src/benchmark/compare_results.py. Coordinate class descriptions and UNKNOWN/error policy with Member 3. Do not change ID evaluator to accept invalid labels without team agreement.
@@ -28,22 +28,53 @@ Code on this branch: src/llm/{prompts,evaluate_llm,manual_eval}.py, src/benchmar
 First real result (validation only, 300-row seeded subset, zero-shot ID-only, prompt v1-batch, one blind subagent run, model self-reported as claude-sonnet-5-5): accuracy 0.8667, macro_f1_60 0.7320, coverage 1.0. Twelve of the 300 rows have an exact text match in train (all correct); the other 288 give 0.8611. A single run; no seed or repeat variance is known.
 
 ### Same-subset comparison (validation, the 300 LLM rows)
-Command: `python -m src.benchmark.compare_results --split validation --paired-llm-run llm_subagent_sonnet55_val300_zeroshot --out results/llm_benchmark`. Local rows use Member 1's bundle baselines_seed42.zip (SHA-256 3af9171a...dea matches checkpoint_manifest.json; the shared evaluator reproduced the three full-validation metrics).
+Command: `python -m src.benchmark.compare_results --split validation --paired-llm-run llm_subagent_sonnet55_val300_zeroshot --pair <model>=bench_<name>_cpu4_a ... --out results/llm_benchmark` (full table: results/llm_benchmark/paired_subset_validation.csv). Local rows use Member 1's baselines_seed42.zip (SHA-256 3af9171a...dea matches checkpoint_manifest.json) and Member 2's transformer-freeze-2026-12-18-v2.zip (SHA-256 bd59c283...ac matches freeze_manifest.json handoff_bundle; all 25 file hashes in the manifest matched). The shared evaluator reproduced all five full-validation results (below).
 
-| Model | Accuracy, 300 rows | Macro-F1 (60), 300 rows | Accuracy, 288 non-duplicate rows |
-|---|---:|---:|---:|
-| LLM (claude-sonnet-5-5 subagent, zero-shot) | 0.8667 | 0.7320 | 0.8611 |
-| TF-IDF (charwb35 C5) | 0.7967 | 0.6539 | 0.7882 |
-| BiLSTM (lr 0.002) | 0.7333 | 0.6008 | 0.7257 |
-| TextCNN (lr 0.002) | 0.7267 | 0.6169 | 0.7153 |
+| Model | Accuracy, 300 rows | Macro-F1 (60), 300 rows | Accuracy, 288 non-duplicate rows | Full validation acc / Macro-F1 (60) |
+|---|---:|---:|---:|---:|
+| LLM (claude-sonnet-5-5 subagent, zero-shot) | 0.8667 | 0.7320 | 0.8611 | not run |
+| BERTurk | 0.8367 | 0.7286 | 0.8299 | 0.8647 / 0.8248 |
+| DistilBERTurk | 0.8233 | 0.6664 | 0.8194 | 0.8475 / 0.7792 |
+| TF-IDF (charwb35 C5) | 0.7967 | 0.6539 | 0.7882 | 0.8278 / 0.7965 |
+| BiLSTM (lr 0.002) | 0.7333 | 0.6008 | 0.7257 | 0.7634 / 0.7123 |
+| TextCNN (lr 0.002) | 0.7267 | 0.6169 | 0.7153 | 0.7536 / 0.7199 |
 
-Single seed, single LLM run, validation only. Macro-F1 over 60 classes on 300 rows is noisy (few examples per class); read accuracy first. Transformers are not yet included.
+Single seed, single LLM run, validation only. Macro-F1 over 60 classes on 300 rows is noisy (few examples per class); read accuracy first. The LLM is only compared on the 300-row subset; on the full validation split TF-IDF has a higher Macro-F1 than DistilBERTurk, which the subset ordering does not show.
 
 ### Benchmark adapters
-src/benchmark/adapters.py wraps Member 1's predict_baselines (tfidf, textcnn, bilstm) and Member 2's TransformerPredictor (distilberturk, berturk). benchmark_models.py reports predict() latency (tokenization included) and, for adapters with prepare/run_prepared (Transformers), an inference-only latency. Tested end to end only for TF-IDF (throwaway model, numbers discarded) and with a dummy adapter; the neural and Transformer adapters are untested because checkpoints and torch/transformers were not available in the build environment.
+src/benchmark/adapters.py wraps Member 1's predict_baselines (tfidf, textcnn, bilstm) and Member 2's TransformerPredictor (distilberturk, berturk). benchmark_models.py reports predict() latency (tokenization included) and, for adapters with prepare/run_prepared (Transformers), an inference-only latency. All five adapters were run end to end on the real checkpoints on 2026-12-19 using a local, unpushed integration branch (feature/llm-benchmark merged with the baseline and transformer branches). Neural adapters have no inference-only hook.
+
+### Local benchmark results (validation texts, 500 seeded rows, batch 1 unless noted)
+Hardware: AMD CPU (AMD64 Family 25 Model 80), 12 logical cores, 14.88 GB RAM, NVIDIA GeForce RTX 3050 Ti Laptop (4 GB), Windows 11, run date 2026-12-19. Python 3.14.5, transformers 5.24.1, scikit-learn 1.9.1, numpy 2.5.4. CPU runs: torch 2.16.0+cpu, 4 threads, fp32, 20 warm-up calls, run twice (suffix _a, _b). GPU runs: separate venv (.venv-gpu, not committed), torch 2.14.1+cu130 (the newest CUDA build available; differs from the CPU torch), driver 621.24, fp32, 4 threads, batch sizes 1/8/16/32, run twice. Run names: bench_<model>_cpu4_{a,b}, bench_<model>_gpu_{a,b}. Timing scope is adapter.predict() wall time per call including tokenization/preprocessing, excluding load and warm-up. Raw JSON: outputs/benchmark/ (not committed).
+
+CPU, 4 threads, batch 1 (run a; run b in parentheses):
+| Model | p50 ms | p95 ms | Throughput /s | Inference-only p50 ms | RSS peak MB | Params | Checkpoint MB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TextCNN | 0.40 (0.39) | 0.45 (0.47) | 2478 (2477) | n/a | 358 | 329,340 | 1.40 |
+| BiLSTM | 0.44 (0.43) | 0.54 (0.50) | 1954 (2147) | n/a | 368 | 330,428 | 1.41 |
+| TF-IDF | 0.55 (0.54) | 0.62 (0.62) | 1792 (1826) | n/a | 382 | n/a | 21.84 |
+| DistilBERTurk | 17.65 (17.27) | 20.95 (19.62) | 55.8 (57.4) | 14.34 (14.29) | 745 | 68,134,716 | 273.31 |
+| BERTurk | 32.48 (31.50) | 39.86 (35.71) | 30.2 (31.5) | 28.70 (28.88) | 915 | 110,663,484 | 443.44 |
+
+GPU (RTX 3050 Ti), p50 ms at batch 1 / 8 / 16 / 32 (run a; run b is within about 5% except BiLSTM batch 1 p95), VRAM = torch max allocated:
+| Model | b1 | b8 | b16 | b32 | Throughput at b32 /s | VRAM MB |
+|---|---:|---:|---:|---:|---:|---:|
+| TextCNN | 1.18 | 1.17 | 1.26 | 1.44 | 21210 | 11.3 |
+| BiLSTM | 1.08 | 1.45 | 1.68 | 2.01 | 15106 | 27.8 |
+| DistilBERTurk | 7.47 | 8.85 | 10.56 | 16.74 | 1836 | 303.9 |
+| BERTurk | 11.84 | 14.16 | 17.91 | 31.84 | 996 | 474.0 |
+
+TF-IDF is CPU only. TextCNN and BiLSTM are slower on this GPU than on CPU at batch 1 (kernel launch overhead). GPU table: results/llm_benchmark/gpu/.
+
+Conditions and caveats: laptop plugged in, but the Windows plan was Balanced (no High performance plan was listed) and the machine was not fully idle (about 20% background CPU from the desktop, antivirus and the Claude app; Chrome closed). Treat absolute numbers as indicative. Between runs a and b, p50 differs by at most about 4% for TextCNN/BiLSTM/TF-IDF/Transformers on CPU (BiLSTM throughput 1954 vs 2147 is the largest spread, 10%). Quality columns in results/llm_benchmark/comparison_validation.* are the full validation split for local models and the 300-row subset for the LLM; the latency column is batch 1 predict() from run a. LLM latency is "not measurable (manual chat run)", is not plotted and must never be mixed with local timings.
+
+### Bugs found while running
+- adapters.py read `parameter_count` from Member 1's summary.json, whose key is `parameters`; TextCNN/BiLSTM parameter counts were null. Fixed, test added (NeuralParameterCountTest).
+- compare_results.py labelled every timing "local CPU"; it now uses the device recorded in benchmark.json.
+- src/evaluation/evaluate.py raises UnicodeEncodeError on a cp1252 Windows console (prints Turkish class names). Not changed (shared evaluator); run with PYTHONUTF8=1.
 
 ### Runbook for the shared benchmark machine
-Run all five models on ONE machine (training machines may differ). Proposed settings, pending team approval: CPU, 4 threads, batch 1, the same 500 seeded validation texts (--n-examples 500 --seed 42), 20 warm-up calls, fp32; GPU batch 1/8/16/32 as a separate run if a GPU exists. Idle machine, plugged in, no other jobs. Verify bundle SHA-256 hashes against results/baselines/checkpoint_manifest.json and results/transformers/freeze_manifest.json first. Extract both bundles at the repository root (outputs/ paths preserved), then merge or check out a tree that contains Members 1 and 2's inference code.
+Run all five models on ONE machine (training machines may differ). Proposed settings, pending team approval: CPU, 4 threads, batch 1, the same 500 seeded validation texts (--n-examples 500 --seed 42), 20 warm-up calls, fp32; GPU batch 1/8/16/32 as a separate run if a GPU exists. Idle machine, plugged in, no other jobs. Verify bundle SHA-256 hashes (done 2026-12-19, see above) against results/baselines/checkpoint_manifest.json and results/transformers/freeze_manifest.json first. Extract both bundles at the repository root (outputs/ paths preserved), then merge or check out a tree that contains Members 1 and 2's inference code.
 ```bash
 python -m pip install -r requirements.txt -r requirements-deep-learning.txt -r requirements-transformer.txt -r requirements-benchmark.txt
 for m in tfidf textcnn bilstm distilberturk berturk; do
@@ -51,12 +82,11 @@ for m in tfidf textcnn bilstm distilberturk berturk; do
 done
 python -m src.benchmark.compare_results --split validation --pair tfidf_charwb35_c5_seed42=bench_tfidf_cpu4 --pair textcnn_lr002_seed42=bench_textcnn_cpu4 --pair bilstm_lr002_seed42=bench_bilstm_cpu4 --out results/llm_benchmark
 ```
-Add `--device cuda --batch-sizes 1 8 16 32` for a GPU run (use new run names, e.g. bench_<model>_gpu). TF-IDF is CPU only. GPU runs are untested. Transformer entries in compare_results need their outputs/metrics/<run>/ reports (in Member 2's bundle) and a matching --pair. Record hardware, library versions and run date from benchmark.json.
+Add `--device cuda --batch-sizes 1 8 16 32` for a GPU run (use new run names, e.g. bench_<model>_gpu). TF-IDF is CPU only. GPU runs need a CUDA torch build. Transformer entries in compare_results need their outputs/metrics/<run>/ reports (in Member 2's bundle) and a matching --pair. Record hardware, library versions and run date from benchmark.json.
 
 ### Not done / depends on others
 - Team freeze (checkpoints, prompts, thresholds, error policy, benchmark settings, checkpoint store) pending; no test-split run by anyone.
-- CPU/GPU benchmark measurements on real checkpoints: not run.
-- Same-subset comparison of the Transformer models on the 300 LLM rows: needs Member 2's validation prediction CSVs (outputs/predictions/transformer_freeze/). Baselines are done, see below.
+- The benchmark settings used above are not approved by the team yet; rerun if they change (conditions caveats above).
 - UNKNOWN-enabled LLM run on ID + OOD validation: needs Member 3's reviewed data/ood/validation.csv. Disclose that the OOD pool is LLM-drafted and annotator_1 labels are model-assisted.
 - Prompt v2 (add Member 3's broad-label notes) not written. Tune on validation only and re-run before freezing.
 - Offline LLM fallback experiment: needs LLM answers for the routed rows and Member 3's thresholds.

@@ -41,7 +41,7 @@ def _count_neural_parameters(path):
     summary = Path(path).with_name("summary.json")
     if summary.is_file():
         import json
-        return json.loads(summary.read_text(encoding="utf-8")).get("parameter_count")
+        return json.loads(summary.read_text(encoding="utf-8")).get("parameters")
     return None  # unavailable: no summary.json next to the checkpoint
 
 
