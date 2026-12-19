@@ -8,6 +8,9 @@ from pathlib import Path
 
 from src.benchmark.adapters import _count_neural_parameters
 from src.llm.evaluate_llm import INVALID_PLACEHOLDER, compute_metrics, parse_response
+import argparse
+
+from src.llm import manual_eval
 from src.llm.manual_eval import parse_answers
 from src.llm.prompts import ALL_LABELS, build_system_prompt, select_few_shot
 
@@ -73,6 +76,29 @@ class NeuralParameterCountTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "summary.json").write_text(json.dumps({"parameters": 329340}), encoding="utf-8")
             self.assertEqual(_count_neural_parameters(Path(d) / "best.pt"), 329340)
+
+class ManualScoreUnknownTest(unittest.TestCase):
+    def test_valid_only_excludes_unknown_but_all_keeps_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = Path(tmp) / "rows.csv"
+            rows.write_text("sample_id,text\na,x\nb,y\n", encoding="utf-8")
+            answers = Path(tmp) / "answers.txt"
+            answers.write_text('{"sample_id": "a", "intent": "alarm_set"}\n{"sample_id": "b", "intent": "UNKNOWN"}\n', encoding="utf-8")
+            args = argparse.Namespace(split="validation", n=10, seed=42, mode="zero-shot", allow_unknown=True, input_csv=str(rows),
+                                      responses=[str(answers)], run_name="t", model_version="m", run_date="d")
+            old = manual_eval.OUTPUT_DIR
+            manual_eval.OUTPUT_DIR = Path(tmp) / "out"
+            try:
+                manual_eval.score(args)
+            finally:
+                manual_eval.OUTPUT_DIR = old
+            out = Path(tmp) / "out" / "t"
+            valid = pd.read_csv(out / "validation_predictions_valid_only.csv")
+            self.assertEqual(valid["predicted_label"].tolist(), ["alarm_set"])
+            allp = pd.read_csv(out / "validation_predictions_all.csv")
+            self.assertEqual(allp["predicted_label"].tolist(), ["alarm_set", "UNKNOWN"])
+            self.assertEqual(allp["status"].tolist(), ["ok", "ok"])
+            self.assertIn("full validation split", json.loads((out / "validation_summary.json").read_text(encoding="utf-8"))["subset"])
 
 
 if __name__ == "__main__":
