@@ -32,6 +32,8 @@ Command: `python -m src.benchmark.compare_results --split validation --paired-ll
 
 | Model | Accuracy, 300 rows | Macro-F1 (60), 300 rows | Accuracy, 288 non-duplicate rows | Full validation acc / Macro-F1 (60) |
 |---|---:|---:|---:|---:|
+| Codex (gpt-6.3-astra, zero-shot) | 0.8900 | 0.7647 | 0.8854 | 0.8942 / 0.8657 |
+| Codex (gpt-6.3-astra, few-shot) | 0.8833 | 0.7762 | 0.8785 | not run |
 | LLM (claude-sonnet-5-5 subagent, zero-shot) | 0.8667 | 0.7320 | 0.8611 | not run |
 | BERTurk | 0.8367 | 0.7286 | 0.8299 | 0.8647 / 0.8248 |
 | DistilBERTurk | 0.8233 | 0.6664 | 0.8194 | 0.8475 / 0.7792 |
@@ -43,6 +45,9 @@ Single seed, single LLM run, validation only. Macro-F1 over 60 classes on 300 ro
 
 ### Second LLM run: Codex (same 300 rows)
 Same package (`manual_eval package --split validation --n 300 --name codex_val300`, identical sample IDs), zero-shot ID-only, prompt v1-batch, scored with `manual_eval score --run-name llm_codex_val300_zeroshot --run-date 2026-12-19`. Run through the user's own Codex CLI subscription (`codex-cli 0.166.0`, model `gpt-6.3-astra` and reasoning `xhigh` as read from config.toml, not self-verified), no paid API. `codex exec --sandbox read-only --ephemeral` in an empty directory, 6 groups of 50 rows passed in the prompt (no file or label access); answers concatenated unchanged. Result: 300 attempted, 300 ok, 0 invalid; accuracy 0.8900, Macro-F1 (60) 0.7647, 288 non-duplicate rows accuracy 0.8854 (paired table: results/llm_benchmark/codex_paired/paired_subset_validation.csv). The two LLMs gave the same label on 92% of the 300 rows. Single run per model, one seed, 300 rows: the 2.3-point accuracy gap to the Claude run is within noise range and must not be presented as a ranking. Latency, tokens and cost are not measurable. Answers are in outputs/ (not committed).
+
+### Codex full validation and few-shot (added 2026-12-19)
+Same method as above (codex exec, read-only sandbox, empty directory, 50 rows per call, answers concatenated unchanged). Zero-shot on the full validation split (package codex_valfull, 2033 rows, 41 calls): 2033 ok, 0 invalid, accuracy 0.8942, Macro-F1 (60) 0.8657. This is the only LLM number on the full split, so it is directly comparable with the local full-validation results (BERTurk 0.8647 / 0.8248, TF-IDF 0.8278 / 0.7965): Codex is ahead of BERTurk by 0.3 points accuracy and 4.1 points Macro-F1 on one run, one seed. Few-shot (fixed examples from train only, prompt in package codex_val300_fewshot) on the 300-row subset: 300 ok, 0 invalid, accuracy 0.8833, Macro-F1 0.7762, versus zero-shot 0.8900 / 0.7647 on the same rows: no clear few-shot gain; the differences are within noise for 300 rows. Prompts are still v1-batch and unfrozen. Summaries: results/llm_benchmark/runs/llm_codex_valfull_zeroshot and llm_codex_val300_fewshot; paired table: results/llm_benchmark/codex_fewshot_paired/. comparison_validation.* now also lists these LLM runs (its scope text says "seeded sample" for the full run; it is the whole split). Latency, tokens and cost not measurable. Duplicate sensitivity on the full split was not computed.
 
 ### Benchmark adapters
 src/benchmark/adapters.py wraps Member 1's predict_baselines (tfidf, textcnn, bilstm) and Member 2's TransformerPredictor (distilberturk, berturk). benchmark_models.py reports predict() latency (tokenization included) and, for adapters with prepare/run_prepared (Transformers), an inference-only latency. All five adapters were run end to end on the real checkpoints on 2026-12-19 using a local, unpushed integration branch (feature/llm-benchmark merged with the baseline and transformer branches). Neural adapters have no inference-only hook.
