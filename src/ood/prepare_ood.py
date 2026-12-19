@@ -1,8 +1,9 @@
 """Build the OOD validation/test splits from the annotation pool and run quality checks.
 
 Input  : data/ood/raw_pool.csv
-         text, ood_type, source, group_id, annotator_1, annotator_2, adjudicated
-         (annotator/adjudicated values: near, far, id, ambiguous)
+         text, ood_type, source, group_id, annotator_1, annotator_2, adjudicated [, second_pass_agrees]
+         (annotator/adjudicated values: near, far, id, ambiguous; second_pass_agrees: yes/no for a second
+         blind pass whose per-row labels are not stored, see docs/ood/annotation_policy.md)
 Output : data/ood/validation.csv, data/ood/test.csv  (sample_id,text,ood_type,source,group_id)
          data/ood/reserve.csv, data/ood/excluded.csv, results/ood/data_report.json
 
@@ -47,13 +48,22 @@ def clean(value):
 
 
 def resolve_label(row):
-    """Return (final_label, review_status); status is adjudicated, agreed, single, unreviewed or disagreement."""
+    """Return (final_label, review_status).
+
+    Status is adjudicated, agreed, agreed_second_pass, single, unreviewed or disagreement. agreed_second_pass
+    means annotator_1 is set and a second blind pass recorded only as agreeing (second_pass_agrees = yes).
+    """
     adjudicated = clean(row.get("adjudicated"))
     first, second = clean(row.get("annotator_1")), clean(row.get("annotator_2"))
     if adjudicated:
         return adjudicated, "adjudicated"
     if first and second:
         return (first, "agreed") if first == second else ("", "disagreement")
+    agrees = clean(row.get("second_pass_agrees"))
+    if first and agrees == "yes":
+        return first, "agreed_second_pass"
+    if first and agrees == "no":
+        return "", "disagreement"
     if first or second:
         return first or second, "single"
     return clean(row.get("ood_type")), "unreviewed"

@@ -7,7 +7,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "ood"))
 from detect_ood import apply_threshold, choose_threshold, ood_scores  # noqa: E402
 from evaluate_ood import compute_metrics  # noqa: E402
-from prepare_ood import assign_splits, cohens_kappa, near_duplicates_across_splits, tr_normalize  # noqa: E402
+from prepare_ood import assign_splits, resolve_label, cohens_kappa, near_duplicates_across_splits, tr_normalize  # noqa: E402
 
 
 def test_turkish_normalisation():
@@ -81,3 +81,10 @@ def test_near_duplicates_across_splits_are_reported():
         "split": ["validation", "test", "test"],
     })
     assert near_duplicates_across_splits(frame, threshold=0.7) == [["uçak modunu aç lütfen", "uçak modunu aç"]]
+
+
+def test_second_pass_agreement_resolves_labels():
+    assert resolve_label({"annotator_1": "near", "second_pass_agrees": "yes"}) == ("near", "agreed_second_pass")
+    assert resolve_label({"annotator_1": "near", "second_pass_agrees": "no"}) == ("", "disagreement")
+    assert resolve_label({"annotator_1": "near", "second_pass_agrees": "no", "adjudicated": "far"}) == ("far", "adjudicated")
+    assert resolve_label({"annotator_1": "far"}) == ("far", "single")

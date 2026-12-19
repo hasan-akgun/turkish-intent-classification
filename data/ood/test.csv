@@ -1,0 +1,199 @@
+sample_id,text,ood_type,source,group_id
+ood_test_001,bildirime ingilizce abstract hazırla,far,llm_assisted,far_abstract
+ood_test_002,makalem için iki yüz kelimelik özet yaz,far,llm_assisted,far_abstract
+ood_test_003,tez özetimi akademik dille yeniden yaz,far,llm_assisted,far_abstract
+ood_test_004,bu konuşma dökümünden alınan kararları listele,far,llm_assisted,far_actionitems
+ood_test_005,bu toplantı notlarından yapılacak işleri çıkar,far,llm_assisted,far_actionitems
+ood_test_006,toplantı tutanağını sorumlularla birlikte görev listesine dönüştür,far,llm_assisted,far_actionitems
+ood_test_007,haftalık ekip toplantısı için gündem hazırla,far,llm_assisted,far_agenda
+ood_test_008,proje başlangıç toplantısı için gündem maddeleri yaz,far,llm_assisted,far_agenda
+ood_test_009,yönetim kurulu toplantısı için sunum akışı oluştur,far,llm_assisted,far_agenda
+ood_test_010,arduino ile sıcaklık sensörü devresi tasarla,far,llm_assisted,far_arduino
+ood_test_011,bu devre şemasındaki hatayı bul,far,llm_assisted,far_arduino
+ood_test_012,raspberry pi ile akıllı sera projesi için kod yaz,far,llm_assisted,far_arduino
+ood_test_013,klasördeki tüm dosyaları yeniden adlandıran bir script hazırla,far,llm_assisted,far_bash
+ood_test_014,sunucu disk doluluğunu kontrol eden bir cron betiği yaz,far,llm_assisted,far_bash
+ood_test_015,yedekleme için bash betiği yaz,far,llm_assisted,far_bash
+ood_test_016,e-ticaret işim için beş yıllık gelir tahmini yap,far,llm_assisted,far_businessplan
+ood_test_017,kafe açmak için bir iş planı hazırla,far,llm_assisted,far_businessplan
+ood_test_018,mobil uygulama girişimim için yatırımcı sunumu taslağı oluştur,far,llm_assisted,far_businessplan
+ood_test_019,bu c++ kodunu python'a çevir,far,llm_assisted,far_codeport
+ood_test_020,bu kotlin sınıfını swift'e uyarla,far,llm_assisted,far_codeport
+ood_test_021,şu fonksiyonu javascript'e çevir,far,manual_member3,far_codeport
+ood_test_022,bu akorlara uygun bir gitar solosu yaz,far,llm_assisted,far_compose
+ood_test_023,oyunum için sekiz bitlik arka plan müziği üret,far,llm_assisted,far_compose
+ood_test_024,piyano için kısa bir melodi besteleyin,far,llm_assisted,far_compose
+ood_test_025,bu iş ilanına uygun bir ön yazı hazırla,far,llm_assisted,far_coverletter
+ood_test_026,staj başvurum için motivasyon mektubu yaz,far,llm_assisted,far_coverletter
+ood_test_027,yazılım mühendisliği pozisyonu için kapak yazısı oluştur,far,llm_assisted,far_coverletter
+ood_test_028,on kelimelik bir kelime avı bulmacası oluştur,far,llm_assisted,far_crossword
+ood_test_029,sınıf için zeka sorusu seti hazırla,far,llm_assisted,far_crossword
+ood_test_030,çocuklar için hayvan temalı bir bulmaca hazırla,far,llm_assisted,far_crossword
+ood_test_031,bu csv dosyasındaki boş satırları temizle,far,llm_assisted,far_dataclean
+ood_test_032,tablodaki tarih formatlarını tek tipe getir,far,llm_assisted,far_dataclean
+ood_test_033,veri setindeki tekrar eden kayıtları ayıkla,far,llm_assisted,far_dataclean
+ood_test_034,iklim değişikliği hakkında beş yüz kelimelik bir deneme yaz,far,manual_member3,far_essay
+ood_test_035,sosyal medya bağımlılığı hakkında makale hazırla,far,llm_assisted,far_essay
+ood_test_036,yapay zekanın eğitime etkisi üzerine bir kompozisyon yaz,far,llm_assisted,far_essay
+ood_test_037,iki katlı bir ev için kat planı çiz,far,llm_assisted,far_floorplan
+ood_test_038,küçük mutfağım için yerleşim planı tasarla,far,llm_assisted,far_floorplan
+ood_test_039,ofis için oturma düzeni krokisi hazırla,far,llm_assisted,far_floorplan
+ood_test_040,bu tasarımı css ile responsive hale getir,far,llm_assisted,far_html
+ood_test_041,kişisel web sitem için html sayfası kodla,far,llm_assisted,far_html
+ood_test_042,react ile basit bir yapılacaklar uygulaması yaz,far,llm_assisted,far_html
+ood_test_043,gün batımında istanbul manzarası illüstrasyonu oluştur,far,llm_assisted,far_imagegen
+ood_test_044,uzayda yüzen bir kedi resmi çiz,far,llm_assisted,far_imagegen
+ood_test_045,çocuk kitabım için kapak görseli tasarla,far,llm_assisted,far_imagegen
+ood_test_046,doğum günü partisi için eğlenceli bir davet yazısı hazırla,far,llm_assisted,far_invitation
+ood_test_047,düğün davetiyesi için metin yaz,far,llm_assisted,far_invitation
+ood_test_048,mezuniyet balosu için davetiye metni oluştur,far,llm_assisted,far_invitation
+ood_test_049,bugünkü günlüğümü daha edebi bir dille yeniden yaz,far,llm_assisted,far_journal
+ood_test_050,terapi için duygu günlüğü şablonu hazırla,far,llm_assisted,far_journal
+ood_test_051,yıl sonu değerlendirme yazımı düzenle,far,llm_assisted,far_journal
+ood_test_052,beş yaşındaki çocuğum için uyku masalı yaz,far,llm_assisted,far_kidstory
+ood_test_053,cesaret temalı bir masal uydur,far,llm_assisted,far_kidstory
+ood_test_054,dinozorlar hakkında kısa bir çocuk hikayesi yaz,far,llm_assisted,far_kidstory
+ood_test_055,dördüncü sınıf kesirler konusu için ders planı hazırla,far,llm_assisted,far_lessonplan
+ood_test_056,ingilizce dersi için kırk dakikalık ders akışı oluştur,far,llm_assisted,far_lessonplan
+ood_test_057,lise tarih dersi için etkinlik planla,far,llm_assisted,far_lessonplan
+ood_test_058,bu konudaki son beş yılın akademik çalışmalarını karşılaştır,far,llm_assisted,far_litreview
+ood_test_059,makalem için ilgili çalışmalar bölümünü yaz,far,llm_assisted,far_litreview
+ood_test_060,tezim için doğal dil işleme alanında literatür taraması yap,far,llm_assisted,far_litreview
+ood_test_061,ayrılık temalı bir şarkı sözü yaz,far,llm_assisted,far_lyrics
+ood_test_062,düğün için eğlenceli bir şarkı sözü hazırla,far,llm_assisted,far_lyrics
+ood_test_063,rap parçam için nakarat yaz,far,llm_assisted,far_lyrics
+ood_test_064,bu android projesindeki gradle hatasını çöz,far,llm_assisted,far_mobileapp
+ood_test_065,flutter ile basit bir sayaç uygulaması yaz,far,llm_assisted,far_mobileapp
+ood_test_066,swiftui ile giriş ekranı kodla,far,llm_assisted,far_mobileapp
+ood_test_067,bu icat için istem cümleleri hazırla,far,llm_assisted,far_patent
+ood_test_068,buluşum için patent başvurusu metni yaz,far,llm_assisted,far_patent
+ood_test_069,faydalı model başvurusu için teknik tarifname oluştur,far,llm_assisted,far_patent
+ood_test_070,annem için doğum günü şiiri yaz,far,llm_assisted,far_poem
+ood_test_071,sevgilime aşk şiiri yazar mısın,far,llm_assisted,far_poem
+ood_test_072,sonbahar hakkında dört dizelik bir şiir yaz,far,llm_assisted,far_poem
+ood_test_073,bu paragraftaki yazım hatalarını düzelt,far,llm_assisted,far_proofread
+ood_test_074,dilekçemi imla kurallarına göre düzenle,far,llm_assisted,far_proofread
+ood_test_075,metnimdeki noktalama hatalarını kontrol et,far,llm_assisted,far_proofread
+ood_test_076,bu konu için on soruluk çoktan seçmeli test hazırla,far,llm_assisted,far_quizgen
+ood_test_077,fotosentez ünitesi için sınav soruları yaz,far,llm_assisted,far_quizgen
+ood_test_078,öğrencilerim için boşluk doldurma alıştırması oluştur,far,llm_assisted,far_quizgen
+ood_test_079,bu sahnenin diyaloglarını daha doğal hale getir,far,llm_assisted,far_screenplay
+ood_test_080,kısa film için senaryo yaz,far,llm_assisted,far_screenplay
+ood_test_081,tiyatro oyunum için ikinci perdeyi yaz,far,llm_assisted,far_screenplay
+ood_test_082,kahve dükkanım için akılda kalıcı bir slogan bul,far,llm_assisted,far_slogan
+ood_test_083,spor salonu kampanyası için kısa bir slogan öner,far,llm_assisted,far_slogan
+ood_test_084,yeni markam için reklam sloganı yaz,far,llm_assisted,far_slogan
+ood_test_085,bu sql sorgusunu daha hızlı çalışacak şekilde optimize et,far,llm_assisted,far_sql
+ood_test_086,iki tabloyu birleştiren bir join sorgusu hazırla,far,llm_assisted,far_sql
+ood_test_087,müşteri tablosundan son ay sipariş verenleri getiren sql sorgusu yaz,far,llm_assisted,far_sql
+ood_test_088,bu anket verisinde t testi yap,far,llm_assisted,far_stats
+ood_test_089,bu veriler için regresyon analizi yap,far,llm_assisted,far_stats
+ood_test_090,iki grup arasındaki farkın anlamlı olup olmadığını istatistiksel olarak test et,far,llm_assisted,far_stats
+ood_test_091,ielts sınavına hazırlık için günlük çalışma takvimi yap,far,llm_assisted,far_studyplan
+ood_test_092,kpss için haftalık ders programı oluştur,far,llm_assisted,far_studyplan
+ood_test_093,üç ayda python öğrenmem için çalışma planı hazırla,far,llm_assisted,far_studyplan
+ood_test_094,bu teknik kılavuzu bölüm bölüm türkçeye çevir,far,llm_assisted,far_translatedoc
+ood_test_095,bu yirmi sayfalık sözleşmeyi ingilizceye tercüme et,far,llm_assisted,far_translatedoc
+ood_test_096,tezimin tamamını akademik ingilizceye çevir,far,llm_assisted,far_translatedoc
+ood_test_097,bu fonksiyon için birim testleri yaz,far,llm_assisted,far_unittest
+ood_test_098,bu sınıfın test kapsamını artıracak testler oluştur,far,llm_assisted,far_unittest
+ood_test_099,login servisine pytest ile test ekle,far,llm_assisted,far_unittest
+ood_test_100,facebook hesabımı dondur,near,llm_assisted,near_accountfreeze
+ood_test_101,instagram hesabımı geçici olarak kapat,near,llm_assisted,near_accountfreeze
+ood_test_102,twitter hesabımı kalıcı olarak sil,near,llm_assisted,near_accountfreeze
+ood_test_103,getir uygulamasını yükle,near,llm_assisted,near_appinstall
+ood_test_104,mağazadan trendyol uygulamasını indir,near,llm_assisted,near_appinstall
+ood_test_105,telefonuma spotify uygulamasını kur,near,llm_assisted,near_appinstall
+ood_test_106,instagram uygulamasını güncelle,near,manual_member3,near_appupdate
+ood_test_107,telefondaki tüm uygulamaları güncelle,near,llm_assisted,near_appupdate
+ood_test_108,whatsapp'ın yeni sürümünü yükle,near,llm_assisted,near_appupdate
+ood_test_109,rehberimi google hesabıma yedekle,near,llm_assisted,near_backup
+ood_test_110,son çektiğim fotoğrafları buluta yedekle,near,manual_member3,near_backup
+ood_test_111,telefonun tam yedeğini al,near,llm_assisted,near_backup
+ood_test_112,düşük güç modunu kapat,near,llm_assisted,near_batterysaver
+ood_test_113,güç tasarrufu modunu aç,near,llm_assisted,near_batterysaver
+ood_test_114,pil tasarruf modunu devreye sok,near,llm_assisted,near_batterysaver
+ood_test_115,banka kartımı geçici olarak kapat,near,llm_assisted,near_cardblock
+ood_test_116,kartımı internet alışverişine kapat,near,llm_assisted,near_cardblock
+ood_test_117,kayıp kredi kartımı iptal ettir,near,llm_assisted,near_cardblock
+ood_test_118,aras kargodaki paketimin durumunu söyle,near,llm_assisted,near_cargo
+ood_test_119,kargom ne zaman gelir,near,llm_assisted,near_cargo
+ood_test_120,yurtiçi kargo gönderimimin takip numarasını sorgula,near,llm_assisted,near_cargo
+ood_test_121,bu videoyu televizyona yansıt,near,llm_assisted,near_cast
+ood_test_122,ekranı projektöre yansıtmaya başla,near,llm_assisted,near_cast
+ood_test_123,telefon ekranını salondaki tv'ye aktar,near,llm_assisted,near_cast
+ood_test_124,biniş kartımı telefona indir,near,llm_assisted,near_checkin
+ood_test_125,uçuşumda pencere kenarı koltuk seç,near,llm_assisted,near_checkin
+ood_test_126,yarınki uçuşum için online check-in yap,near,llm_assisted,near_checkin
+ood_test_127,bu klasörü drive'da can'la paylaş,near,llm_assisted,near_cloudshare
+ood_test_128,tatil fotoğraflarının albüm linkini oluştur,near,llm_assisted,near_cloudshare
+ood_test_129,yüklediğim dosyanın paylaşım iznini kapat,near,llm_assisted,near_cloudshare
+ood_test_130,bu e-postayı spam olarak işaretle,near,llm_assisted,near_emailspam
+ood_test_131,bu göndericiden gelen mailleri engelle,near,llm_assisted,near_emailspam
+ood_test_132,gelen kutumdaki reklam maillerini arşivle,near,llm_assisted,near_emailspam
+ood_test_133,akıllı yakıt kartıma bakiye yükle,near,llm_assisted,near_fuel
+ood_test_134,pompa üç için benzin parasını öde,near,llm_assisted,near_fuel
+ood_test_135,yakıt ödemesini telefondan yap,near,llm_assisted,near_fuel
+ood_test_136,klavye dilini ingilizce yap,near,llm_assisted,near_keyboardlang
+ood_test_137,klavyeye rusça ekle,near,llm_assisted,near_keyboardlang
+ood_test_138,klavyeyi türkçe q düzenine geçir,near,llm_assisted,near_keyboardlang
+ood_test_139,e-nabızdan tahlil sonuçlarımı indir,near,llm_assisted,near_medicine
+ood_test_140,mhrs üzerinden aile hekimimden randevu al,near,llm_assisted,near_medicine
+ood_test_141,reçeteli ilacımı eczaneden sipariş et,near,llm_assisted,near_medicine
+ood_test_142,cinemaximum'da akşam yedi seansı için iki bilet al,near,llm_assisted,near_movieticket
+ood_test_143,konser bileti satın al,near,llm_assisted,near_movieticket
+ood_test_144,tiyatro oyunu için ön sıradan koltuk ayır,near,llm_assisted,near_movieticket
+ood_test_145,eve gitmek için navigasyonu başlat,near,manual_member3,near_navigation
+ood_test_146,işe giderken sesli yol tarifini başlat,near,llm_assisted,near_navigation
+ood_test_147,nfc'yi aç,near,llm_assisted,near_nfc
+ood_test_148,telefonu cüzdana kart eklemek için hazırla,near,llm_assisted,near_nfc
+ood_test_149,temassız ödeme için varsayılan kartı değiştir,near,llm_assisted,near_nfc
+ood_test_150,cadde üstü park için ödeme yap,near,llm_assisted,near_parking
+ood_test_151,otopark ücretini öde,near,llm_assisted,near_parking
+ood_test_152,park süremi bir saat uzat,near,llm_assisted,near_parking
+ood_test_153,bu qr kodu tara,near,llm_assisted,near_qr
+ood_test_154,kamerayla barkodu okut,near,llm_assisted,near_qr
+ood_test_155,şu karekodu okut ve linki aç,near,llm_assisted,near_qr
+ood_test_156,bankadan sıra numarası al,near,llm_assisted,near_queue
+ood_test_157,noterde sıramı ayırt,near,llm_assisted,near_queue
+ood_test_158,nüfus müdürlüğü için online sıra al,near,llm_assisted,near_queue
+ood_test_159,kiraladığım scooter'ı sonlandır,near,llm_assisted,near_rideshare
+ood_test_160,martı scooter'ını kirala,near,llm_assisted,near_rideshare
+ood_test_161,yakındaki elektrikli bisikleti kilidini aç,near,llm_assisted,near_rideshare
+ood_test_162,bu belgeyi tarayıp pdf yap,near,llm_assisted,near_scan
+ood_test_163,bu kağıdı tarayıcıyla taratıp pdf'e dönüştür,near,llm_assisted,near_scan
+ood_test_164,faturayı kamerayla tarayıp dosya olarak kaydet,near,llm_assisted,near_scan
+ood_test_165,ekran kilidi için yeni bir şifre belirle,near,llm_assisted,near_screenlock
+ood_test_166,ekran kilidini devre dışı bırakır mısın,near,manual_member3,near_screenlock
+ood_test_167,telefonun ekran kilidini kaldır,near,manual_member3,near_screenlock
+ood_test_168,bahçe kamerasının gece kaydını izlet,near,llm_assisted,near_securitycam
+ood_test_169,güvenlik kamerası kayıtlarını göster,near,llm_assisted,near_securitycam
+ood_test_170,kapıdaki kameradan canlı görüntü aç,near,llm_assisted,near_securitycam
+ood_test_171,amazon'dan yeni bir telefon kılıfı sipariş et,near,llm_assisted,near_shopping
+ood_test_172,bana yeni bir şarj kablosu sipariş ver,near,llm_assisted,near_shopping
+ood_test_173,sepetimdeki ayakkabıları satın al,near,llm_assisted,near_shopping
+ood_test_174,netflix aboneliğimi iptal et,near,llm_assisted,near_subscription
+ood_test_175,spotify premium üyeliğimi sonlandır,near,llm_assisted,near_subscription
+ood_test_176,youtube premium aboneliğini dondur,near,llm_assisted,near_subscription
+ood_test_177,hattıma beş gigabaytlık paket al,near,llm_assisted,near_tariff
+ood_test_178,hattıma ek internet paketi tanımla,near,llm_assisted,near_tariff
+ood_test_179,mobil tarifemi değiştir,near,llm_assisted,near_tariff
+ood_test_180,ahmet'e beş yüz lira gönder,near,manual_member3,near_transfer
+ood_test_181,ayşe'ye kira parasını gönder,near,llm_assisted,near_transfer
+ood_test_182,ev sahibine eft yap,near,llm_assisted,near_transfer
+ood_test_183,kardeşimin hesabına iki bin lira havale yap,near,llm_assisted,near_transfer
+ood_test_184,izmirimkart'ıma elli lira yükle,near,llm_assisted,near_transitcard
+ood_test_185,kentkart bakiyemi doldur,near,llm_assisted,near_transitcard
+ood_test_186,ulaşım kartıma otomatik yükleme talimatı ver,near,llm_assisted,near_transitcard
+ood_test_187,bu cümleyi ingilizceye çevir,near,llm_assisted,near_translate
+ood_test_188,bu yazıyı türkçeye çevirir misin,near,llm_assisted,near_translate
+ood_test_189,şu mesajı almancaya tercüme et,near,llm_assisted,near_translate
+ood_test_190,giriş için sms doğrulamasını kapat,near,llm_assisted,near_twofactor
+ood_test_191,google hesabım için iki faktörlü doğrulamayı etkinleştir,near,llm_assisted,near_twofactor
+ood_test_192,hesabımda iki adımlı doğrulamayı aç,near,llm_assisted,near_twofactor
+ood_test_193,bir ses kaydı başlat,near,llm_assisted,near_voicerec
+ood_test_194,sesli not kaydetmeye başla,near,llm_assisted,near_voicerec
+ood_test_195,toplantıyı ses kaydına al,near,llm_assisted,near_voicerec
+ood_test_196,belgeleri tek bir pdf'te birleştir,near,llm_assisted,near_zipfile
+ood_test_197,bu dosyaları zip olarak sıkıştır,near,llm_assisted,near_zipfile
+ood_test_198,indirdiğim rar dosyasını aç,near,llm_assisted,near_zipfile

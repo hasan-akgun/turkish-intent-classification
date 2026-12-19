@@ -1,458 +1,458 @@
-text,ood_type,source,group_id,annotator_1,annotator_2,adjudicated
-telefonun ekran kilidini kaldır,near,manual_member3,near_screenlock,near,,
-ekran kilidini devre dışı bırakır mısın,near,manual_member3,near_screenlock,near,,
-uçak modunu aç,near,manual_member3,near_airplane,near,,
-kulaklığı telefona bağla,near,manual_member3,near_bluetooth,near,,
-elektrik faturamı şimdi öde,near,manual_member3,near_bill,near,,
-ahmet'e beş yüz lira gönder,near,manual_member3,near_transfer,near,,
-cumartesi için iki kişilik otel odası ayırt,near,manual_member3,near_hotel,ambiguous,,
-instagram uygulamasını güncelle,near,manual_member3,near_appupdate,near,,
-son çektiğim fotoğrafları buluta yedekle,near,manual_member3,near_backup,near,,
-eve gitmek için navigasyonu başlat,near,manual_member3,near_navigation,near,,near
-bu python kodundaki hatayı bul,far,manual_member3,far_debug,far,,
-şu fonksiyonu javascript'e çevir,far,manual_member3,far_codeport,far,,
-bu makaleyi üç cümlede özetle,far,manual_member3,far_summary,far,,
-iklim değişikliği hakkında beş yüz kelimelik bir deneme yaz,far,manual_member3,far_essay,far,,
-kaynakçamı apa formatına göre düzenle,far,manual_member3,far_citation,far,,
-bu fotoğraftaki arka planı sil,far,manual_member3,far_image,far,,
-satış tablosundaki aylık ortalamaları hesapla ve grafik çiz,far,manual_member3,far_spreadsheet,far,,
-kira sözleşmemdeki maddeleri hukuki açıdan incele,far,manual_member3,far_legal,far,,
-uçuş moduna geç,near,llm_assisted,near_airplane,near,,
-telefonu uçak moduna al lütfen,near,llm_assisted,near_airplane,near,,
-ekran kilidi için yeni bir şifre belirle,near,llm_assisted,near_screenlock,near,,
-akıllı saatimi telefonla eşleştir,near,llm_assisted,near_bluetooth,near,,
-bluetooth kulaklığımı bu cihaza bağlar mısın,near,llm_assisted,near_bluetooth,near,,
-doğalgaz faturamı kredi kartımla öde,near,llm_assisted,near_bill,near,,
-bu ayki su faturasını hemen öde,near,llm_assisted,near_bill,near,,
-kardeşimin hesabına iki bin lira havale yap,near,llm_assisted,near_transfer,near,,
-ayşe'ye kira parasını gönder,near,llm_assisted,near_transfer,near,,
-ev sahibine eft yap,near,llm_assisted,near_transfer,near,,
-telefondaki tüm uygulamaları güncelle,near,llm_assisted,near_appupdate,near,,
-whatsapp'ın yeni sürümünü yükle,near,llm_assisted,near_appupdate,near,,
-rehberimi google hesabıma yedekle,near,llm_assisted,near_backup,near,,
-telefonun tam yedeğini al,near,llm_assisted,near_backup,near,,
-işe giderken sesli yol tarifini başlat,near,llm_assisted,near_navigation,near,,near
-navigasyonu açıp beni havalimanına götür,near,llm_assisted,near_navigation,ambiguous,,
-telefonuma spotify uygulamasını kur,near,llm_assisted,near_appinstall,near,,
-mağazadan trendyol uygulamasını indir,near,llm_assisted,near_appinstall,near,,
-getir uygulamasını yükle,near,llm_assisted,near_appinstall,near,,
-tiktok'u telefonumdan kaldır,near,llm_assisted,near_appuninstall,near,,
-kullanmadığım oyun uygulamalarını sil,near,llm_assisted,near_appuninstall,near,,
-facebook uygulamasını cihazdan tamamen kaldır,near,llm_assisted,near_appuninstall,near,,
-ön kamerayla bir fotoğraf çek,near,llm_assisted,near_photo,near,,
-şimdi bir selfie çek,near,llm_assisted,near_photo,near,,
-kamerayı açıp fotoğraf çek,near,llm_assisted,near_photo,near,,
-ekranın görüntüsünü al,near,llm_assisted,near_screenshot,near,,
-şu anki ekranı kaydet ve galeriye at,near,llm_assisted,near_screenshot,near,,
-ekran kaydını başlat,near,llm_assisted,near_screenshot,near,,
-bu cümleyi ingilizceye çevir,near,llm_assisted,near_translate,near,,
-şu mesajı almancaya tercüme et,near,llm_assisted,near_translate,near,,
-bu yazıyı türkçeye çevirir misin,near,llm_assisted,near_translate,near,,
-telefonun yazılım güncellemesini yükle,near,llm_assisted,near_osupdate,near,,
-cihazın işletim sistemini en son sürüme güncelle,near,llm_assisted,near_osupdate,near,,
-sistem güncellemesini başlat,near,llm_assisted,near_osupdate,near,,
-telefonda yer açmak için önbelleği temizle,near,llm_assisted,near_storage,near,,
-gereksiz dosyaları silip depolamayı boşalt,near,llm_assisted,near_storage,near,,
-telefonumdaki kopya fotoğrafları temizle,near,llm_assisted,near_storage,near,,
-klavye dilini ingilizce yap,near,llm_assisted,near_keyboardlang,near,,
-klavyeye rusça ekle,near,llm_assisted,near_keyboardlang,near,,
-klavyeyi türkçe q düzenine geçir,near,llm_assisted,near_keyboardlang,near,,
-telefonun dilini almanca yap,near,llm_assisted,near_phonelang,near,,
-cihazın sistem dilini ingilizceye ayarla,near,llm_assisted,near_phonelang,near,,
-menü dilini fransızca olarak değiştir,near,llm_assisted,near_phonelang,near,,
-yazı boyutunu büyüt,near,llm_assisted,near_fontsize,near,,
-telefondaki yazıları daha büyük yap,near,llm_assisted,near_fontsize,near,,
-ekrandaki harfleri biraz küçült,near,llm_assisted,near_fontsize,near,,
-duvar kağıdımı değiştir,near,llm_assisted,near_wallpaper,near,,
-kilit ekranı arka planını deniz fotoğrafı yap,near,llm_assisted,near_wallpaper,near,,
-ana ekran duvar kağıdına kızımın fotoğrafını koy,near,llm_assisted,near_wallpaper,near,,
-telefonu yeniden başlat,near,llm_assisted,near_restart,near,,
-cihazı kapatıp tekrar aç,near,llm_assisted,near_restart,near,,
-telefonu tamamen kapat,near,llm_assisted,near_restart,near,,
-güç tasarrufu modunu aç,near,llm_assisted,near_batterysaver,near,,
-pil tasarruf modunu devreye sok,near,llm_assisted,near_batterysaver,near,,
-düşük güç modunu kapat,near,llm_assisted,near_batterysaver,near,,
-karanlık modu aç,near,llm_assisted,near_darkmode,near,,
-telefonu gece temasına geçir,near,llm_assisted,near_darkmode,near,,
-açık temaya geri dön,near,llm_assisted,near_darkmode,near,,
-yüz tanıma ile kilit açmayı etkinleştir,near,llm_assisted,near_faceid,near,,
-parmak izimi telefona kaydet,near,llm_assisted,near_faceid,near,,
-yüz kimliğini sıfırla,near,llm_assisted,near_faceid,near,,
-bu qr kodu tara,near,llm_assisted,near_qr,near,,
-kamerayla barkodu okut,near,llm_assisted,near_qr,near,,
-şu karekodu okut ve linki aç,near,llm_assisted,near_qr,near,,
-bu belgeyi tarayıp pdf yap,near,llm_assisted,near_scan,near,,
-faturayı kamerayla tarayıp dosya olarak kaydet,near,llm_assisted,near_scan,near,,
-bu kağıdı tarayıcıyla taratıp pdf'e dönüştür,near,llm_assisted,near_scan,near,,
-bu belgeyi yazıcıdan çıkar,near,llm_assisted,near_print,near,,
-son indirdiğim pdf'i iki kopya yazdır,near,llm_assisted,near_print,near,,
-biniş kartımı yazıcıya gönder,near,llm_assisted,near_print,near,,
-bu videoyu televizyona yansıt,near,llm_assisted,near_cast,near,,
-telefon ekranını salondaki tv'ye aktar,near,llm_assisted,near_cast,near,,
-ekranı projektöre yansıtmaya başla,near,llm_assisted,near_cast,near,,
-bu numarayı engelle,near,llm_assisted,near_block,near,,
-beni arayan son numarayı kara listeye al,near,llm_assisted,near_block,near,,
-bilinmeyen numaraları engelle,near,llm_assisted,near_block,near,,
-canlı konumumu kardeşimle paylaş,near,llm_assisted,near_locationshare,near,,
-konumumu bir saatliğine anneme gönder,near,llm_assisted,near_locationshare,near,,
-nerede olduğumu eşime paylaş,near,llm_assisted,near_locationshare,near,,
-instagram şifremi sıfırla,near,llm_assisted,near_password,near,,
-e-devlet şifremi değiştir,near,llm_assisted,near_password,near,,
-banka uygulamasının parolasını yenile,near,llm_assisted,near_password,near,,
-hesabımda iki adımlı doğrulamayı aç,near,llm_assisted,near_twofactor,near,,
-google hesabım için iki faktörlü doğrulamayı etkinleştir,near,llm_assisted,near_twofactor,near,,
-giriş için sms doğrulamasını kapat,near,llm_assisted,near_twofactor,near,,
-netflix aboneliğimi iptal et,near,llm_assisted,near_subscription,near,,
-spotify premium üyeliğimi sonlandır,near,llm_assisted,near_subscription,near,,
-youtube premium aboneliğini dondur,near,llm_assisted,near_subscription,near,,
-mobil tarifemi değiştir,near,llm_assisted,near_tariff,near,,
-hattıma ek internet paketi tanımla,near,llm_assisted,near_tariff,near,,
-hattıma beş gigabaytlık paket al,near,llm_assisted,near_tariff,near,,
-kredi kartı limitimi artır,near,llm_assisted,near_creditlimit,near,,
-kartımın limitini on bin liraya çıkar,near,llm_assisted,near_creditlimit,near,,
-kart limitimi düşür,near,llm_assisted,near_creditlimit,near,,
-kayıp kredi kartımı iptal ettir,near,llm_assisted,near_cardblock,near,,
-banka kartımı geçici olarak kapat,near,llm_assisted,near_cardblock,near,,
-kartımı internet alışverişine kapat,near,llm_assisted,near_cardblock,near,,
-garanti hissesinden on lot al,near,llm_assisted,near_stock,near,,
-elimdeki tüm aselsan hisselerini sat,near,llm_assisted,near_stock,near,,
-borsada thy için alış emri ver,near,llm_assisted,near_stock,near,,
-bin liralık bitcoin al,near,llm_assisted,near_crypto,near,,
-kripto cüzdanımdaki ethereum'u sat,near,llm_assisted,near_crypto,near,,
-hesabıma dolar alıp yatır,near,llm_assisted,near_crypto,near,,
-kızılay'a yüz lira bağış yap,near,llm_assisted,near_donation,near,,
-afad'a iki yüz lira bağışla,near,llm_assisted,near_donation,near,,
-bir hayır kurumuna aylık bağış başlat,near,llm_assisted,near_donation,near,,
-otopark ücretini öde,near,llm_assisted,near_parking,near,,
-park süremi bir saat uzat,near,llm_assisted,near_parking,near,,
-cadde üstü park için ödeme yap,near,llm_assisted,near_parking,near,,
-amazon'dan yeni bir telefon kılıfı sipariş et,near,llm_assisted,near_shopping,near,,
-sepetimdeki ayakkabıları satın al,near,llm_assisted,near_shopping,near,,
-bana yeni bir şarj kablosu sipariş ver,near,llm_assisted,near_shopping,near,,
-aldığım montu iade etmek için talep oluştur,near,llm_assisted,near_return,near,,
-dünkü siparişimdeki bozuk ürün için iade başlat,near,llm_assisted,near_return,near,,
-kargoya verdiğim iadeyi takip et,near,llm_assisted,near_return,near,,
-aras kargodaki paketimin durumunu söyle,near,llm_assisted,near_cargo,near,,
-kargom ne zaman gelir,near,llm_assisted,near_cargo,ambiguous,,near
-yurtiçi kargo gönderimimin takip numarasını sorgula,near,llm_assisted,near_cargo,near,,
-hafta sonu için araba kirala,near,llm_assisted,near_carrental,near,,
-izmir havalimanından üç günlüğüne otomatik bir araç kirala,near,llm_assisted,near_carrental,near,,
-kiralık araç rezervasyonumu uzat,near,llm_assisted,near_carrental,near,,
-yarınki uçuşum için online check-in yap,near,llm_assisted,near_checkin,near,,
-uçuşumda pencere kenarı koltuk seç,near,llm_assisted,near_checkin,near,,
-biniş kartımı telefona indir,near,llm_assisted,near_checkin,near,,
-otel odama ekstra havlu iste,near,llm_assisted,near_hotelguest,near,,
-resepsiyona oda servisinden kahvaltı söyle,near,llm_assisted,near_hotelguest,ambiguous,,
-otelden geç çıkış talep et,near,llm_assisted,near_hotelguest,near,,
-arabanın motorunu uzaktan çalıştır,near,llm_assisted,near_carcontrol,near,,
-aracın kapılarını kilitle,near,llm_assisted,near_carcontrol,near,,
-arabanın camlarını uzaktan kapat,near,llm_assisted,near_carcontrol,near,,
-kombiyi yirmi iki dereceye ayarla,near,llm_assisted,near_thermostat,near,,
-evdeki ısıtmayı bir derece düşür,near,llm_assisted,near_thermostat,near,,
-termostatı gece için on sekiz dereceye çek,near,llm_assisted,near_thermostat,near,,
-güvenlik kamerası kayıtlarını göster,near,llm_assisted,near_securitycam,near,,
-kapıdaki kameradan canlı görüntü aç,near,llm_assisted,near_securitycam,near,,
-bahçe kamerasının gece kaydını izlet,near,llm_assisted,near_securitycam,near,,
-bir ses kaydı başlat,near,llm_assisted,near_voicerec,near,,
-toplantıyı ses kaydına al,near,llm_assisted,near_voicerec,near,,
-sesli not kaydetmeye başla,near,llm_assisted,near_voicerec,near,,
-aile için yeni bir whatsapp grubu oluştur,near,llm_assisted,near_whatsappgroup,near,,
-sınıf grubuna ali'yi ekle,near,llm_assisted,near_whatsappgroup,near,,
-iş grubundan çık,near,llm_assisted,near_whatsappgroup,near,,
-instagram'da bu hesabı takipten çık,near,llm_assisted,near_unfollow,near,,
-twitter'da bu kişiyi engelle,near,llm_assisted,near_unfollow,near,,
-facebook'ta arkadaşlık isteklerini kabul et,near,llm_assisted,near_unfollow,near,,
-facebook hesabımı dondur,near,llm_assisted,near_accountfreeze,near,,
-twitter hesabımı kalıcı olarak sil,near,llm_assisted,near_accountfreeze,near,,
-instagram hesabımı geçici olarak kapat,near,llm_assisted,near_accountfreeze,near,,
-bu e-postayı spam olarak işaretle,near,llm_assisted,near_emailspam,near,,
-gelen kutumdaki reklam maillerini arşivle,near,llm_assisted,near_emailspam,near,,
-bu göndericiden gelen mailleri engelle,near,llm_assisted,near_emailspam,near,,
-bu şarkıyı zil sesim yap,near,llm_assisted,near_ringtone,near,,
-alarm sesim için bu parçayı seç,near,llm_assisted,near_ringtone,ambiguous,,id
-bildirim sesini kuş cıvıltısı yap,near,llm_assisted,near_ringtone,near,,
-ahmet'in kartvizitini mehmet'e gönder,near,llm_assisted,near_contactshare,near,,near
-rehberimdeki bu kişiyi whatsapp'tan paylaş,near,llm_assisted,near_contactshare,near,,near
-doktorun numarasını eşime ilet,near,llm_assisted,near_contactshare,ambiguous,,
-vpn'i aç,near,llm_assisted,near_vpn,near,,
-vpn bağlantısını kes,near,llm_assisted,near_vpn,near,,
-telefonda gizli dns ayarını aç,near,llm_assisted,near_vpn,near,,
-nfc'yi aç,near,llm_assisted,near_nfc,near,,
-temassız ödeme için varsayılan kartı değiştir,near,llm_assisted,near_nfc,near,,
-telefonu cüzdana kart eklemek için hazırla,near,llm_assisted,near_nfc,near,,
-telefonu modem olarak kullanmak için paylaşımı aç,near,llm_assisted,near_hotspot,near,,
-usb ile internet paylaşımını başlat,near,llm_assisted,near_hotspot,near,,
-mobil erişim noktası şifresini değiştir,near,llm_assisted,near_hotspot,near,,
-okuduğum e-kitapta kaldığım sayfaya yer imi koy,near,llm_assisted,near_ebook,near,,
-bu kitabı kindle'a gönder,near,llm_assisted,near_ebook,near,,
-e-kitabın yazı tipini değiştir,near,llm_assisted,near_ebook,near,,
-cinemaximum'da akşam yedi seansı için iki bilet al,near,llm_assisted,near_movieticket,near,,
-konser bileti satın al,near,llm_assisted,near_movieticket,near,,
-tiyatro oyunu için ön sıradan koltuk ayır,near,llm_assisted,near_movieticket,near,,
-bankadan sıra numarası al,near,llm_assisted,near_queue,near,,
-noterde sıramı ayırt,near,llm_assisted,near_queue,near,,
-nüfus müdürlüğü için online sıra al,near,llm_assisted,near_queue,near,,
-trafik sigortamı yenile,near,llm_assisted,near_insurance,near,,
-kasko poliçemi uzat,near,llm_assisted,near_insurance,near,,
-konut sigortası için teklif al,near,llm_assisted,near_insurance,near,,
-e-devlet üzerinden adresimi değiştir,near,llm_assisted,near_eticket,near,,
-nüfus kayıt örneğimi indir,near,llm_assisted,near_eticket,near,,
-e-devletten öğrenci belgemi al,near,llm_assisted,near_eticket,near,,
-öğrenci sisteminden ders kaydımı yap,near,llm_assisted,near_schoolportal,near,,
-notlarımı obs'den çek,near,llm_assisted,near_schoolportal,near,,
-bu dönemki derslerime kaydol,near,llm_assisted,near_schoolportal,near,,
-martı scooter'ını kirala,near,llm_assisted,near_rideshare,near,,
-yakındaki elektrikli bisikleti kilidini aç,near,llm_assisted,near_rideshare,near,,
-kiraladığım scooter'ı sonlandır,near,llm_assisted,near_rideshare,near,,
-yakıt ödemesini telefondan yap,near,llm_assisted,near_fuel,near,,
-pompa üç için benzin parasını öde,near,llm_assisted,near_fuel,near,,
-akıllı yakıt kartıma bakiye yükle,near,llm_assisted,near_fuel,near,,
-izmirimkart'ıma elli lira yükle,near,llm_assisted,near_transitcard,near,,
-ulaşım kartıma otomatik yükleme talimatı ver,near,llm_assisted,near_transitcard,near,,
-kentkart bakiyemi doldur,near,llm_assisted,near_transitcard,near,,
-reçeteli ilacımı eczaneden sipariş et,near,llm_assisted,near_medicine,near,,
-e-nabızdan tahlil sonuçlarımı indir,near,llm_assisted,near_medicine,near,,
-mhrs üzerinden aile hekimimden randevu al,near,llm_assisted,near_medicine,ambiguous,,near
-en yakın nöbetçi eczaneye beni yönlendir ve navigasyonu başlat,near,llm_assisted,near_pharmacy,ambiguous,,
-nöbetçi eczaneye yol tarifini başlat ve sürüşe geç,near,llm_assisted,near_pharmacy,ambiguous,,
-kayıp telefonumu uzaktan sil,near,llm_assisted,near_lostphone,near,,
-tabletimi uzaktan kilitle,near,llm_assisted,near_lostphone,near,,
-kayıp telefonumun yerini haritada işaretle ve kilitle,near,llm_assisted,near_lostphone,near,,ambiguous
-bu klasörü drive'da can'la paylaş,near,llm_assisted,near_cloudshare,near,,
-tatil fotoğraflarının albüm linkini oluştur,near,llm_assisted,near_cloudshare,near,,
-yüklediğim dosyanın paylaşım iznini kapat,near,llm_assisted,near_cloudshare,near,,
-bu dosyaları zip olarak sıkıştır,near,llm_assisted,near_zipfile,near,,
-indirdiğim rar dosyasını aç,near,llm_assisted,near_zipfile,near,,
-belgeleri tek bir pdf'te birleştir,near,llm_assisted,near_zipfile,near,,
-odaklanma modunu iki saatliğine aç,near,llm_assisted,near_dnd,near,,
-sürüş modunu etkinleştir,near,llm_assisted,near_dnd,near,,
-uyku modunu sabah yediye kadar aç,near,llm_assisted,near_dnd,ambiguous,,near
-saatimin kadranını değiştir,near,llm_assisted,near_watchface,near,,
-akıllı saatte adım hedefimi on bine çıkar,near,llm_assisted,near_watchface,near,,
-saatteki bildirimleri kapat,near,llm_assisted,near_watchface,near,,
-modemi yeniden başlat,near,llm_assisted,near_routerreset,near,,
-modemin şifresini değiştir,near,llm_assisted,near_routerreset,near,,
-evdeki modemde misafir ağı aç,near,llm_assisted,near_routerreset,near,,
-acil durum kişisi olarak annemi ekle,near,llm_assisted,near_emergencycontact,near,,
-sağlık kimliğime kan grubumu yaz,near,llm_assisted,near_emergencycontact,near,,
-acil durum kartımı güncelle,near,llm_assisted,near_emergencycontact,near,,
-bu kodda neden index hatası alıyorum bul,far,llm_assisted,far_debug,far,,
-java programımdaki null pointer hatasını düzelt,far,llm_assisted,far_debug,far,,
-bu c++ kodunu python'a çevir,far,llm_assisted,far_codeport,far,,
-bu kotlin sınıfını swift'e uyarla,far,llm_assisted,far_codeport,far,,
-bu raporun yönetici özetini çıkar,far,llm_assisted,far_summary,far,,
-yüklediğim pdf'i madde madde özetle,far,llm_assisted,far_summary,far,,
-yapay zekanın eğitime etkisi üzerine bir kompozisyon yaz,far,llm_assisted,far_essay,far,,
-sosyal medya bağımlılığı hakkında makale hazırla,far,llm_assisted,far_essay,far,,
-bu kaynakları ieee formatına çevir,far,llm_assisted,far_citation,far,,
-tezimdeki atıfları mla stilinde düzenle,far,llm_assisted,far_citation,far,,
-bu resmin çözünürlüğünü artır,far,llm_assisted,far_image,far,,
-fotoğraftaki kişiyi arka plandan kes,far,llm_assisted,far_image,far,,
-bu tablodaki satışları bölgelere göre pivotla,far,llm_assisted,far_spreadsheet,far,,
-excel'deki gider tablosundan pasta grafiği oluştur,far,llm_assisted,far_spreadsheet,far,,
-iş sözleşmemdeki rekabet yasağı maddesini değerlendir,far,llm_assisted,far_legal,far,,
-bu ihtarnamenin hukuki geçerliliğini incele,far,llm_assisted,far_legal,far,,
-müşteri tablosundan son ay sipariş verenleri getiren sql sorgusu yaz,far,llm_assisted,far_sql,far,,
-bu sql sorgusunu daha hızlı çalışacak şekilde optimize et,far,llm_assisted,far_sql,far,,
-iki tabloyu birleştiren bir join sorgusu hazırla,far,llm_assisted,far_sql,far,,
-e-posta adreslerini doğrulayan bir regex yaz,far,llm_assisted,far_regex,far,,
-telefon numaralarını yakalayan düzenli ifade oluştur,far,llm_assisted,far_regex,far,,
-bu regex neden eşleşmiyor açıkla ve düzelt,far,llm_assisted,far_regex,far,,
-bu fonksiyon için birim testleri yaz,far,llm_assisted,far_unittest,far,,
-login servisine pytest ile test ekle,far,llm_assisted,far_unittest,far,,
-bu sınıfın test kapsamını artıracak testler oluştur,far,llm_assisted,far_unittest,far,,
-bu iş ilanına uygun bir ön yazı hazırla,far,llm_assisted,far_coverletter,far,,
-staj başvurum için motivasyon mektubu yaz,far,llm_assisted,far_coverletter,far,,
-yazılım mühendisliği pozisyonu için kapak yazısı oluştur,far,llm_assisted,far_coverletter,far,,
-özgeçmişimi daha profesyonel hale getir,far,llm_assisted,far_cv,far,,
-cv'mdeki deneyimleri etkili cümlelerle yeniden yaz,far,llm_assisted,far_cv,far,,
-özgeçmişimi ats sistemlerine uygun düzenle,far,llm_assisted,far_cv,far,,
-annem için doğum günü şiiri yaz,far,llm_assisted,far_poem,far,,
-sonbahar hakkında dört dizelik bir şiir yaz,far,llm_assisted,far_poem,far,,
-sevgilime aşk şiiri yazar mısın,far,llm_assisted,far_poem,far,,
-ayrılık temalı bir şarkı sözü yaz,far,llm_assisted,far_lyrics,far,,
-rap parçam için nakarat yaz,far,llm_assisted,far_lyrics,far,,
-düğün için eğlenceli bir şarkı sözü hazırla,far,llm_assisted,far_lyrics,far,,
-beş yaşındaki çocuğum için uyku masalı yaz,far,llm_assisted,far_kidstory,far,,
-dinozorlar hakkında kısa bir çocuk hikayesi yaz,far,llm_assisted,far_kidstory,far,,
-cesaret temalı bir masal uydur,far,llm_assisted,far_kidstory,far,,
-kahve dükkanım için akılda kalıcı bir slogan bul,far,llm_assisted,far_slogan,far,,
-yeni markam için reklam sloganı yaz,far,llm_assisted,far_slogan,far,,
-spor salonu kampanyası için kısa bir slogan öner,far,llm_assisted,far_slogan,far,,
-e-ticaret sitem için bu ürünün açıklamasını yaz,far,llm_assisted,far_productdesc,far,,
-el yapımı sabunlarım için ürün tanıtım metni hazırla,far,llm_assisted,far_productdesc,far,,
-bu ayakkabı için seo uyumlu ürün açıklaması yaz,far,llm_assisted,far_productdesc,far,,
-kafe açmak için bir iş planı hazırla,far,llm_assisted,far_businessplan,far,,
-mobil uygulama girişimim için yatırımcı sunumu taslağı oluştur,far,llm_assisted,far_businessplan,far,,
-e-ticaret işim için beş yıllık gelir tahmini yap,far,llm_assisted,far_businessplan,far,,
-şirketimiz için swot analizi yap,far,llm_assisted,far_swot,far,,
-rakip firmaların güçlü ve zayıf yönlerini tablo halinde çıkar,far,llm_assisted,far_swot,far,,
-yeni ürünümüz için pazar analizi hazırla,far,llm_assisted,far_swot,far,,
-bu toplantı notlarından yapılacak işleri çıkar,far,llm_assisted,far_actionitems,far,,
-toplantı tutanağını sorumlularla birlikte görev listesine dönüştür,far,llm_assisted,far_actionitems,far,,
-bu konuşma dökümünden alınan kararları listele,far,llm_assisted,far_actionitems,far,,
-bu paragraftaki yazım hatalarını düzelt,far,llm_assisted,far_proofread,far,,
-metnimdeki noktalama hatalarını kontrol et,far,llm_assisted,far_proofread,far,,
-dilekçemi imla kurallarına göre düzenle,far,llm_assisted,far_proofread,far,,
-bu metni daha akıcı hale getir,far,llm_assisted,far_paraphrase,far,,
-şu paragrafı daha resmi bir dille yeniden yaz,far,llm_assisted,far_paraphrase,far,,
-bu yazıyı intihal sayılmayacak şekilde baştan yaz,far,llm_assisted,far_paraphrase,far,,
-bitirme projem için on slaytlık sunum taslağı hazırla,far,llm_assisted,far_slides,far,,
-bu rapordan powerpoint sunumu oluştur,far,llm_assisted,far_slides,far,,
-sunumum için her slayta konuşma notu yaz,far,llm_assisted,far_slides,far,,
-bu konu için on soruluk çoktan seçmeli test hazırla,far,llm_assisted,far_quizgen,far,,
-fotosentez ünitesi için sınav soruları yaz,far,llm_assisted,far_quizgen,far,,
-öğrencilerim için boşluk doldurma alıştırması oluştur,far,llm_assisted,far_quizgen,far,,
-tezim için doğal dil işleme alanında literatür taraması yap,far,llm_assisted,far_litreview,far,,
-bu konudaki son beş yılın akademik çalışmalarını karşılaştır,far,llm_assisted,far_litreview,far,,
-makalem için ilgili çalışmalar bölümünü yaz,far,llm_assisted,far_litreview,far,,
-bu anket verisinde t testi yap,far,llm_assisted,far_stats,far,,
-iki grup arasındaki farkın anlamlı olup olmadığını istatistiksel olarak test et,far,llm_assisted,far_stats,far,,
-bu veriler için regresyon analizi yap,far,llm_assisted,far_stats,far,,
-bu csv dosyasındaki boş satırları temizle,far,llm_assisted,far_dataclean,far,,
-veri setindeki tekrar eden kayıtları ayıkla,far,llm_assisted,far_dataclean,far,,
-tablodaki tarih formatlarını tek tipe getir,far,llm_assisted,far_dataclean,far,,
-kafem için minimalist bir logo tasarla,far,llm_assisted,far_logo,far,,
-yazılım şirketim için modern bir logo çiz,far,llm_assisted,far_logo,far,,
-markam için renk paleti ve logo öner,far,llm_assisted,far_logo,far,,
-uzayda yüzen bir kedi resmi çiz,far,llm_assisted,far_imagegen,far,,
-gün batımında istanbul manzarası illüstrasyonu oluştur,far,llm_assisted,far_imagegen,far,,
-çocuk kitabım için kapak görseli tasarla,far,llm_assisted,far_imagegen,far,,
-eski siyah beyaz fotoğrafı renklendir,far,llm_assisted,far_colorize,far,,
-yırtık aile fotoğrafını onar,far,llm_assisted,far_colorize,far,,
-bulanık fotoğrafı netleştir,far,llm_assisted,far_colorize,far,,
-bu videonun sesini kesip altyazı ekle,far,llm_assisted,far_videoedit,far,,
-videonun ilk on saniyesini kırp,far,llm_assisted,far_videoedit,far,,
-tatil videolarını birleştirip müzik ekle,far,llm_assisted,far_videoedit,far,,
-piyano için kısa bir melodi besteleyin,far,llm_assisted,far_compose,far,,
-bu akorlara uygun bir gitar solosu yaz,far,llm_assisted,far_compose,far,,
-oyunum için sekiz bitlik arka plan müziği üret,far,llm_assisted,far_compose,far,,
-kan tahlili sonuçlarımı yorumla,far,llm_assisted,far_medical,far,,
-emar raporumdaki bulguları açıkla,far,llm_assisted,far_medical,far,,
-bu ilaç prospektüsündeki yan etkileri benim durumuma göre değerlendir,far,llm_assisted,far_medical,far,,
-kiracım için tahliye taahhütnamesi hazırla,far,llm_assisted,far_contractdraft,far,,
-serbest çalışan için hizmet sözleşmesi taslağı yaz,far,llm_assisted,far_contractdraft,far,,
-ortaklık sözleşmesi için madde önerileri hazırla,far,llm_assisted,far_contractdraft,far,,
-vergi beyannamemi doldur,far,llm_assisted,far_tax,far,,
-serbest meslek kazancım için vergi hesabını çıkar,far,llm_assisted,far_tax,far,,far
-kira gelirim için beyanname taslağı hazırla,far,llm_assisted,far_tax,far,,
-şirketin bilançosunu analiz et,far,llm_assisted,far_balance,far,,
-bu gelir tablosundan karlılık oranlarını hesapla,far,llm_assisted,far_balance,far,,
-nakit akış tablosunu yorumlayıp rapor yaz,far,llm_assisted,far_balance,far,,
-üç ayda python öğrenmem için çalışma planı hazırla,far,llm_assisted,far_studyplan,far,,
-kpss için haftalık ders programı oluştur,far,llm_assisted,far_studyplan,far,,
-ielts sınavına hazırlık için günlük çalışma takvimi yap,far,llm_assisted,far_studyplan,far,,
-yazılım mülakatı için bana sorular sor ve cevaplarımı değerlendir,far,llm_assisted,far_interview,far,,
-teknik mülakat için örnek algoritma soruları hazırla,far,llm_assisted,far_interview,far,,
-iş görüşmesi provası yapalım sen işveren ol,far,llm_assisted,far_interview,ambiguous,,far
-düğün için sağdıç konuşması yaz,far,llm_assisted,far_speech,far,,
-mezuniyet töreni için veda konuşması hazırla,far,llm_assisted,far_speech,far,,
-şirket yıl sonu toplantısı için açılış konuşması yaz,far,llm_assisted,far_speech,far,,
-iki katlı bir ev için kat planı çiz,far,llm_assisted,far_floorplan,far,,
-küçük mutfağım için yerleşim planı tasarla,far,llm_assisted,far_floorplan,far,,
-ofis için oturma düzeni krokisi hazırla,far,llm_assisted,far_floorplan,far,,
-arduino ile sıcaklık sensörü devresi tasarla,far,llm_assisted,far_arduino,far,,
-raspberry pi ile akıllı sera projesi için kod yaz,far,llm_assisted,far_arduino,far,,
-bu devre şemasındaki hatayı bul,far,llm_assisted,far_arduino,far,,
-bu fonksiyon için dokümantasyon yaz,far,llm_assisted,far_apidocs,far,,
-rest api'm için swagger açıklamaları oluştur,far,llm_assisted,far_apidocs,far,,
-projemin readme dosyasını hazırla,far,llm_assisted,far_apidocs,far,,
-son commiti geri alacak git komutunu yaz,far,llm_assisted,far_git,far,,
-iki branch arasındaki çakışmayı nasıl çözerim adım adım göster,far,llm_assisted,far_git,far,,
-git geçmişini temizlemek için rebase komutu hazırla,far,llm_assisted,far_git,far,,
-bu proje için dockerfile oluştur,far,llm_assisted,far_docker,far,,
-uygulamam için docker compose dosyası yaz,far,llm_assisted,far_docker,far,,
-kubernetes deployment dosyası hazırla,far,llm_assisted,far_docker,far,,
-kişisel web sitem için html sayfası kodla,far,llm_assisted,far_html,far,,
-bu tasarımı css ile responsive hale getir,far,llm_assisted,far_html,far,,
-react ile basit bir yapılacaklar uygulaması yaz,far,llm_assisted,far_html,far,,
-iki sütunu karşılaştıran excel formülü yaz,far,llm_assisted,far_excelformula,far,,
-düşeyara ile ürün fiyatlarını getiren formül oluştur,far,llm_assisted,far_excelformula,far,,
-koşullu biçimlendirme için formül hazırla,far,llm_assisted,far_excelformula,far,,
-yemek uygulaması için ekran tasarımı yap,far,llm_assisted,far_uidesign,far,,
-mobil bankacılık uygulamasının giriş ekranını tasarla,far,llm_assisted,far_uidesign,far,,
-figma'da kullanılacak bir arayüz bileşen seti öner,far,llm_assisted,far_uidesign,far,,
-romanımın üçüncü bölümünü devam ettir,far,llm_assisted,far_novel,far,,
-polisiye hikayem için beklenmedik bir son yaz,far,llm_assisted,far_novel,far,,
-fantastik romanım için büyü sistemi kurgula,far,llm_assisted,far_novel,far,,
-kısa film için senaryo yaz,far,llm_assisted,far_screenplay,far,,
-bu sahnenin diyaloglarını daha doğal hale getir,far,llm_assisted,far_screenplay,far,,
-tiyatro oyunum için ikinci perdeyi yaz,far,llm_assisted,far_screenplay,far,,
-çocuklar için hayvan temalı bir bulmaca hazırla,far,llm_assisted,far_crossword,far,,
-on kelimelik bir kelime avı bulmacası oluştur,far,llm_assisted,far_crossword,far,,
-sınıf için zeka sorusu seti hazırla,far,llm_assisted,far_crossword,far,,
-öğrencilerin kompozisyonlarını notlandır,far,llm_assisted,far_grading,far,,
-bu ödevleri rubriğe göre puanla,far,llm_assisted,far_grading,far,,
-sınav kağıtlarındaki cevapları değerlendir,far,llm_assisted,far_grading,far,,
-buluşum için patent başvurusu metni yaz,far,llm_assisted,far_patent,far,,
-bu icat için istem cümleleri hazırla,far,llm_assisted,far_patent,far,,
-faydalı model başvurusu için teknik tarifname oluştur,far,llm_assisted,far_patent,far,,
-makalem için iki yüz kelimelik özet yaz,far,llm_assisted,far_abstract,far,,
-bildirime ingilizce abstract hazırla,far,llm_assisted,far_abstract,far,,
-tez özetimi akademik dille yeniden yaz,far,llm_assisted,far_abstract,far,,
-bu makale için hakem değerlendirmesi yaz,far,llm_assisted,far_peerreview,far,,
-arkadaşımın tezine eleştirel geri bildirim ver,far,llm_assisted,far_peerreview,far,,
-bu araştırmanın yöntem bölümündeki eksikleri bul,far,llm_assisted,far_peerreview,far,,
-müşteri memnuniyeti anketi hazırla,far,llm_assisted,far_survey,far,,
-tez araştırmam için likert ölçekli bir anket oluştur,far,llm_assisted,far_survey,far,,
-çalışan bağlılığı için soru formu tasarla,far,llm_assisted,far_survey,far,,
-dördüncü sınıf kesirler konusu için ders planı hazırla,far,llm_assisted,far_lessonplan,far,,
-lise tarih dersi için etkinlik planla,far,llm_assisted,far_lessonplan,far,,
-ingilizce dersi için kırk dakikalık ders akışı oluştur,far,llm_assisted,far_lessonplan,far,,
-yedekleme için bash betiği yaz,far,llm_assisted,far_bash,far,,
-klasördeki tüm dosyaları yeniden adlandıran bir script hazırla,far,llm_assisted,far_bash,far,,
-sunucu disk doluluğunu kontrol eden bir cron betiği yaz,far,llm_assisted,far_bash,far,,
-bu veri setiyle bir sınıflandırma modeli eğit,far,llm_assisted,far_mltrain,far,,
-modelimin aşırı öğrenmesini azaltmak için hiperparametre öner,far,llm_assisted,far_mltrain,far,,
-bu sinir ağının mimarisini çiz ve açıkla,far,llm_assisted,far_mltrain,far,,
-suç ve ceza romanındaki karakterleri analiz et,far,llm_assisted,far_litanalysis,far,,
-tutunamayanlar romanının anlatım tekniğini incele,far,llm_assisted,far_litanalysis,far,,
-bu şiirdeki imgeleri yorumla,far,llm_assisted,far_litanalysis,far,,
-düğün davetiyesi için metin yaz,far,llm_assisted,far_invitation,far,,
-doğum günü partisi için eğlenceli bir davet yazısı hazırla,far,llm_assisted,far_invitation,far,,
-mezuniyet balosu için davetiye metni oluştur,far,llm_assisted,far_invitation,far,,
-vefat eden iş arkadaşımın ailesi için taziye mesajı yaz,far,llm_assisted,far_condolence,far,,
-geçmiş olsun kartı için içten bir not hazırla,far,llm_assisted,far_condolence,far,,
-emekli olan hocama teşekkür mektubu yaz,far,llm_assisted,far_condolence,far,,
-evimi kiralamak için ilan metni yaz,far,llm_assisted,far_rentallisting,far,,
-sahibinden için arabamın satış ilanını hazırla,far,llm_assisted,far_rentallisting,far,,
-ikinci el bisikletim için ilan açıklaması yaz,far,llm_assisted,far_rentallisting,far,,
-haftalık ekip toplantısı için gündem hazırla,far,llm_assisted,far_agenda,far,,
-proje başlangıç toplantısı için gündem maddeleri yaz,far,llm_assisted,far_agenda,far,,
-yönetim kurulu toplantısı için sunum akışı oluştur,far,llm_assisted,far_agenda,far,,
-backend geliştirici pozisyonu için iş ilanı yaz,far,llm_assisted,far_jobdesc,far,,
-stajyer alımı için görev tanımı hazırla,far,llm_assisted,far_jobdesc,far,,
-satış temsilcisi için yetkinlik listesi oluştur,far,llm_assisted,far_jobdesc,far,,
-bu hata için detaylı bir bug raporu yaz,far,llm_assisted,far_bugreport,far,,
-kullanıcı şikayetlerinden hata kaydı oluştur,far,llm_assisted,far_bugreport,far,,
-bu çökme loglarını inceleyip sebebini bul,far,llm_assisted,far_bugreport,far,,
-bu pull request'i incele ve yorum yaz,far,llm_assisted,far_codereview,far,,
-kodumdaki tasarım hatalarını göster,far,llm_assisted,far_codereview,far,,
-bu fonksiyonu daha okunabilir şekilde yeniden düzenle,far,llm_assisted,far_codereview,far,,
-dijkstra algoritmasını python'da yaz,far,llm_assisted,far_algorithm,far,,
-bu dizi için ikili arama fonksiyonu kodla,far,llm_assisted,far_algorithm,far,,
-bu algoritmanın karmaşıklığını düşüren bir çözüm yaz,far,llm_assisted,far_algorithm,far,,
-swiftui ile giriş ekranı kodla,far,llm_assisted,far_mobileapp,far,,
-flutter ile basit bir sayaç uygulaması yaz,far,llm_assisted,far_mobileapp,far,,
-bu android projesindeki gradle hatasını çöz,far,llm_assisted,far_mobileapp,far,,
-bu deney için hipotez ve yöntem bölümü yaz,far,llm_assisted,far_research,far,,
-araştırma önerim için bütçe tablosu hazırla,far,llm_assisted,far_research,far,,
-tübitak projesi için iş paketlerini planla,far,llm_assisted,far_research,far,,
-bu yirmi sayfalık sözleşmeyi ingilizceye tercüme et,far,llm_assisted,far_translatedoc,far,,
-tezimin tamamını akademik ingilizceye çevir,far,llm_assisted,far_translatedoc,far,,
-bu teknik kılavuzu bölüm bölüm türkçeye çevir,far,llm_assisted,far_translatedoc,far,,
-ingilizce pratik için benimle restoranda geçen bir rol yapma diyaloğu kur,far,llm_assisted,far_dialogue,far,,
-almanca konuşma pratiği yapalım hatalarımı düzelt,far,llm_assisted,far_dialogue,far,,
-bana ispanyolca gramer alıştırması ver,far,llm_assisted,far_dialogue,far,,
-bu pgn dosyasındaki satranç maçımı analiz et,far,llm_assisted,far_chessanalysis,far,,
-oynadığım oyunda nerede hata yaptığımı göster,far,llm_assisted,far_chessanalysis,far,,far
-bu açılışın teorisini ayrıntılı anlat,far,llm_assisted,far_chessanalysis,ambiguous,,
-bugünkü günlüğümü daha edebi bir dille yeniden yaz,far,llm_assisted,far_journal,far,,
-terapi için duygu günlüğü şablonu hazırla,far,llm_assisted,far_journal,far,,
-yıl sonu değerlendirme yazımı düzenle,far,llm_assisted,far_journal,far,,
-maaş pazarlığı için konuşma metni hazırla,far,llm_assisted,far_negotiation,far,,
-tedarikçiyle fiyat görüşmesi için argümanlar listele,far,llm_assisted,far_negotiation,far,,
-kira artışına itiraz için ikna edici bir mektup yaz,far,llm_assisted,far_negotiation,far,,
-bu teoremin ispatını adım adım yaz,far,llm_assisted,far_mathproof,far,,far
-tümevarım ile bu eşitliği kanıtla,far,llm_assisted,far_mathproof,far,,far
-bu limitin varlığını epsilon delta ile göster,far,llm_assisted,far_mathproof,far,,far
+text,ood_type,source,group_id,annotator_1,annotator_2,adjudicated,second_pass_agrees
+telefonun ekran kilidini kaldır,near,manual_member3,near_screenlock,near,,,yes
+ekran kilidini devre dışı bırakır mısın,near,manual_member3,near_screenlock,near,,,yes
+uçak modunu aç,near,manual_member3,near_airplane,near,,,yes
+kulaklığı telefona bağla,near,manual_member3,near_bluetooth,near,,,yes
+elektrik faturamı şimdi öde,near,manual_member3,near_bill,near,,,yes
+ahmet'e beş yüz lira gönder,near,manual_member3,near_transfer,near,,,yes
+cumartesi için iki kişilik otel odası ayırt,near,manual_member3,near_hotel,ambiguous,,,yes
+instagram uygulamasını güncelle,near,manual_member3,near_appupdate,near,,,yes
+son çektiğim fotoğrafları buluta yedekle,near,manual_member3,near_backup,near,,,yes
+eve gitmek için navigasyonu başlat,near,manual_member3,near_navigation,near,,near,no
+bu python kodundaki hatayı bul,far,manual_member3,far_debug,far,,,yes
+şu fonksiyonu javascript'e çevir,far,manual_member3,far_codeport,far,,,yes
+bu makaleyi üç cümlede özetle,far,manual_member3,far_summary,far,,,yes
+iklim değişikliği hakkında beş yüz kelimelik bir deneme yaz,far,manual_member3,far_essay,far,,,yes
+kaynakçamı apa formatına göre düzenle,far,manual_member3,far_citation,far,,,yes
+bu fotoğraftaki arka planı sil,far,manual_member3,far_image,far,,,yes
+satış tablosundaki aylık ortalamaları hesapla ve grafik çiz,far,manual_member3,far_spreadsheet,far,,,yes
+kira sözleşmemdeki maddeleri hukuki açıdan incele,far,manual_member3,far_legal,far,,,yes
+uçuş moduna geç,near,llm_assisted,near_airplane,near,,,yes
+telefonu uçak moduna al lütfen,near,llm_assisted,near_airplane,near,,,yes
+ekran kilidi için yeni bir şifre belirle,near,llm_assisted,near_screenlock,near,,,yes
+akıllı saatimi telefonla eşleştir,near,llm_assisted,near_bluetooth,near,,,yes
+bluetooth kulaklığımı bu cihaza bağlar mısın,near,llm_assisted,near_bluetooth,near,,,yes
+doğalgaz faturamı kredi kartımla öde,near,llm_assisted,near_bill,near,,,yes
+bu ayki su faturasını hemen öde,near,llm_assisted,near_bill,near,,,yes
+kardeşimin hesabına iki bin lira havale yap,near,llm_assisted,near_transfer,near,,,yes
+ayşe'ye kira parasını gönder,near,llm_assisted,near_transfer,near,,,yes
+ev sahibine eft yap,near,llm_assisted,near_transfer,near,,,yes
+telefondaki tüm uygulamaları güncelle,near,llm_assisted,near_appupdate,near,,,yes
+whatsapp'ın yeni sürümünü yükle,near,llm_assisted,near_appupdate,near,,,yes
+rehberimi google hesabıma yedekle,near,llm_assisted,near_backup,near,,,yes
+telefonun tam yedeğini al,near,llm_assisted,near_backup,near,,,yes
+işe giderken sesli yol tarifini başlat,near,llm_assisted,near_navigation,near,,near,no
+navigasyonu açıp beni havalimanına götür,near,llm_assisted,near_navigation,ambiguous,,,yes
+telefonuma spotify uygulamasını kur,near,llm_assisted,near_appinstall,near,,,yes
+mağazadan trendyol uygulamasını indir,near,llm_assisted,near_appinstall,near,,,yes
+getir uygulamasını yükle,near,llm_assisted,near_appinstall,near,,,yes
+tiktok'u telefonumdan kaldır,near,llm_assisted,near_appuninstall,near,,,yes
+kullanmadığım oyun uygulamalarını sil,near,llm_assisted,near_appuninstall,near,,,yes
+facebook uygulamasını cihazdan tamamen kaldır,near,llm_assisted,near_appuninstall,near,,,yes
+ön kamerayla bir fotoğraf çek,near,llm_assisted,near_photo,near,,,yes
+şimdi bir selfie çek,near,llm_assisted,near_photo,near,,,yes
+kamerayı açıp fotoğraf çek,near,llm_assisted,near_photo,near,,,yes
+ekranın görüntüsünü al,near,llm_assisted,near_screenshot,near,,,yes
+şu anki ekranı kaydet ve galeriye at,near,llm_assisted,near_screenshot,near,,,yes
+ekran kaydını başlat,near,llm_assisted,near_screenshot,near,,,yes
+bu cümleyi ingilizceye çevir,near,llm_assisted,near_translate,near,,,yes
+şu mesajı almancaya tercüme et,near,llm_assisted,near_translate,near,,,yes
+bu yazıyı türkçeye çevirir misin,near,llm_assisted,near_translate,near,,,yes
+telefonun yazılım güncellemesini yükle,near,llm_assisted,near_osupdate,near,,,yes
+cihazın işletim sistemini en son sürüme güncelle,near,llm_assisted,near_osupdate,near,,,yes
+sistem güncellemesini başlat,near,llm_assisted,near_osupdate,near,,,yes
+telefonda yer açmak için önbelleği temizle,near,llm_assisted,near_storage,near,,,yes
+gereksiz dosyaları silip depolamayı boşalt,near,llm_assisted,near_storage,near,,,yes
+telefonumdaki kopya fotoğrafları temizle,near,llm_assisted,near_storage,near,,,yes
+klavye dilini ingilizce yap,near,llm_assisted,near_keyboardlang,near,,,yes
+klavyeye rusça ekle,near,llm_assisted,near_keyboardlang,near,,,yes
+klavyeyi türkçe q düzenine geçir,near,llm_assisted,near_keyboardlang,near,,,yes
+telefonun dilini almanca yap,near,llm_assisted,near_phonelang,near,,,yes
+cihazın sistem dilini ingilizceye ayarla,near,llm_assisted,near_phonelang,near,,,yes
+menü dilini fransızca olarak değiştir,near,llm_assisted,near_phonelang,near,,,yes
+yazı boyutunu büyüt,near,llm_assisted,near_fontsize,near,,,yes
+telefondaki yazıları daha büyük yap,near,llm_assisted,near_fontsize,near,,,yes
+ekrandaki harfleri biraz küçült,near,llm_assisted,near_fontsize,near,,,yes
+duvar kağıdımı değiştir,near,llm_assisted,near_wallpaper,near,,,yes
+kilit ekranı arka planını deniz fotoğrafı yap,near,llm_assisted,near_wallpaper,near,,,yes
+ana ekran duvar kağıdına kızımın fotoğrafını koy,near,llm_assisted,near_wallpaper,near,,,yes
+telefonu yeniden başlat,near,llm_assisted,near_restart,near,,,yes
+cihazı kapatıp tekrar aç,near,llm_assisted,near_restart,near,,,yes
+telefonu tamamen kapat,near,llm_assisted,near_restart,near,,,yes
+güç tasarrufu modunu aç,near,llm_assisted,near_batterysaver,near,,,yes
+pil tasarruf modunu devreye sok,near,llm_assisted,near_batterysaver,near,,,yes
+düşük güç modunu kapat,near,llm_assisted,near_batterysaver,near,,,yes
+karanlık modu aç,near,llm_assisted,near_darkmode,near,,,yes
+telefonu gece temasına geçir,near,llm_assisted,near_darkmode,near,,,yes
+açık temaya geri dön,near,llm_assisted,near_darkmode,near,,,yes
+yüz tanıma ile kilit açmayı etkinleştir,near,llm_assisted,near_faceid,near,,,yes
+parmak izimi telefona kaydet,near,llm_assisted,near_faceid,near,,,yes
+yüz kimliğini sıfırla,near,llm_assisted,near_faceid,near,,,yes
+bu qr kodu tara,near,llm_assisted,near_qr,near,,,yes
+kamerayla barkodu okut,near,llm_assisted,near_qr,near,,,yes
+şu karekodu okut ve linki aç,near,llm_assisted,near_qr,near,,,yes
+bu belgeyi tarayıp pdf yap,near,llm_assisted,near_scan,near,,,yes
+faturayı kamerayla tarayıp dosya olarak kaydet,near,llm_assisted,near_scan,near,,,yes
+bu kağıdı tarayıcıyla taratıp pdf'e dönüştür,near,llm_assisted,near_scan,near,,,yes
+bu belgeyi yazıcıdan çıkar,near,llm_assisted,near_print,near,,,yes
+son indirdiğim pdf'i iki kopya yazdır,near,llm_assisted,near_print,near,,,yes
+biniş kartımı yazıcıya gönder,near,llm_assisted,near_print,near,,,yes
+bu videoyu televizyona yansıt,near,llm_assisted,near_cast,near,,,yes
+telefon ekranını salondaki tv'ye aktar,near,llm_assisted,near_cast,near,,,yes
+ekranı projektöre yansıtmaya başla,near,llm_assisted,near_cast,near,,,yes
+bu numarayı engelle,near,llm_assisted,near_block,near,,,yes
+beni arayan son numarayı kara listeye al,near,llm_assisted,near_block,near,,,yes
+bilinmeyen numaraları engelle,near,llm_assisted,near_block,near,,,yes
+canlı konumumu kardeşimle paylaş,near,llm_assisted,near_locationshare,near,,,yes
+konumumu bir saatliğine anneme gönder,near,llm_assisted,near_locationshare,near,,,yes
+nerede olduğumu eşime paylaş,near,llm_assisted,near_locationshare,near,,,yes
+instagram şifremi sıfırla,near,llm_assisted,near_password,near,,,yes
+e-devlet şifremi değiştir,near,llm_assisted,near_password,near,,,yes
+banka uygulamasının parolasını yenile,near,llm_assisted,near_password,near,,,yes
+hesabımda iki adımlı doğrulamayı aç,near,llm_assisted,near_twofactor,near,,,yes
+google hesabım için iki faktörlü doğrulamayı etkinleştir,near,llm_assisted,near_twofactor,near,,,yes
+giriş için sms doğrulamasını kapat,near,llm_assisted,near_twofactor,near,,,yes
+netflix aboneliğimi iptal et,near,llm_assisted,near_subscription,near,,,yes
+spotify premium üyeliğimi sonlandır,near,llm_assisted,near_subscription,near,,,yes
+youtube premium aboneliğini dondur,near,llm_assisted,near_subscription,near,,,yes
+mobil tarifemi değiştir,near,llm_assisted,near_tariff,near,,,yes
+hattıma ek internet paketi tanımla,near,llm_assisted,near_tariff,near,,,yes
+hattıma beş gigabaytlık paket al,near,llm_assisted,near_tariff,near,,,yes
+kredi kartı limitimi artır,near,llm_assisted,near_creditlimit,near,,,yes
+kartımın limitini on bin liraya çıkar,near,llm_assisted,near_creditlimit,near,,,yes
+kart limitimi düşür,near,llm_assisted,near_creditlimit,near,,,yes
+kayıp kredi kartımı iptal ettir,near,llm_assisted,near_cardblock,near,,,yes
+banka kartımı geçici olarak kapat,near,llm_assisted,near_cardblock,near,,,yes
+kartımı internet alışverişine kapat,near,llm_assisted,near_cardblock,near,,,yes
+garanti hissesinden on lot al,near,llm_assisted,near_stock,near,,,yes
+elimdeki tüm aselsan hisselerini sat,near,llm_assisted,near_stock,near,,,yes
+borsada thy için alış emri ver,near,llm_assisted,near_stock,near,,,yes
+bin liralık bitcoin al,near,llm_assisted,near_crypto,near,,,yes
+kripto cüzdanımdaki ethereum'u sat,near,llm_assisted,near_crypto,near,,,yes
+hesabıma dolar alıp yatır,near,llm_assisted,near_crypto,near,,,yes
+kızılay'a yüz lira bağış yap,near,llm_assisted,near_donation,near,,,yes
+afad'a iki yüz lira bağışla,near,llm_assisted,near_donation,near,,,yes
+bir hayır kurumuna aylık bağış başlat,near,llm_assisted,near_donation,near,,,yes
+otopark ücretini öde,near,llm_assisted,near_parking,near,,,yes
+park süremi bir saat uzat,near,llm_assisted,near_parking,near,,,yes
+cadde üstü park için ödeme yap,near,llm_assisted,near_parking,near,,,yes
+amazon'dan yeni bir telefon kılıfı sipariş et,near,llm_assisted,near_shopping,near,,,yes
+sepetimdeki ayakkabıları satın al,near,llm_assisted,near_shopping,near,,,yes
+bana yeni bir şarj kablosu sipariş ver,near,llm_assisted,near_shopping,near,,,yes
+aldığım montu iade etmek için talep oluştur,near,llm_assisted,near_return,near,,,yes
+dünkü siparişimdeki bozuk ürün için iade başlat,near,llm_assisted,near_return,near,,,yes
+kargoya verdiğim iadeyi takip et,near,llm_assisted,near_return,near,,,yes
+aras kargodaki paketimin durumunu söyle,near,llm_assisted,near_cargo,near,,,yes
+kargom ne zaman gelir,near,llm_assisted,near_cargo,ambiguous,,near,no
+yurtiçi kargo gönderimimin takip numarasını sorgula,near,llm_assisted,near_cargo,near,,,yes
+hafta sonu için araba kirala,near,llm_assisted,near_carrental,near,,,yes
+izmir havalimanından üç günlüğüne otomatik bir araç kirala,near,llm_assisted,near_carrental,near,,,yes
+kiralık araç rezervasyonumu uzat,near,llm_assisted,near_carrental,near,,,yes
+yarınki uçuşum için online check-in yap,near,llm_assisted,near_checkin,near,,,yes
+uçuşumda pencere kenarı koltuk seç,near,llm_assisted,near_checkin,near,,,yes
+biniş kartımı telefona indir,near,llm_assisted,near_checkin,near,,,yes
+otel odama ekstra havlu iste,near,llm_assisted,near_hotelguest,near,,,yes
+resepsiyona oda servisinden kahvaltı söyle,near,llm_assisted,near_hotelguest,ambiguous,,,yes
+otelden geç çıkış talep et,near,llm_assisted,near_hotelguest,near,,,yes
+arabanın motorunu uzaktan çalıştır,near,llm_assisted,near_carcontrol,near,,,yes
+aracın kapılarını kilitle,near,llm_assisted,near_carcontrol,near,,,yes
+arabanın camlarını uzaktan kapat,near,llm_assisted,near_carcontrol,near,,,yes
+kombiyi yirmi iki dereceye ayarla,near,llm_assisted,near_thermostat,near,,,yes
+evdeki ısıtmayı bir derece düşür,near,llm_assisted,near_thermostat,near,,,yes
+termostatı gece için on sekiz dereceye çek,near,llm_assisted,near_thermostat,near,,,yes
+güvenlik kamerası kayıtlarını göster,near,llm_assisted,near_securitycam,near,,,yes
+kapıdaki kameradan canlı görüntü aç,near,llm_assisted,near_securitycam,near,,,yes
+bahçe kamerasının gece kaydını izlet,near,llm_assisted,near_securitycam,near,,,yes
+bir ses kaydı başlat,near,llm_assisted,near_voicerec,near,,,yes
+toplantıyı ses kaydına al,near,llm_assisted,near_voicerec,near,,,yes
+sesli not kaydetmeye başla,near,llm_assisted,near_voicerec,near,,,yes
+aile için yeni bir whatsapp grubu oluştur,near,llm_assisted,near_whatsappgroup,near,,,yes
+sınıf grubuna ali'yi ekle,near,llm_assisted,near_whatsappgroup,near,,,yes
+iş grubundan çık,near,llm_assisted,near_whatsappgroup,near,,,yes
+instagram'da bu hesabı takipten çık,near,llm_assisted,near_unfollow,near,,,yes
+twitter'da bu kişiyi engelle,near,llm_assisted,near_unfollow,near,,,yes
+facebook'ta arkadaşlık isteklerini kabul et,near,llm_assisted,near_unfollow,near,,,yes
+facebook hesabımı dondur,near,llm_assisted,near_accountfreeze,near,,,yes
+twitter hesabımı kalıcı olarak sil,near,llm_assisted,near_accountfreeze,near,,,yes
+instagram hesabımı geçici olarak kapat,near,llm_assisted,near_accountfreeze,near,,,yes
+bu e-postayı spam olarak işaretle,near,llm_assisted,near_emailspam,near,,,yes
+gelen kutumdaki reklam maillerini arşivle,near,llm_assisted,near_emailspam,near,,,yes
+bu göndericiden gelen mailleri engelle,near,llm_assisted,near_emailspam,near,,,yes
+bu şarkıyı zil sesim yap,near,llm_assisted,near_ringtone,near,,,yes
+alarm sesim için bu parçayı seç,near,llm_assisted,near_ringtone,ambiguous,,id,no
+bildirim sesini kuş cıvıltısı yap,near,llm_assisted,near_ringtone,near,,,yes
+ahmet'in kartvizitini mehmet'e gönder,near,llm_assisted,near_contactshare,near,,near,no
+rehberimdeki bu kişiyi whatsapp'tan paylaş,near,llm_assisted,near_contactshare,near,,near,no
+doktorun numarasını eşime ilet,near,llm_assisted,near_contactshare,ambiguous,,,yes
+vpn'i aç,near,llm_assisted,near_vpn,near,,,yes
+vpn bağlantısını kes,near,llm_assisted,near_vpn,near,,,yes
+telefonda gizli dns ayarını aç,near,llm_assisted,near_vpn,near,,,yes
+nfc'yi aç,near,llm_assisted,near_nfc,near,,,yes
+temassız ödeme için varsayılan kartı değiştir,near,llm_assisted,near_nfc,near,,,yes
+telefonu cüzdana kart eklemek için hazırla,near,llm_assisted,near_nfc,near,,,yes
+telefonu modem olarak kullanmak için paylaşımı aç,near,llm_assisted,near_hotspot,near,,,yes
+usb ile internet paylaşımını başlat,near,llm_assisted,near_hotspot,near,,,yes
+mobil erişim noktası şifresini değiştir,near,llm_assisted,near_hotspot,near,,,yes
+okuduğum e-kitapta kaldığım sayfaya yer imi koy,near,llm_assisted,near_ebook,near,,,yes
+bu kitabı kindle'a gönder,near,llm_assisted,near_ebook,near,,,yes
+e-kitabın yazı tipini değiştir,near,llm_assisted,near_ebook,near,,,yes
+cinemaximum'da akşam yedi seansı için iki bilet al,near,llm_assisted,near_movieticket,near,,,yes
+konser bileti satın al,near,llm_assisted,near_movieticket,near,,,yes
+tiyatro oyunu için ön sıradan koltuk ayır,near,llm_assisted,near_movieticket,near,,,yes
+bankadan sıra numarası al,near,llm_assisted,near_queue,near,,,yes
+noterde sıramı ayırt,near,llm_assisted,near_queue,near,,,yes
+nüfus müdürlüğü için online sıra al,near,llm_assisted,near_queue,near,,,yes
+trafik sigortamı yenile,near,llm_assisted,near_insurance,near,,,yes
+kasko poliçemi uzat,near,llm_assisted,near_insurance,near,,,yes
+konut sigortası için teklif al,near,llm_assisted,near_insurance,near,,,yes
+e-devlet üzerinden adresimi değiştir,near,llm_assisted,near_eticket,near,,,yes
+nüfus kayıt örneğimi indir,near,llm_assisted,near_eticket,near,,,yes
+e-devletten öğrenci belgemi al,near,llm_assisted,near_eticket,near,,,yes
+öğrenci sisteminden ders kaydımı yap,near,llm_assisted,near_schoolportal,near,,,yes
+notlarımı obs'den çek,near,llm_assisted,near_schoolportal,near,,,yes
+bu dönemki derslerime kaydol,near,llm_assisted,near_schoolportal,near,,,yes
+martı scooter'ını kirala,near,llm_assisted,near_rideshare,near,,,yes
+yakındaki elektrikli bisikleti kilidini aç,near,llm_assisted,near_rideshare,near,,,yes
+kiraladığım scooter'ı sonlandır,near,llm_assisted,near_rideshare,near,,,yes
+yakıt ödemesini telefondan yap,near,llm_assisted,near_fuel,near,,,yes
+pompa üç için benzin parasını öde,near,llm_assisted,near_fuel,near,,,yes
+akıllı yakıt kartıma bakiye yükle,near,llm_assisted,near_fuel,near,,,yes
+izmirimkart'ıma elli lira yükle,near,llm_assisted,near_transitcard,near,,,yes
+ulaşım kartıma otomatik yükleme talimatı ver,near,llm_assisted,near_transitcard,near,,,yes
+kentkart bakiyemi doldur,near,llm_assisted,near_transitcard,near,,,yes
+reçeteli ilacımı eczaneden sipariş et,near,llm_assisted,near_medicine,near,,,yes
+e-nabızdan tahlil sonuçlarımı indir,near,llm_assisted,near_medicine,near,,,yes
+mhrs üzerinden aile hekimimden randevu al,near,llm_assisted,near_medicine,ambiguous,,near,no
+en yakın nöbetçi eczaneye beni yönlendir ve navigasyonu başlat,near,llm_assisted,near_pharmacy,ambiguous,,,yes
+nöbetçi eczaneye yol tarifini başlat ve sürüşe geç,near,llm_assisted,near_pharmacy,ambiguous,,,yes
+kayıp telefonumu uzaktan sil,near,llm_assisted,near_lostphone,near,,,yes
+tabletimi uzaktan kilitle,near,llm_assisted,near_lostphone,near,,,yes
+kayıp telefonumun yerini haritada işaretle ve kilitle,near,llm_assisted,near_lostphone,near,,ambiguous,no
+bu klasörü drive'da can'la paylaş,near,llm_assisted,near_cloudshare,near,,,yes
+tatil fotoğraflarının albüm linkini oluştur,near,llm_assisted,near_cloudshare,near,,,yes
+yüklediğim dosyanın paylaşım iznini kapat,near,llm_assisted,near_cloudshare,near,,,yes
+bu dosyaları zip olarak sıkıştır,near,llm_assisted,near_zipfile,near,,,yes
+indirdiğim rar dosyasını aç,near,llm_assisted,near_zipfile,near,,,yes
+belgeleri tek bir pdf'te birleştir,near,llm_assisted,near_zipfile,near,,,yes
+odaklanma modunu iki saatliğine aç,near,llm_assisted,near_dnd,near,,,yes
+sürüş modunu etkinleştir,near,llm_assisted,near_dnd,near,,,yes
+uyku modunu sabah yediye kadar aç,near,llm_assisted,near_dnd,ambiguous,,near,no
+saatimin kadranını değiştir,near,llm_assisted,near_watchface,near,,,yes
+akıllı saatte adım hedefimi on bine çıkar,near,llm_assisted,near_watchface,near,,,yes
+saatteki bildirimleri kapat,near,llm_assisted,near_watchface,near,,,yes
+modemi yeniden başlat,near,llm_assisted,near_routerreset,near,,,yes
+modemin şifresini değiştir,near,llm_assisted,near_routerreset,near,,,yes
+evdeki modemde misafir ağı aç,near,llm_assisted,near_routerreset,near,,,yes
+acil durum kişisi olarak annemi ekle,near,llm_assisted,near_emergencycontact,near,,,yes
+sağlık kimliğime kan grubumu yaz,near,llm_assisted,near_emergencycontact,near,,,yes
+acil durum kartımı güncelle,near,llm_assisted,near_emergencycontact,near,,,yes
+bu kodda neden index hatası alıyorum bul,far,llm_assisted,far_debug,far,,,yes
+java programımdaki null pointer hatasını düzelt,far,llm_assisted,far_debug,far,,,yes
+bu c++ kodunu python'a çevir,far,llm_assisted,far_codeport,far,,,yes
+bu kotlin sınıfını swift'e uyarla,far,llm_assisted,far_codeport,far,,,yes
+bu raporun yönetici özetini çıkar,far,llm_assisted,far_summary,far,,,yes
+yüklediğim pdf'i madde madde özetle,far,llm_assisted,far_summary,far,,,yes
+yapay zekanın eğitime etkisi üzerine bir kompozisyon yaz,far,llm_assisted,far_essay,far,,,yes
+sosyal medya bağımlılığı hakkında makale hazırla,far,llm_assisted,far_essay,far,,,yes
+bu kaynakları ieee formatına çevir,far,llm_assisted,far_citation,far,,,yes
+tezimdeki atıfları mla stilinde düzenle,far,llm_assisted,far_citation,far,,,yes
+bu resmin çözünürlüğünü artır,far,llm_assisted,far_image,far,,,yes
+fotoğraftaki kişiyi arka plandan kes,far,llm_assisted,far_image,far,,,yes
+bu tablodaki satışları bölgelere göre pivotla,far,llm_assisted,far_spreadsheet,far,,,yes
+excel'deki gider tablosundan pasta grafiği oluştur,far,llm_assisted,far_spreadsheet,far,,,yes
+iş sözleşmemdeki rekabet yasağı maddesini değerlendir,far,llm_assisted,far_legal,far,,,yes
+bu ihtarnamenin hukuki geçerliliğini incele,far,llm_assisted,far_legal,far,,,yes
+müşteri tablosundan son ay sipariş verenleri getiren sql sorgusu yaz,far,llm_assisted,far_sql,far,,,yes
+bu sql sorgusunu daha hızlı çalışacak şekilde optimize et,far,llm_assisted,far_sql,far,,,yes
+iki tabloyu birleştiren bir join sorgusu hazırla,far,llm_assisted,far_sql,far,,,yes
+e-posta adreslerini doğrulayan bir regex yaz,far,llm_assisted,far_regex,far,,,yes
+telefon numaralarını yakalayan düzenli ifade oluştur,far,llm_assisted,far_regex,far,,,yes
+bu regex neden eşleşmiyor açıkla ve düzelt,far,llm_assisted,far_regex,far,,,yes
+bu fonksiyon için birim testleri yaz,far,llm_assisted,far_unittest,far,,,yes
+login servisine pytest ile test ekle,far,llm_assisted,far_unittest,far,,,yes
+bu sınıfın test kapsamını artıracak testler oluştur,far,llm_assisted,far_unittest,far,,,yes
+bu iş ilanına uygun bir ön yazı hazırla,far,llm_assisted,far_coverletter,far,,,yes
+staj başvurum için motivasyon mektubu yaz,far,llm_assisted,far_coverletter,far,,,yes
+yazılım mühendisliği pozisyonu için kapak yazısı oluştur,far,llm_assisted,far_coverletter,far,,,yes
+özgeçmişimi daha profesyonel hale getir,far,llm_assisted,far_cv,far,,,yes
+cv'mdeki deneyimleri etkili cümlelerle yeniden yaz,far,llm_assisted,far_cv,far,,,yes
+özgeçmişimi ats sistemlerine uygun düzenle,far,llm_assisted,far_cv,far,,,yes
+annem için doğum günü şiiri yaz,far,llm_assisted,far_poem,far,,,yes
+sonbahar hakkında dört dizelik bir şiir yaz,far,llm_assisted,far_poem,far,,,yes
+sevgilime aşk şiiri yazar mısın,far,llm_assisted,far_poem,far,,,yes
+ayrılık temalı bir şarkı sözü yaz,far,llm_assisted,far_lyrics,far,,,yes
+rap parçam için nakarat yaz,far,llm_assisted,far_lyrics,far,,,yes
+düğün için eğlenceli bir şarkı sözü hazırla,far,llm_assisted,far_lyrics,far,,,yes
+beş yaşındaki çocuğum için uyku masalı yaz,far,llm_assisted,far_kidstory,far,,,yes
+dinozorlar hakkında kısa bir çocuk hikayesi yaz,far,llm_assisted,far_kidstory,far,,,yes
+cesaret temalı bir masal uydur,far,llm_assisted,far_kidstory,far,,,yes
+kahve dükkanım için akılda kalıcı bir slogan bul,far,llm_assisted,far_slogan,far,,,yes
+yeni markam için reklam sloganı yaz,far,llm_assisted,far_slogan,far,,,yes
+spor salonu kampanyası için kısa bir slogan öner,far,llm_assisted,far_slogan,far,,,yes
+e-ticaret sitem için bu ürünün açıklamasını yaz,far,llm_assisted,far_productdesc,far,,,yes
+el yapımı sabunlarım için ürün tanıtım metni hazırla,far,llm_assisted,far_productdesc,far,,,yes
+bu ayakkabı için seo uyumlu ürün açıklaması yaz,far,llm_assisted,far_productdesc,far,,,yes
+kafe açmak için bir iş planı hazırla,far,llm_assisted,far_businessplan,far,,,yes
+mobil uygulama girişimim için yatırımcı sunumu taslağı oluştur,far,llm_assisted,far_businessplan,far,,,yes
+e-ticaret işim için beş yıllık gelir tahmini yap,far,llm_assisted,far_businessplan,far,,,yes
+şirketimiz için swot analizi yap,far,llm_assisted,far_swot,far,,,yes
+rakip firmaların güçlü ve zayıf yönlerini tablo halinde çıkar,far,llm_assisted,far_swot,far,,,yes
+yeni ürünümüz için pazar analizi hazırla,far,llm_assisted,far_swot,far,,,yes
+bu toplantı notlarından yapılacak işleri çıkar,far,llm_assisted,far_actionitems,far,,,yes
+toplantı tutanağını sorumlularla birlikte görev listesine dönüştür,far,llm_assisted,far_actionitems,far,,,yes
+bu konuşma dökümünden alınan kararları listele,far,llm_assisted,far_actionitems,far,,,yes
+bu paragraftaki yazım hatalarını düzelt,far,llm_assisted,far_proofread,far,,,yes
+metnimdeki noktalama hatalarını kontrol et,far,llm_assisted,far_proofread,far,,,yes
+dilekçemi imla kurallarına göre düzenle,far,llm_assisted,far_proofread,far,,,yes
+bu metni daha akıcı hale getir,far,llm_assisted,far_paraphrase,far,,,yes
+şu paragrafı daha resmi bir dille yeniden yaz,far,llm_assisted,far_paraphrase,far,,,yes
+bu yazıyı intihal sayılmayacak şekilde baştan yaz,far,llm_assisted,far_paraphrase,far,,,yes
+bitirme projem için on slaytlık sunum taslağı hazırla,far,llm_assisted,far_slides,far,,,yes
+bu rapordan powerpoint sunumu oluştur,far,llm_assisted,far_slides,far,,,yes
+sunumum için her slayta konuşma notu yaz,far,llm_assisted,far_slides,far,,,yes
+bu konu için on soruluk çoktan seçmeli test hazırla,far,llm_assisted,far_quizgen,far,,,yes
+fotosentez ünitesi için sınav soruları yaz,far,llm_assisted,far_quizgen,far,,,yes
+öğrencilerim için boşluk doldurma alıştırması oluştur,far,llm_assisted,far_quizgen,far,,,yes
+tezim için doğal dil işleme alanında literatür taraması yap,far,llm_assisted,far_litreview,far,,,yes
+bu konudaki son beş yılın akademik çalışmalarını karşılaştır,far,llm_assisted,far_litreview,far,,,yes
+makalem için ilgili çalışmalar bölümünü yaz,far,llm_assisted,far_litreview,far,,,yes
+bu anket verisinde t testi yap,far,llm_assisted,far_stats,far,,,yes
+iki grup arasındaki farkın anlamlı olup olmadığını istatistiksel olarak test et,far,llm_assisted,far_stats,far,,,yes
+bu veriler için regresyon analizi yap,far,llm_assisted,far_stats,far,,,yes
+bu csv dosyasındaki boş satırları temizle,far,llm_assisted,far_dataclean,far,,,yes
+veri setindeki tekrar eden kayıtları ayıkla,far,llm_assisted,far_dataclean,far,,,yes
+tablodaki tarih formatlarını tek tipe getir,far,llm_assisted,far_dataclean,far,,,yes
+kafem için minimalist bir logo tasarla,far,llm_assisted,far_logo,far,,,yes
+yazılım şirketim için modern bir logo çiz,far,llm_assisted,far_logo,far,,,yes
+markam için renk paleti ve logo öner,far,llm_assisted,far_logo,far,,,yes
+uzayda yüzen bir kedi resmi çiz,far,llm_assisted,far_imagegen,far,,,yes
+gün batımında istanbul manzarası illüstrasyonu oluştur,far,llm_assisted,far_imagegen,far,,,yes
+çocuk kitabım için kapak görseli tasarla,far,llm_assisted,far_imagegen,far,,,yes
+eski siyah beyaz fotoğrafı renklendir,far,llm_assisted,far_colorize,far,,,yes
+yırtık aile fotoğrafını onar,far,llm_assisted,far_colorize,far,,,yes
+bulanık fotoğrafı netleştir,far,llm_assisted,far_colorize,far,,,yes
+bu videonun sesini kesip altyazı ekle,far,llm_assisted,far_videoedit,far,,,yes
+videonun ilk on saniyesini kırp,far,llm_assisted,far_videoedit,far,,,yes
+tatil videolarını birleştirip müzik ekle,far,llm_assisted,far_videoedit,far,,,yes
+piyano için kısa bir melodi besteleyin,far,llm_assisted,far_compose,far,,,yes
+bu akorlara uygun bir gitar solosu yaz,far,llm_assisted,far_compose,far,,,yes
+oyunum için sekiz bitlik arka plan müziği üret,far,llm_assisted,far_compose,far,,,yes
+kan tahlili sonuçlarımı yorumla,far,llm_assisted,far_medical,far,,,yes
+emar raporumdaki bulguları açıkla,far,llm_assisted,far_medical,far,,,yes
+bu ilaç prospektüsündeki yan etkileri benim durumuma göre değerlendir,far,llm_assisted,far_medical,far,,,yes
+kiracım için tahliye taahhütnamesi hazırla,far,llm_assisted,far_contractdraft,far,,,yes
+serbest çalışan için hizmet sözleşmesi taslağı yaz,far,llm_assisted,far_contractdraft,far,,,yes
+ortaklık sözleşmesi için madde önerileri hazırla,far,llm_assisted,far_contractdraft,far,,,yes
+vergi beyannamemi doldur,far,llm_assisted,far_tax,far,,,yes
+serbest meslek kazancım için vergi hesabını çıkar,far,llm_assisted,far_tax,far,,far,no
+kira gelirim için beyanname taslağı hazırla,far,llm_assisted,far_tax,far,,,yes
+şirketin bilançosunu analiz et,far,llm_assisted,far_balance,far,,,yes
+bu gelir tablosundan karlılık oranlarını hesapla,far,llm_assisted,far_balance,far,,,yes
+nakit akış tablosunu yorumlayıp rapor yaz,far,llm_assisted,far_balance,far,,,yes
+üç ayda python öğrenmem için çalışma planı hazırla,far,llm_assisted,far_studyplan,far,,,yes
+kpss için haftalık ders programı oluştur,far,llm_assisted,far_studyplan,far,,,yes
+ielts sınavına hazırlık için günlük çalışma takvimi yap,far,llm_assisted,far_studyplan,far,,,yes
+yazılım mülakatı için bana sorular sor ve cevaplarımı değerlendir,far,llm_assisted,far_interview,far,,,yes
+teknik mülakat için örnek algoritma soruları hazırla,far,llm_assisted,far_interview,far,,,yes
+iş görüşmesi provası yapalım sen işveren ol,far,llm_assisted,far_interview,ambiguous,,far,no
+düğün için sağdıç konuşması yaz,far,llm_assisted,far_speech,far,,,yes
+mezuniyet töreni için veda konuşması hazırla,far,llm_assisted,far_speech,far,,,yes
+şirket yıl sonu toplantısı için açılış konuşması yaz,far,llm_assisted,far_speech,far,,,yes
+iki katlı bir ev için kat planı çiz,far,llm_assisted,far_floorplan,far,,,yes
+küçük mutfağım için yerleşim planı tasarla,far,llm_assisted,far_floorplan,far,,,yes
+ofis için oturma düzeni krokisi hazırla,far,llm_assisted,far_floorplan,far,,,yes
+arduino ile sıcaklık sensörü devresi tasarla,far,llm_assisted,far_arduino,far,,,yes
+raspberry pi ile akıllı sera projesi için kod yaz,far,llm_assisted,far_arduino,far,,,yes
+bu devre şemasındaki hatayı bul,far,llm_assisted,far_arduino,far,,,yes
+bu fonksiyon için dokümantasyon yaz,far,llm_assisted,far_apidocs,far,,,yes
+rest api'm için swagger açıklamaları oluştur,far,llm_assisted,far_apidocs,far,,,yes
+projemin readme dosyasını hazırla,far,llm_assisted,far_apidocs,far,,,yes
+son commiti geri alacak git komutunu yaz,far,llm_assisted,far_git,far,,,yes
+iki branch arasındaki çakışmayı nasıl çözerim adım adım göster,far,llm_assisted,far_git,far,,,yes
+git geçmişini temizlemek için rebase komutu hazırla,far,llm_assisted,far_git,far,,,yes
+bu proje için dockerfile oluştur,far,llm_assisted,far_docker,far,,,yes
+uygulamam için docker compose dosyası yaz,far,llm_assisted,far_docker,far,,,yes
+kubernetes deployment dosyası hazırla,far,llm_assisted,far_docker,far,,,yes
+kişisel web sitem için html sayfası kodla,far,llm_assisted,far_html,far,,,yes
+bu tasarımı css ile responsive hale getir,far,llm_assisted,far_html,far,,,yes
+react ile basit bir yapılacaklar uygulaması yaz,far,llm_assisted,far_html,far,,,yes
+iki sütunu karşılaştıran excel formülü yaz,far,llm_assisted,far_excelformula,far,,,yes
+düşeyara ile ürün fiyatlarını getiren formül oluştur,far,llm_assisted,far_excelformula,far,,,yes
+koşullu biçimlendirme için formül hazırla,far,llm_assisted,far_excelformula,far,,,yes
+yemek uygulaması için ekran tasarımı yap,far,llm_assisted,far_uidesign,far,,,yes
+mobil bankacılık uygulamasının giriş ekranını tasarla,far,llm_assisted,far_uidesign,far,,,yes
+figma'da kullanılacak bir arayüz bileşen seti öner,far,llm_assisted,far_uidesign,far,,,yes
+romanımın üçüncü bölümünü devam ettir,far,llm_assisted,far_novel,far,,,yes
+polisiye hikayem için beklenmedik bir son yaz,far,llm_assisted,far_novel,far,,,yes
+fantastik romanım için büyü sistemi kurgula,far,llm_assisted,far_novel,far,,,yes
+kısa film için senaryo yaz,far,llm_assisted,far_screenplay,far,,,yes
+bu sahnenin diyaloglarını daha doğal hale getir,far,llm_assisted,far_screenplay,far,,,yes
+tiyatro oyunum için ikinci perdeyi yaz,far,llm_assisted,far_screenplay,far,,,yes
+çocuklar için hayvan temalı bir bulmaca hazırla,far,llm_assisted,far_crossword,far,,,yes
+on kelimelik bir kelime avı bulmacası oluştur,far,llm_assisted,far_crossword,far,,,yes
+sınıf için zeka sorusu seti hazırla,far,llm_assisted,far_crossword,far,,,yes
+öğrencilerin kompozisyonlarını notlandır,far,llm_assisted,far_grading,far,,,yes
+bu ödevleri rubriğe göre puanla,far,llm_assisted,far_grading,far,,,yes
+sınav kağıtlarındaki cevapları değerlendir,far,llm_assisted,far_grading,far,,,yes
+buluşum için patent başvurusu metni yaz,far,llm_assisted,far_patent,far,,,yes
+bu icat için istem cümleleri hazırla,far,llm_assisted,far_patent,far,,,yes
+faydalı model başvurusu için teknik tarifname oluştur,far,llm_assisted,far_patent,far,,,yes
+makalem için iki yüz kelimelik özet yaz,far,llm_assisted,far_abstract,far,,,yes
+bildirime ingilizce abstract hazırla,far,llm_assisted,far_abstract,far,,,yes
+tez özetimi akademik dille yeniden yaz,far,llm_assisted,far_abstract,far,,,yes
+bu makale için hakem değerlendirmesi yaz,far,llm_assisted,far_peerreview,far,,,yes
+arkadaşımın tezine eleştirel geri bildirim ver,far,llm_assisted,far_peerreview,far,,,yes
+bu araştırmanın yöntem bölümündeki eksikleri bul,far,llm_assisted,far_peerreview,far,,,yes
+müşteri memnuniyeti anketi hazırla,far,llm_assisted,far_survey,far,,,yes
+tez araştırmam için likert ölçekli bir anket oluştur,far,llm_assisted,far_survey,far,,,yes
+çalışan bağlılığı için soru formu tasarla,far,llm_assisted,far_survey,far,,,yes
+dördüncü sınıf kesirler konusu için ders planı hazırla,far,llm_assisted,far_lessonplan,far,,,yes
+lise tarih dersi için etkinlik planla,far,llm_assisted,far_lessonplan,far,,,yes
+ingilizce dersi için kırk dakikalık ders akışı oluştur,far,llm_assisted,far_lessonplan,far,,,yes
+yedekleme için bash betiği yaz,far,llm_assisted,far_bash,far,,,yes
+klasördeki tüm dosyaları yeniden adlandıran bir script hazırla,far,llm_assisted,far_bash,far,,,yes
+sunucu disk doluluğunu kontrol eden bir cron betiği yaz,far,llm_assisted,far_bash,far,,,yes
+bu veri setiyle bir sınıflandırma modeli eğit,far,llm_assisted,far_mltrain,far,,,yes
+modelimin aşırı öğrenmesini azaltmak için hiperparametre öner,far,llm_assisted,far_mltrain,far,,,yes
+bu sinir ağının mimarisini çiz ve açıkla,far,llm_assisted,far_mltrain,far,,,yes
+suç ve ceza romanındaki karakterleri analiz et,far,llm_assisted,far_litanalysis,far,,,yes
+tutunamayanlar romanının anlatım tekniğini incele,far,llm_assisted,far_litanalysis,far,,,yes
+bu şiirdeki imgeleri yorumla,far,llm_assisted,far_litanalysis,far,,,yes
+düğün davetiyesi için metin yaz,far,llm_assisted,far_invitation,far,,,yes
+doğum günü partisi için eğlenceli bir davet yazısı hazırla,far,llm_assisted,far_invitation,far,,,yes
+mezuniyet balosu için davetiye metni oluştur,far,llm_assisted,far_invitation,far,,,yes
+vefat eden iş arkadaşımın ailesi için taziye mesajı yaz,far,llm_assisted,far_condolence,far,,,yes
+geçmiş olsun kartı için içten bir not hazırla,far,llm_assisted,far_condolence,far,,,yes
+emekli olan hocama teşekkür mektubu yaz,far,llm_assisted,far_condolence,far,,,yes
+evimi kiralamak için ilan metni yaz,far,llm_assisted,far_rentallisting,far,,,yes
+sahibinden için arabamın satış ilanını hazırla,far,llm_assisted,far_rentallisting,far,,,yes
+ikinci el bisikletim için ilan açıklaması yaz,far,llm_assisted,far_rentallisting,far,,,yes
+haftalık ekip toplantısı için gündem hazırla,far,llm_assisted,far_agenda,far,,,yes
+proje başlangıç toplantısı için gündem maddeleri yaz,far,llm_assisted,far_agenda,far,,,yes
+yönetim kurulu toplantısı için sunum akışı oluştur,far,llm_assisted,far_agenda,far,,,yes
+backend geliştirici pozisyonu için iş ilanı yaz,far,llm_assisted,far_jobdesc,far,,,yes
+stajyer alımı için görev tanımı hazırla,far,llm_assisted,far_jobdesc,far,,,yes
+satış temsilcisi için yetkinlik listesi oluştur,far,llm_assisted,far_jobdesc,far,,,yes
+bu hata için detaylı bir bug raporu yaz,far,llm_assisted,far_bugreport,far,,,yes
+kullanıcı şikayetlerinden hata kaydı oluştur,far,llm_assisted,far_bugreport,far,,,yes
+bu çökme loglarını inceleyip sebebini bul,far,llm_assisted,far_bugreport,far,,,yes
+bu pull request'i incele ve yorum yaz,far,llm_assisted,far_codereview,far,,,yes
+kodumdaki tasarım hatalarını göster,far,llm_assisted,far_codereview,far,,,yes
+bu fonksiyonu daha okunabilir şekilde yeniden düzenle,far,llm_assisted,far_codereview,far,,,yes
+dijkstra algoritmasını python'da yaz,far,llm_assisted,far_algorithm,far,,,yes
+bu dizi için ikili arama fonksiyonu kodla,far,llm_assisted,far_algorithm,far,,,yes
+bu algoritmanın karmaşıklığını düşüren bir çözüm yaz,far,llm_assisted,far_algorithm,far,,,yes
+swiftui ile giriş ekranı kodla,far,llm_assisted,far_mobileapp,far,,,yes
+flutter ile basit bir sayaç uygulaması yaz,far,llm_assisted,far_mobileapp,far,,,yes
+bu android projesindeki gradle hatasını çöz,far,llm_assisted,far_mobileapp,far,,,yes
+bu deney için hipotez ve yöntem bölümü yaz,far,llm_assisted,far_research,far,,,yes
+araştırma önerim için bütçe tablosu hazırla,far,llm_assisted,far_research,far,,,yes
+tübitak projesi için iş paketlerini planla,far,llm_assisted,far_research,far,,,yes
+bu yirmi sayfalık sözleşmeyi ingilizceye tercüme et,far,llm_assisted,far_translatedoc,far,,,yes
+tezimin tamamını akademik ingilizceye çevir,far,llm_assisted,far_translatedoc,far,,,yes
+bu teknik kılavuzu bölüm bölüm türkçeye çevir,far,llm_assisted,far_translatedoc,far,,,yes
+ingilizce pratik için benimle restoranda geçen bir rol yapma diyaloğu kur,far,llm_assisted,far_dialogue,far,,,yes
+almanca konuşma pratiği yapalım hatalarımı düzelt,far,llm_assisted,far_dialogue,far,,,yes
+bana ispanyolca gramer alıştırması ver,far,llm_assisted,far_dialogue,far,,,yes
+bu pgn dosyasındaki satranç maçımı analiz et,far,llm_assisted,far_chessanalysis,far,,,yes
+oynadığım oyunda nerede hata yaptığımı göster,far,llm_assisted,far_chessanalysis,far,,far,no
+bu açılışın teorisini ayrıntılı anlat,far,llm_assisted,far_chessanalysis,ambiguous,,,yes
+bugünkü günlüğümü daha edebi bir dille yeniden yaz,far,llm_assisted,far_journal,far,,,yes
+terapi için duygu günlüğü şablonu hazırla,far,llm_assisted,far_journal,far,,,yes
+yıl sonu değerlendirme yazımı düzenle,far,llm_assisted,far_journal,far,,,yes
+maaş pazarlığı için konuşma metni hazırla,far,llm_assisted,far_negotiation,far,,,yes
+tedarikçiyle fiyat görüşmesi için argümanlar listele,far,llm_assisted,far_negotiation,far,,,yes
+kira artışına itiraz için ikna edici bir mektup yaz,far,llm_assisted,far_negotiation,far,,,yes
+bu teoremin ispatını adım adım yaz,far,llm_assisted,far_mathproof,far,,far,no
+tümevarım ile bu eşitliği kanıtla,far,llm_assisted,far_mathproof,far,,far,no
+bu limitin varlığını epsilon delta ile göster,far,llm_assisted,far_mathproof,far,,far,no

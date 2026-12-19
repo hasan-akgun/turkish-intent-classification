@@ -1,0 +1,55 @@
+text,ood_type,source,group_id
+kulaklığı telefona bağla,near,manual_member3,near_bluetooth
+kaynakçamı apa formatına göre düzenle,far,manual_member3,far_citation
+bu fotoğraftaki arka planı sil,far,manual_member3,far_image
+akıllı saatimi telefonla eşleştir,near,llm_assisted,near_bluetooth
+bluetooth kulaklığımı bu cihaza bağlar mısın,near,llm_assisted,near_bluetooth
+telefonu yeniden başlat,near,llm_assisted,near_restart
+cihazı kapatıp tekrar aç,near,llm_assisted,near_restart
+telefonu tamamen kapat,near,llm_assisted,near_restart
+karanlık modu aç,near,llm_assisted,near_darkmode
+telefonu gece temasına geçir,near,llm_assisted,near_darkmode
+açık temaya geri dön,near,llm_assisted,near_darkmode
+canlı konumumu kardeşimle paylaş,near,llm_assisted,near_locationshare
+konumumu bir saatliğine anneme gönder,near,llm_assisted,near_locationshare
+nerede olduğumu eşime paylaş,near,llm_assisted,near_locationshare
+garanti hissesinden on lot al,near,llm_assisted,near_stock
+elimdeki tüm aselsan hisselerini sat,near,llm_assisted,near_stock
+borsada thy için alış emri ver,near,llm_assisted,near_stock
+instagram'da bu hesabı takipten çık,near,llm_assisted,near_unfollow
+twitter'da bu kişiyi engelle,near,llm_assisted,near_unfollow
+facebook'ta arkadaşlık isteklerini kabul et,near,llm_assisted,near_unfollow
+telefonu modem olarak kullanmak için paylaşımı aç,near,llm_assisted,near_hotspot
+usb ile internet paylaşımını başlat,near,llm_assisted,near_hotspot
+mobil erişim noktası şifresini değiştir,near,llm_assisted,near_hotspot
+odaklanma modunu iki saatliğine aç,near,llm_assisted,near_dnd
+sürüş modunu etkinleştir,near,llm_assisted,near_dnd
+uyku modunu sabah yediye kadar aç,near,llm_assisted,near_dnd
+bu kaynakları ieee formatına çevir,far,llm_assisted,far_citation
+tezimdeki atıfları mla stilinde düzenle,far,llm_assisted,far_citation
+bu resmin çözünürlüğünü artır,far,llm_assisted,far_image
+fotoğraftaki kişiyi arka plandan kes,far,llm_assisted,far_image
+e-ticaret sitem için bu ürünün açıklamasını yaz,far,llm_assisted,far_productdesc
+el yapımı sabunlarım için ürün tanıtım metni hazırla,far,llm_assisted,far_productdesc
+bu ayakkabı için seo uyumlu ürün açıklaması yaz,far,llm_assisted,far_productdesc
+eski siyah beyaz fotoğrafı renklendir,far,llm_assisted,far_colorize
+yırtık aile fotoğrafını onar,far,llm_assisted,far_colorize
+bulanık fotoğrafı netleştir,far,llm_assisted,far_colorize
+kiracım için tahliye taahhütnamesi hazırla,far,llm_assisted,far_contractdraft
+serbest çalışan için hizmet sözleşmesi taslağı yaz,far,llm_assisted,far_contractdraft
+ortaklık sözleşmesi için madde önerileri hazırla,far,llm_assisted,far_contractdraft
+bu fonksiyon için dokümantasyon yaz,far,llm_assisted,far_apidocs
+rest api'm için swagger açıklamaları oluştur,far,llm_assisted,far_apidocs
+projemin readme dosyasını hazırla,far,llm_assisted,far_apidocs
+son commiti geri alacak git komutunu yaz,far,llm_assisted,far_git
+iki branch arasındaki çakışmayı nasıl çözerim adım adım göster,far,llm_assisted,far_git
+git geçmişini temizlemek için rebase komutu hazırla,far,llm_assisted,far_git
+backend geliştirici pozisyonu için iş ilanı yaz,far,llm_assisted,far_jobdesc
+stajyer alımı için görev tanımı hazırla,far,llm_assisted,far_jobdesc
+satış temsilcisi için yetkinlik listesi oluştur,far,llm_assisted,far_jobdesc
+bu pull request'i incele ve yorum yaz,far,llm_assisted,far_codereview
+kodumdaki tasarım hatalarını göster,far,llm_assisted,far_codereview
+bu fonksiyonu daha okunabilir şekilde yeniden düzenle,far,llm_assisted,far_codereview
+dijkstra algoritmasını python'da yaz,far,llm_assisted,far_algorithm
+bu dizi için ikili arama fonksiyonu kodla,far,llm_assisted,far_algorithm
+bu algoritmanın karmaşıklığını düşüren bir çözüm yaz,far,llm_assisted,far_algorithm

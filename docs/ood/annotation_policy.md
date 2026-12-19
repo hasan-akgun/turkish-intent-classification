@@ -90,6 +90,15 @@ Annotation log:
   recorded in `adjudicated` (7 near, 6 far, 1 ID, and 1 ambiguous). The other 442 rows have no adjudicated
   label. `annotator_2` remains empty for the independent human review, which is required before building
   the splits.
+- 2026-12-19, decision: Member 3 accepted the AI-assisted blind pass as the second review and Member 2's
+  15 decisions as the adjudication. The pass's per-row labels are not stored in the repository, so the pool records
+  only `second_pass_agrees` (yes for the 442 agreeing rows, no for the 15 adjudicated rows) and `annotator_2`
+  stays empty. Agreement with `annotator_1`: 442/457 = 96.7%; Cohen's kappa from the reported label counts
+  (annotator_1: 219 near, 226 far, 12 ambiguous; second pass: 217 near, 222 far, 1 ID, 17 ambiguous) is 0.938.
+  Both reviews are model-assisted; report the splits as model-assisted with human review and adjudication.
+- 2026-12-19, splits built with `prepare_ood.py --require-review`: validation 98 near + 98 far, test 99 near +
+  99 far, 54 rows in reserve, 9 excluded (8 ambiguous, 1 ID), no group leakage and no near-duplicate pairs across
+  splits. `data/ood/test.csv` is frozen from now on.
 
 Blind review: `src/ood/annotation_sheets.py export` gives each annotator a shuffled sheet with only `row_id` and
 `text`; `merge` writes their labels back into the pool, and `export --annotator adjudicated
