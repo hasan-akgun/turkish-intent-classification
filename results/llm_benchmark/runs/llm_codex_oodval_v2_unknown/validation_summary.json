@@ -1,0 +1,32 @@
+{
+  "run_name": "llm_codex_oodval_v2_unknown",
+  "split": "validation",
+  "provider": "manual-chat",
+  "model_version": "gpt-6.3-astra",
+  "run_date": "2026-12-19",
+  "mode": "zero-shot",
+  "allow_unknown": true,
+  "prompt_version": "v2-batch",
+  "seed": 42,
+  "subset": "196/196 examples (seeded sample)",
+  "metrics": {
+    "note": "no gold labels (OOD rows); score with src/ood/evaluate_ood.py"
+  },
+  "unexpected_sample_ids_in_answers": [],
+  "tokens": null,
+  "latency_ms_incl_network_and_retries": null,
+  "pricing": {
+    "estimated_cost_usd": null,
+    "note": "subscription chat; tokens, latency and cost not measurable"
+  },
+  "git_commit": "0b09def73024f6a342218c1289b028ec79c79113",
+  "responses_files": [
+    "ood_val_v2_unknown.answers.txt"
+  ],
+  "prompt": {
+    "prompt_version": "v2",
+    "allow_unknown": true,
+    "few_shot_sample_ids": [],
+    "system_prompt": "You are an intent classifier for a Turkish voice assistant. Classify the Turkish user utterance into exactly one of the following 60 intents.\n\nIntents:\n- datetime_query: asking the current date, time or day\n- iot_hue_lightchange: changing the colour of smart lights or setting them to a specific brightness\n- transport_ticket: buying or asking about transport tickets\n- takeaway_query: asking about a takeaway order or restaurant availability\n- qa_stock: stock prices and market information\n- general_greet: greetings and small social phrases\n- recommendation_events: recommendations for events\n- music_dislikeness: saying one dislikes a song or artist\n- iot_wemo_off: turning a smart plug or a plugged-in appliance off (e.g. oven, washing machine, air conditioner)\n- cooking_recipe: asking for a recipe\n- qa_currency: currency exchange rates and conversion\n- transport_traffic: asking about traffic conditions\n- general_quirky: chit-chat, opinions, comments about one's day and questions about the assistant itself\n- weather_query: asking about the weather\n- audio_volume_up: raising the volume\n- email_addcontact: adding or updating a contact\n- takeaway_order: ordering takeaway food\n- email_querycontact: looking up a contact's details (phone number, email, address)\n- iot_hue_lightup: brightening smart lights\n- recommendation_locations: finding or recommending places, shops, restaurants or hotels, including where to buy something\n- play_audiobook: playing an audiobook\n- lists_createoradd: creating a list or adding an item to a list\n- news_query: asking for news\n- alarm_query: asking which alarms are set\n- iot_wemo_on: turning a smart plug or a plugged-in appliance on (e.g. oven, washing machine, air conditioner)\n- general_joke: asking for a joke\n- qa_definition: asking for the definition or meaning of a word or thing\n- social_query: checking social media content\n- music_settings: music playback settings (repeat, shuffle, skip, etc.)\n- audio_volume_other: other volume requests (e.g. set to a specific level)\n- calendar_remove: deleting a calendar event\n- iot_hue_lightdim: dimming smart lights\n- calendar_query: asking about calendar events\n- email_sendemail: writing or sending an email or message\n- iot_cleaning: controlling a cleaning robot or cleaning device\n- audio_volume_down: lowering the volume\n- play_radio: playing a radio station\n- cooking_query: questions about cooking (times, techniques, ingredients)\n- datetime_convert: converting time between time zones or formats\n- qa_maths: maths calculations\n- iot_hue_lightoff: turning smart lights off\n- iot_hue_lighton: turning smart lights on\n- transport_query: directions, routes, travel times and train or bus schedules and fares\n- music_likeness: saying one likes a song or artist, or saving it to favourites\n- email_query: checking or reading emails and messages\n- play_music: playing a song, artist or playlist\n- audio_volume_mute: muting the sound or stopping the assistant from speaking\n- social_post: posting on social media, including complaints sent to a company's account\n- alarm_set: setting or creating an alarm\n- qa_factoid: general factual questions\n- calendar_set: creating a calendar event, reminder or timer, including \"remind me to call X\"\n- play_game: playing a game\n- alarm_remove: deleting or cancelling an alarm\n- lists_remove: removing an item or a whole list\n- transport_taxi: booking or calling a taxi\n- recommendation_movies: recommendations for movies\n- iot_coffee: controlling a coffee machine\n- music_query: asking what music or song is playing\n- play_podcasts: playing a podcast\n- lists_query: reading or asking about a list\n\nAnswer \"UNKNOWN\" when the user asks the assistant to perform a task or action that none of the intents covers, such as changing phone settings, paying, writing code or editing documents. Use general_quirky only for conversation, not for unsupported tasks. Do not guess when no intent applies.\n\nInput format: I will paste several utterances at a time as lines `sample_id<TAB>text` (or CSV rows `sample_id,text`).\nOutput format: for EVERY input line return exactly one JSON object on its own line and nothing else:\n{\"sample_id\": \"<the given id>\", \"intent\": \"<intent name>\"}\nDo not skip, merge, reorder or add lines. Do not add commentary, code fences or explanations. Classify each utterance independently."
+  }
+}
