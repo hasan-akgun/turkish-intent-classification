@@ -1,6 +1,6 @@
-# OOD annotation policy (draft v0.2)
+# OOD annotation policy (v0.3)
 
-Workstream: Member 3, feature/ood-detection. Status: draft, needs team review.
+Workstream: Member 3, feature/ood-detection. The team [approved the annotation review procedure](https://github.com/hasan-akgun/turkish-intent-classification/issues/5#issuecomment-7873177019) on 2026-12-19.
 
 ## Definitions
 - **ID (supported):** the request clearly belongs to one of the 60 labels in `configs/label_to_id.json`.
@@ -38,18 +38,22 @@ Workstream: Member 3, feature/ood-detection. Status: draft, needs team review.
 6. Paraphrases of the same request share a `group_id`; a group never crosses validation/test
    (enforced by `src/ood/prepare_ood.py`).
 7. `source`: `manual_<member>`, `llm_assisted` (LLM draft edited by a human, model and date recorded in
-   the pool notes) or `adapted_<dataset>` (e.g. translated from CLINC150). Synthetic examples still need
-   two human reviews.
+   the pool notes) or `adapted_<dataset>` (e.g. translated from CLINC150). Synthetic examples follow the
+   same review and adjudication procedure as the other candidates.
 
 ## Review process
-1. Candidates go to `data/ood/raw_pool.csv`:
-   `text, ood_type, source, group_id, annotator_1, annotator_2, adjudicated`.
-2. Two members label each row independently as `near`, `far`, `id` or `ambiguous`.
-3. A third member resolves disagreements in `adjudicated`.
-4. Rows whose final label is `id` or `ambiguous` are excluded.
-5. `prepare_ood.py --require-review` refuses to build splits while any row lacks two reviews or an
-   adjudication, and reports raw agreement and Cohen's kappa in `results/ood/data_report.json`.
-   The pool file itself is the review record.
+1. Record each candidate's Turkish text, proposed type, source and paraphrase group in `data/ood/raw_pool.csv`.
+2. Member 3 reviews a model-assisted first pass and records the labels in `annotator_1`. The labels are
+   `near`, `far`, `id` or `ambiguous`.
+3. An AI assistant labels a shuffled copy without access to the first labels or model predictions. Match the
+   passes by row ID and verify the text. Record agreement in `second_pass_agrees` when the second pass is
+   retained as agreement flags. In this pool, `annotator_2` is blank because individual second-pass labels
+   are kept outside the repository.
+4. A human adjudicator decides each disagreement. Store the final decision in `adjudicated`. Exclude rows
+   whose final label is `id` or `ambiguous`.
+5. Build the splits with `prepare_ood.py --require-review`. The command requires agreement or adjudication
+   for each candidate and writes the review and split checks to `results/ood/data_report.json`. Describe the
+   dataset as model-assisted annotation with human review and adjudication.
 
 ## Target sizes
 | Split | near | far | total |
@@ -72,8 +76,8 @@ Each topic must be checked against train utterances before use (search `data/pro
 ## Pool status
 `data/ood/raw_pool.csv` (2026-12-18): 457 candidates in 153 paraphrase groups, 229 proposed near and 228 proposed
 far. 18 rows are `manual_member3` (from the template, without the phone-call group); 439 rows are `llm_assisted`
-drafts made with an LLM assistant on 2026-12-18 (model: to be filled in by Member 3). Every row still needs a
-human edit pass and two independent reviews. Each candidate was checked by word overlap against
+drafts made with an LLM assistant on 2026-12-18 (model: to be filled in by Member 3). Review and adjudication
+follow the procedure above. Each candidate was checked by word overlap against
 `data/processed/train.csv`; groups whose topic appears in train with an ID label (washing machine, oven, smart
 charging, TV control) were dropped. A dry run of `prepare_ood.py` on the unreviewed pool fills 99 to 100 rows
 per split and type with 60 rows in reserve.
@@ -88,9 +92,9 @@ Annotation log:
   matching row IDs and text and found 442 agreements and 15 disagreements.
 - 2026-12-19, adjudication: Hasan Akgun reviewed and approved the 15 disagreement decisions. These are
   recorded in `adjudicated` (7 near, 6 far, 1 ID, and 1 ambiguous). The other 442 rows have no adjudicated
-  label. `annotator_2` remains empty for the independent human review, which is required before building
-  the splits.
-- 2026-12-19, decision: Member 3 accepted the AI-assisted blind pass as the second review and Member 2's
+  label.
+- 2026-12-19, team decision ([issue #5](https://github.com/hasan-akgun/turkish-intent-classification/issues/5#issuecomment-7873177019)): All four members confirmed the AI-assisted blind pass
+  as the second review and accepted Member 2's
   15 decisions as the adjudication. The pass's per-row labels are not stored in the repository, so the pool records
   only `second_pass_agrees` (yes for the 442 agreeing rows, no for the 15 adjudicated rows) and `annotator_2`
   stays empty. Agreement with `annotator_1`: 442/457 = 96.7%; Cohen's kappa from the reported label counts
@@ -100,9 +104,10 @@ Annotation log:
   99 far, 54 rows in reserve, 9 excluded (8 ambiguous, 1 ID), no group leakage and no near-duplicate pairs across
   splits. `data/ood/test.csv` is frozen from now on.
 
-Blind review: `src/ood/annotation_sheets.py export` gives each annotator a shuffled sheet with only `row_id` and
-`text`; `merge` writes their labels back into the pool, and `export --annotator adjudicated
---disagreements-only` gives the third member only the rows the first two disagree on.
+Blind review: `src/ood/annotation_sheets.py export` gives the reviewer a shuffled sheet with `row_id` and
+`text`. When both label columns are populated, `export --annotator adjudicated --disagreements-only` can
+produce the disagreement sheet. For this pool, the comparison was performed against the separate blind
+workbook and the repository retains agreement flags and human adjudications.
 
 ## Scoring the frozen transformer checkpoints
 Member 2's handoff (`results/transformers/HANDOFF.md` on `feature/transformer-models`) lets Member 3 score the
