@@ -22,8 +22,10 @@ Share OOD schema and annotation policy early with all members; request reusable 
   Most candidates were drafted with an LLM assistant and are marked `llm_assisted`.
 - `annotator_1` (Member 3) is filled with model-assisted labels: an LLM assistant proposed a label for every row and
   Member 3 reviewed them (219 near, 226 far, 12 ambiguous). Report this as model-assisted, not as an independent
-  blind human label. `annotator_2` and `adjudicated` are empty, so `data/ood/validation.csv` and `test.csv` are not
-  built yet.
+  blind human label. A separate AI-assisted blind pass agreed on 442 of 457 rows. Hasan Akgun reviewed
+  and approved the 15 disagreement decisions, now recorded in `adjudicated`. The [annotation log](../ood/annotation_policy.md#pool-status)
+  records the provenance. `annotator_2` remains empty for independent human review. The reviewed
+  `data/ood/validation.csv` and `data/ood/test.csv` are pending.
 - Code: `prepare_ood.py`, `detect_ood.py` (MSP and energy), `evaluate_ood.py` and `annotation_sheets.py` with tests in
   `tests/ood/`.
 - Member 1's `baselines_seed42.zip` was checked: the archive and checkpoint SHA-256 values match

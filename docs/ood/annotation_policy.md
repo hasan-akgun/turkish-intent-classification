@@ -81,8 +81,15 @@ per split and type with 60 rows in reserve.
 Annotation log:
 - 2026-12-19, `annotator_1` (Member 3): model-assisted labels. An LLM assistant proposed a label for all 457 rows
   (219 near, 226 far, 12 ambiguous; 82 flagged low confidence); Member 3 reviewed them and accepted them unchanged.
-  This is not an independent blind human label and must be reported as model-assisted. `annotator_2` and
-  `adjudicated` are still empty; a second, independent human annotator is needed before splits are built.
+  This is not an independent blind human label and must be reported as model-assisted.
+- 2026-12-19, AI-assisted blind pass: an AI assistant labeled the shuffled `annotator_2.xlsx` workbook
+  without access to Member 3's labels or model predictions. It returned 217 near, 222 far, 1 ID, and 17
+  ambiguous labels. A separate comparison of all 457 rows against the pool at commit `738f2b5` verified
+  matching row IDs and text and found 442 agreements and 15 disagreements.
+- 2026-12-19, adjudication: Hasan Akgun reviewed and approved the 15 disagreement decisions. These are
+  recorded in `adjudicated` (7 near, 6 far, 1 ID, and 1 ambiguous). The other 442 rows have no adjudicated
+  label. `annotator_2` remains empty for the independent human review, which is required before building
+  the splits.
 
 Blind review: `src/ood/annotation_sheets.py export` gives each annotator a shuffled sheet with only `row_id` and
 `text`; `merge` writes their labels back into the pool, and `export --annotator adjudicated
