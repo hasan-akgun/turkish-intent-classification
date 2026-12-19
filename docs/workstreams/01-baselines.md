@@ -18,7 +18,7 @@ Branch: feature/classical-neural-baselines. Read AGENTS.md and ../EXPERIMENT_PRO
 - [x] Reproduce all selected validation metrics and reports through the common prediction interface on CPU.
 - [x] Document shared errors, vocabulary coverage, duplicate sensitivity and confidence calibration on validation.
 - [x] Confirm checkpoint access for Members 3 and 4 and integration with their OOD and benchmark code. Reported in their workstream documentation on 2026-12-19 (`8c9e7e7` and `0b09def`).
-- [ ] Run final test only after team freeze.
+- [x] Run final closed-set ID test on the three selected checkpoints after team freeze and Member 1's confirmation of team lead authorization. Verify all 2,974 predictions per checkpoint, save metrics and prepare the [final test handoff](../../results/baselines/final_test/README.md).
 
 ## Files
 Existing: src/models/train_tfidf.py, src/models/train_neural.py, src/models/predict_baselines.py, src/visualization/training_curves.py. Avoid changing shared evaluator or other members' files without coordination.

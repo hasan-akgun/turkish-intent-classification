@@ -1,5 +1,7 @@
 {
-  "status": "pending_team_freeze",
+  "status": "team_freeze_confirmed",
+  "team_freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
+  "final_test_report": "results/baselines/final_test/README.md",
   "workstream": "Member 1",
   "inference_code_commit": "330ce4c85f940ecd1157381bd82a397a68be2b43",
   "selection_metric": "validation macro_f1_60",

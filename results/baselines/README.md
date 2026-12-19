@@ -1,6 +1,6 @@
 # Baseline validation results
 
-We selected one run per model by the highest validation `macro_f1_60` across 11 experiments with seed 42. All models trained on the official 11,514 training rows of MASSIVE tr-TR. The [shared evaluator](../../src/evaluation/evaluate.py) scored all 2,033 validation rows. The team must freeze configurations before final test evaluation.
+We selected one run per model by the highest validation `macro_f1_60` across 11 experiments with seed 42. All models trained on the official 11,514 training rows of MASSIVE tr-TR. The [shared evaluator](../../src/evaluation/evaluate.py) scored all 2,033 validation rows. The [final test report](final_test/README.md) records the subsequent evaluation of the frozen models on 2,974 test rows.
 
 | Selected run | Accuracy | Macro-F1 (60) | Macro-F1 (present) | Best epoch |
 |---|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ The [validation findings](validation_findings.md) explain the vocabulary, shared
 
 ## Checkpoint handoff for Members 3 and 4
 
-The [checkpoint manifest](checkpoint_manifest.json) lists the three selected runs, inference code revision, model file hashes, label mapping and validation prediction paths. The team freeze decision is pending.
+The [checkpoint manifest](checkpoint_manifest.json) lists the three selected runs, inference code revision, model file hashes, label mapping and validation prediction paths. The [combined team freeze](https://github.com/hasan-akgun/turkish-intent-classification/blob/938718b2b321aae65d48e6a91bd471c43e9fed62/results/transformers/freeze_manifest.json) confirms these checkpoints.
 
 Member 1 prepared `baselines_seed42.zip` (19,337,219 bytes, 26 files) and reported uploading it to Google Drive. On 2026-12-19, Member 3 reported verifying the archive and reproducing all 2,033 validation labels per model (commit `8c9e7e7` in the OOD branch). Member 4 reported loading all three baselines and running the common benchmark on the real checkpoints (commit `0b09def` in the benchmark branch). Git contains only compact reports and plots in this directory.
 
@@ -64,4 +64,4 @@ foreach ($model in $manifest.models) {
 
 Retain the prediction CSVs and the three evaluator reports (metrics, class report and confusion matrix) in each new run directory under `outputs/`. Verify the 2,974 test sample IDs per model and record the exact commands, checkpoint versions, inference settings, and resulting metrics in a compact final report.
 
-The corresponding workflow was rehearsed on validation using unlabeled inputs. All 6,099 labels matched their references and all nine shared evaluator reports were identical. Final test metrics are pending the team freeze.
+The corresponding workflow was rehearsed on validation using unlabeled inputs. All 6,099 labels matched their references and all nine shared evaluator reports were identical. The final workflow was subsequently executed on the full official test split. See [final test results and artifact access](final_test/README.md).
