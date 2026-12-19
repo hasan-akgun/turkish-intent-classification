@@ -10,13 +10,13 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 UNKNOWN_LABEL = "UNKNOWN"
 
 with open(ROOT / "configs" / "label_to_id.json", encoding="utf-8") as file:
     ALL_LABELS = list(json.load(file).keys())
 
-# Short descriptions written from the MASSIVE intent names. Review with Member 3 before freezing.
+# Short descriptions written from the MASSIVE intent names; v2 applies Member 3's review (docs/ood/label_description_review.md).
 LABEL_DESCRIPTIONS = {
     "alarm_query": "asking which alarms are set",
     "alarm_remove": "deleting or cancelling an alarm",
@@ -27,32 +27,32 @@ LABEL_DESCRIPTIONS = {
     "audio_volume_up": "raising the volume",
     "calendar_query": "asking about calendar events",
     "calendar_remove": "deleting a calendar event",
-    "calendar_set": "creating a calendar event or reminder",
+    "calendar_set": "creating a calendar event, reminder or timer, including \"remind me to call X\"",
     "cooking_query": "questions about cooking (times, techniques, ingredients)",
     "cooking_recipe": "asking for a recipe",
     "datetime_convert": "converting time between time zones or formats",
     "datetime_query": "asking the current date, time or day",
-    "email_addcontact": "adding an email contact",
-    "email_query": "checking or reading emails",
-    "email_querycontact": "looking up a contact's email information",
-    "email_sendemail": "writing or sending an email",
+    "email_addcontact": "adding or updating a contact",
+    "email_query": "checking or reading emails and messages",
+    "email_querycontact": "looking up a contact's details (phone number, email, address)",
+    "email_sendemail": "writing or sending an email or message",
     "general_greet": "greetings and small social phrases",
     "general_joke": "asking for a joke",
-    "general_quirky": "chit-chat and other general requests that fit no other intent",
+    "general_quirky": "chit-chat, opinions, comments about one's day and questions about the assistant itself",
     "iot_cleaning": "controlling a cleaning robot or cleaning device",
     "iot_coffee": "controlling a coffee machine",
-    "iot_hue_lightchange": "changing the colour of smart lights",
+    "iot_hue_lightchange": "changing the colour of smart lights or setting them to a specific brightness",
     "iot_hue_lightdim": "dimming smart lights",
     "iot_hue_lightoff": "turning smart lights off",
     "iot_hue_lighton": "turning smart lights on",
     "iot_hue_lightup": "brightening smart lights",
-    "iot_wemo_off": "turning a smart plug or device off",
-    "iot_wemo_on": "turning a smart plug or device on",
+    "iot_wemo_off": "turning a smart plug or a plugged-in appliance off (e.g. oven, washing machine, air conditioner)",
+    "iot_wemo_on": "turning a smart plug or a plugged-in appliance on (e.g. oven, washing machine, air conditioner)",
     "lists_createoradd": "creating a list or adding an item to a list",
     "lists_query": "reading or asking about a list",
     "lists_remove": "removing an item or a whole list",
     "music_dislikeness": "saying one dislikes a song or artist",
-    "music_likeness": "saying one likes a song or artist",
+    "music_likeness": "saying one likes a song or artist, or saving it to favourites",
     "music_query": "asking what music or song is playing",
     "music_settings": "music playback settings (repeat, shuffle, skip, etc.)",
     "news_query": "asking for news",
@@ -67,13 +67,13 @@ LABEL_DESCRIPTIONS = {
     "qa_maths": "maths calculations",
     "qa_stock": "stock prices and market information",
     "recommendation_events": "recommendations for events",
-    "recommendation_locations": "recommendations for places or restaurants",
+    "recommendation_locations": "finding or recommending places, shops, restaurants or hotels, including where to buy something",
     "recommendation_movies": "recommendations for movies",
-    "social_post": "posting on social media",
+    "social_post": "posting on social media, including complaints sent to a company's account",
     "social_query": "checking social media content",
     "takeaway_order": "ordering takeaway food",
     "takeaway_query": "asking about a takeaway order or restaurant availability",
-    "transport_query": "public transport and route information",
+    "transport_query": "directions, routes, travel times and train or bus schedules and fares",
     "transport_taxi": "booking or calling a taxi",
     "transport_ticket": "buying or asking about transport tickets",
     "transport_traffic": "asking about traffic conditions",
@@ -104,8 +104,9 @@ def build_system_prompt(allow_unknown=False, few_shot=None):
     ]
     if allow_unknown:
         parts.append(
-            f"If the utterance does not fit any listed intent (the assistant does not support the request), "
-            f'answer "{UNKNOWN_LABEL}". Do not guess when no intent applies.'
+            f'Answer "{UNKNOWN_LABEL}" when the user asks the assistant to perform a task or action that none of the intents '
+            "covers, such as changing phone settings, paying, writing code or editing documents. "
+            "Use general_quirky only for conversation, not for unsupported tasks. Do not guess when no intent applies."
         )
     else:
         parts.append("Every utterance belongs to one of the intents above; always choose the closest one.")
