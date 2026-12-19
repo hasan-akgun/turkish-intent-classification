@@ -58,6 +58,18 @@ Coverage is 95.0% for every row by construction. Energy needs logits, so it is o
 Transformer checkpoints. Rows are sorted by OOD false acceptance; TF-IDF has the highest AUROC but BERTurk with energy
 lets the fewest OOD requests through at the agreed ID acceptance target.
 
+## Freeze selection (Member 3, proposed 2026-12-19)
+For the team freeze (issue #9), Member 3 proposes the following, recorded in `results/ood/freeze_selection.json`:
+
+- **OOD splits:** `data/ood/validation.csv` (98 near + 98 far) and `data/ood/test.csv` (99 near + 99 far), built at
+  `e22513d` with the approved review process; SHA-256 values are in the selection file. Test has not been scored.
+- **ID acceptance target:** 95% of ID validation, one threshold per checkpoint, selected on validation only.
+- **Score per checkpoint:** the score with the lowest validation OOD false acceptance at that target. Energy for
+  BERTurk (ood_score ≤ -6.1820) and DistilBERTurk (ood_score ≤ -3.7310); MSP for TF-IDF (confidence ≥ 0.1947),
+  TextCNN (confidence ≥ 0.3408) and BiLSTM (confidence ≥ 0.3367). Rejected predictions become `UNKNOWN`.
+- The Member 1 thresholds belong to the checkpoints listed above. If Member 1 confirms other checkpoints, their
+  thresholds are selected again on validation before the freeze.
+
 ## Notes for the team
 1. **Annotation review complete.** The team approved the AI-assisted blind second pass and human adjudication of
    the 15 disagreements. See the [approved procedure and review log](../ood/annotation_policy.md#review-process).

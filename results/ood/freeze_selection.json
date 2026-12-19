@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "prepared_on": "2026-12-19",
+  "scope": "Member 3 OOD freeze selection",
+  "status": "proposed_pending_team_freeze",
+  "test_split_used": false,
+  "final_test_authorized": false,
+  "ood_splits": {
+    "annotation_review": "approved 2026-12-19 (issue #5): model-assisted annotation with human review and adjudication",
+    "built_at_commit": "e22513d7acecd8c04628f417d153202278fe9dac",
+    "validation": {
+      "path": "data/ood/validation.csv",
+      "rows": 196,
+      "near": 98,
+      "far": 98,
+      "sha256": "a15170253e3e589d604b3e31e0a69c62dbfb201bf3d3f3d0c73e6a5c7b018f16"
+    },
+    "test": {
+      "path": "data/ood/test.csv",
+      "rows": 198,
+      "near": 99,
+      "far": 99,
+      "sha256": "b4d5f2e87caec1ea25f392a070d98953fef3edcc7d1bbe815d904eaa724d93c7"
+    },
+    "report": "results/ood/data_report.json"
+  },
+  "id_accept_target": 0.95,
+  "selection_rule": "Thresholds are selected on validation only (2,033 ID rows from data/processed/validation.csv and 196 rows from data/ood/validation.csv) so that 95% of ID validation is accepted. For each checkpoint, the selected score is the one with the lowest validation OOD false acceptance at that target; energy needs logits and is only available for the Transformer checkpoints. The same choice also has the higher validation AUROC for both Transformers.",
+  "decision_rule": "accept a prediction if ood_score <= ood_score_threshold, otherwise answer UNKNOWN; for MSP ood_score = 1 - confidence, for energy ood_score = -T * logsumexp(logits / T) with T = 1",
+  "evaluator": {
+    "module": "src/ood/evaluate_ood.py",
+    "coverage_check": "exact ID and OOD sample IDs (issue #4)"
+  },
+  "dependency": "The Member 1 thresholds apply to the listed checkpoints; if Member 1 confirms different checkpoints, their thresholds must be selected again on validation.",
+  "models": {
+    "tfidf": {
+      "run_name": "tfidf_charwb35_c5_seed42",
+      "checkpoint_owner": "member_1",
+      "selected_score": "msp",
+      "selected": {
+        "ood_score_threshold": 0.8052522253488692,
+        "confidence_threshold": 0.1947477746511308,
+        "temperature": 1.0,
+        "validation": {
+          "coverage": 0.9503197245450073,
+          "ood_false_acceptance_rate": 0.40816326530612246,
+          "near_ood_false_acceptance_rate": 0.45918367346938777,
+          "far_ood_false_acceptance_rate": 0.35714285714285715,
+          "auroc": 0.9340474015479285,
+          "accepted_accuracy": 0.8581780538302277
+        },
+        "files": [
+          "results/ood/tfidf_charwb35_c5_seed42_msp_threshold.json",
+          "results/ood/tfidf_charwb35_c5_seed42_msp_validation.json"
+        ]
+      },
+      "alternatives": {}
+    },
+    "textcnn": {
+      "run_name": "textcnn_lr002_seed42",
+      "checkpoint_owner": "member_1",
+      "selected_score": "msp",
+      "selected": {
+        "ood_score_threshold": 0.6591871976852417,
+        "confidence_threshold": 0.3408128023147583,
+        "temperature": 1.0,
+        "validation": {
+          "coverage": 0.9503197245450073,
+          "ood_false_acceptance_rate": 0.6989795918367347,
+          "near_ood_false_acceptance_rate": 0.7346938775510204,
+          "far_ood_false_acceptance_rate": 0.6632653061224489,
+          "auroc": 0.8366305449873014,
+          "accepted_accuracy": 0.7846790890269151
+        },
+        "files": [
+          "results/ood/textcnn_lr002_seed42_msp_threshold.json",
+          "results/ood/textcnn_lr002_seed42_msp_validation.json"
+        ]
+      },
+      "alternatives": {}
+    },
+    "bilstm": {
+      "run_name": "bilstm_lr002_seed42",
+      "checkpoint_owner": "member_1",
+      "selected_score": "msp",
+      "selected": {
+        "ood_score_threshold": 0.6632948517799377,
+        "confidence_threshold": 0.33670514822006226,
+        "temperature": 1.0,
+        "validation": {
+          "coverage": 0.9503197245450073,
+          "ood_false_acceptance_rate": 0.8316326530612245,
+          "near_ood_false_acceptance_rate": 0.7244897959183674,
+          "far_ood_false_acceptance_rate": 0.9387755102040817,
+          "auroc": 0.8032401598120802,
+          "accepted_accuracy": 0.7939958592132506
+        },
+        "files": [
+          "results/ood/bilstm_lr002_seed42_msp_threshold.json",
+          "results/ood/bilstm_lr002_seed42_msp_validation.json"
+        ]
+      },
+      "alternatives": {}
+    },
+    "distilberturk": {
+      "run_name": "distilberturk_sweep_lr3e5_bs16_seed42",
+      "checkpoint_owner": "member_2",
+      "selected_score": "energy",
+      "selected": {
+        "ood_score_threshold": -3.730962866506223,
+        "confidence_threshold": null,
+        "temperature": 1.0,
+        "validation": {
+          "coverage": 0.9503197245450073,
+          "ood_false_acceptance_rate": 0.4387755102040816,
+          "near_ood_false_acceptance_rate": 0.3469387755102041,
+          "far_ood_false_acceptance_rate": 0.5306122448979592,
+          "auroc": 0.9167888011082446,
+          "accepted_accuracy": 0.8747412008281573
+        },
+        "files": [
+          "results/ood/distilberturk_sweep_lr3e5_bs16_seed42_energy_threshold.json",
+          "results/ood/distilberturk_sweep_lr3e5_bs16_seed42_energy_validation.json"
+        ]
+      },
+      "alternatives": {
+        "msp": {
+          "ood_score_threshold": 0.5697094202041626,
+          "confidence_threshold": 0.4302905797958374,
+          "temperature": 1.0,
+          "validation": {
+            "coverage": 0.9503197245450073,
+            "ood_false_acceptance_rate": 0.5612244897959183,
+            "near_ood_false_acceptance_rate": 0.5,
+            "far_ood_false_acceptance_rate": 0.6224489795918368,
+            "auroc": 0.8996531716474094,
+            "accepted_accuracy": 0.8737060041407867
+          },
+          "files": [
+            "results/ood/distilberturk_sweep_lr3e5_bs16_seed42_msp_threshold.json",
+            "results/ood/distilberturk_sweep_lr3e5_bs16_seed42_msp_validation.json"
+          ]
+        }
+      }
+    },
+    "berturk": {
+      "run_name": "berturk_sweep_lr3e5_bs16_seed42",
+      "checkpoint_owner": "member_2",
+      "selected_score": "energy",
+      "selected": {
+        "ood_score_threshold": -6.181956673638024,
+        "confidence_threshold": null,
+        "temperature": 1.0,
+        "validation": {
+          "coverage": 0.9503197245450073,
+          "ood_false_acceptance_rate": 0.37755102040816324,
+          "near_ood_false_acceptance_rate": 0.4387755102040816,
+          "far_ood_false_acceptance_rate": 0.3163265306122449,
+          "auroc": 0.9172079062810564,
+          "accepted_accuracy": 0.8923395445134575
+        },
+        "files": [
+          "results/ood/berturk_sweep_lr3e5_bs16_seed42_energy_threshold.json",
+          "results/ood/berturk_sweep_lr3e5_bs16_seed42_energy_validation.json"
+        ]
+      },
+      "alternatives": {
+        "msp": {
+          "ood_score_threshold": 0.41909801959991455,
+          "confidence_threshold": 0.5809019804000854,
+          "temperature": 1.0,
+          "validation": {
+            "coverage": 0.9503197245450073,
+            "ood_false_acceptance_rate": 0.5102040816326531,
+            "near_ood_false_acceptance_rate": 0.5408163265306123,
+            "far_ood_false_acceptance_rate": 0.47959183673469385,
+            "auroc": 0.8966366182478893,
+            "accepted_accuracy": 0.8928571428571429
+          },
+          "files": [
+            "results/ood/berturk_sweep_lr3e5_bs16_seed42_msp_threshold.json",
+            "results/ood/berturk_sweep_lr3e5_bs16_seed42_msp_validation.json"
+          ]
+        }
+      }
+    }
+  }
+}
