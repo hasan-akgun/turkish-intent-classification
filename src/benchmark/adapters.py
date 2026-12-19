@@ -3,7 +3,7 @@
 Use with:  python -m src.benchmark.benchmark_models --adapter src.benchmark.adapters:textcnn --run-name bench_textcnn_cpu
 Imports are lazy because those modules live on other feature branches until merged. Checkpoints are not in git:
 obtain them from the team store (see results/transformers/HANDOFF.md and results/baselines/README.md) and keep the
-documented outputs/ paths. Override with env vars BENCH_CHECKPOINT (baselines) or BENCH_RUN_DIR (transformers).
+documented outputs/ paths. Override with env vars BENCH_CHECKPOINT (baselines) or BENCH_RUN_DIR (transformers). The device comes from BENCH_DEVICE, which benchmark_models.py sets from --device.
 """
 import os
 from pathlib import Path
@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+DEVICE = lambda: os.environ.get("BENCH_DEVICE", "cpu")  # set by benchmark_models.py from --device
 TRANSFORMER_RUNS = {
     "distilberturk": "distilberturk_sweep_lr3e5_bs16_seed42",
     "berturk": "berturk_sweep_lr3e5_bs16_seed42",
@@ -76,20 +77,20 @@ class TransformerAdapter:
 
 
 def tfidf():
-    return BaselineAdapter("tfidf")
+    return BaselineAdapter("tfidf", DEVICE())
 
 
 def textcnn():
-    return BaselineAdapter("textcnn")
+    return BaselineAdapter("textcnn", DEVICE())
 
 
 def bilstm():
-    return BaselineAdapter("bilstm")
+    return BaselineAdapter("bilstm", DEVICE())
 
 
 def distilberturk():
-    return TransformerAdapter("distilberturk")
+    return TransformerAdapter("distilberturk", DEVICE())
 
 
 def berturk():
-    return TransformerAdapter("berturk")
+    return TransformerAdapter("berturk", DEVICE())

@@ -39,7 +39,7 @@ for m in tfidf textcnn bilstm distilberturk berturk; do
 done
 python -m src.benchmark.compare_results --split validation --pair tfidf_charwb35_c5_seed42=bench_tfidf_cpu4 --pair textcnn_lr002_seed42=bench_textcnn_cpu4 --pair bilstm_lr002_seed42=bench_bilstm_cpu4 --out results/llm_benchmark
 ```
-Add `--device cuda --batch-sizes 1 8 16 32` for a GPU run (use new run names, e.g. bench_<model>_gpu); the Transformer adapter uses the default CPU device unless its constructor is changed, so GPU runs need a small adapter change first. Transformer entries in compare_results need their outputs/metrics/<run>/ reports (in Member 2's bundle) and a matching --pair. Record hardware, library versions and run date from benchmark.json.
+Add `--device cuda --batch-sizes 1 8 16 32` for a GPU run (use new run names, e.g. bench_<model>_gpu). TF-IDF is CPU only. GPU runs are untested. Transformer entries in compare_results need their outputs/metrics/<run>/ reports (in Member 2's bundle) and a matching --pair. Record hardware, library versions and run date from benchmark.json.
 
 ### Not done / depends on others
 - Team freeze (checkpoints, prompts, thresholds, error policy, benchmark settings, checkpoint store) pending; no test-split run by anyone.

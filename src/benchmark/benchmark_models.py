@@ -114,6 +114,7 @@ def main():
     args = parser.parse_args()
 
     os.environ["OMP_NUM_THREADS"] = str(args.threads)
+    os.environ["BENCH_DEVICE"] = args.device
     try:
         import torch
         torch.set_num_threads(args.threads)
