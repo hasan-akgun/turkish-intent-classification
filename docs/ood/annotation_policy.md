@@ -78,6 +78,12 @@ human edit pass and two independent reviews. Each candidate was checked by word 
 charging, TV control) were dropped. A dry run of `prepare_ood.py` on the unreviewed pool fills 99 to 100 rows
 per split and type with 60 rows in reserve.
 
+Annotation log:
+- 2026-12-19, `annotator_1` (Member 3): model-assisted labels. An LLM assistant proposed a label for all 457 rows
+  (219 near, 226 far, 12 ambiguous; 82 flagged low confidence); Member 3 reviewed them and accepted them unchanged.
+  This is not an independent blind human label and must be reported as model-assisted. `annotator_2` and
+  `adjudicated` are still empty; a second, independent human annotator is needed before splits are built.
+
 Blind review: `src/ood/annotation_sheets.py export` gives each annotator a shuffled sheet with only `row_id` and
 `text`; `merge` writes their labels back into the pool, and `export --annotator adjudicated
 --disagreements-only` gives the third member only the rows the first two disagree on.
