@@ -35,19 +35,24 @@ Share OOD schema and annotation policy early with all members; request reusable 
   No OOD results are committed until the reviewed splits exist.
 
 ## Validation thresholds (2026-12-19)
-MSP, one threshold per model, selected on `data/processed/validation.csv` plus `data/ood/validation.csv` with
-`--id-accept-target 0.95` (proposed, pending the team freeze). Files: `results/ood/<run>_msp_threshold.json` and
-`results/ood/<run>_msp_validation.json`. Test was not scored.
+One threshold per model and score, selected on `data/processed/validation.csv` (2,033 ID) plus
+`data/ood/validation.csv` (98 near + 98 far) with `--id-accept-target 0.95` (proposed, pending the team freeze).
+Files: `results/ood/<run>_<method>_threshold.json` and `results/ood/<run>_<method>_validation.json`. Test was not
+scored. Member 2's checkpoints were scored with `predict_transformer.py --include-logits` on Member 3's machine.
 
-| Model (run) | Confidence threshold | OOD false acceptance (near / far) | AUROC | Accepted accuracy |
-|---|---:|---:|---:|---:|
-| TF-IDF (`tfidf_charwb35_c5_seed42`) | 0.1947 | 40.8% (45.9% / 35.7%) | 0.934 | 85.8% |
-| TextCNN (`textcnn_lr002_seed42`) | 0.3408 | 69.9% (73.5% / 66.3%) | 0.837 | 78.5% |
-| BiLSTM (`bilstm_lr002_seed42`) | 0.3367 | 83.2% (72.4% / 93.9%) | 0.803 | 79.4% |
-| DistilBERTurk, BERTurk | pending | | | |
+| Model (run) | Score | Threshold | OOD false acceptance (near / far) | AUROC | Accepted accuracy |
+|---|---|---:|---:|---:|---:|
+| BERTurk (`berturk_sweep_lr3e5_bs16_seed42`) | energy | ood_score ≤ -6.1820 | 37.8% (43.9% / 31.6%) | 0.917 | 89.2% |
+| TF-IDF (`tfidf_charwb35_c5_seed42`) | MSP | confidence ≥ 0.1947 | 40.8% (45.9% / 35.7%) | 0.934 | 85.8% |
+| DistilBERTurk (`distilberturk_sweep_lr3e5_bs16_seed42`) | energy | ood_score ≤ -3.7310 | 43.9% (34.7% / 53.1%) | 0.917 | 87.5% |
+| BERTurk | MSP | confidence ≥ 0.5809 | 51.0% (54.1% / 48.0%) | 0.897 | 89.3% |
+| DistilBERTurk | MSP | confidence ≥ 0.4303 | 56.1% (50.0% / 62.2%) | 0.900 | 87.4% |
+| TextCNN (`textcnn_lr002_seed42`) | MSP | confidence ≥ 0.3408 | 69.9% (73.5% / 66.3%) | 0.837 | 78.5% |
+| BiLSTM (`bilstm_lr002_seed42`) | MSP | confidence ≥ 0.3367 | 83.2% (72.4% / 93.9%) | 0.803 | 79.4% |
 
-Coverage is 95.0% for every model by construction. The two Transformer checkpoints still need scoring on
-`data/ood/validation.csv` with `predict_transformer.py --include-logits` (MSP and energy).
+Coverage is 95.0% for every row by construction. Energy needs logits, so it is only available for the two
+Transformer checkpoints. Rows are sorted by OOD false acceptance; TF-IDF has the highest AUROC but BERTurk with energy
+lets the fewest OOD requests through at the agreed ID acceptance target.
 
 ## Notes for the team
 1. **Second annotator needed (anyone except Member 3).** Open `data/ood/review/annotator_2.xlsx`, choose `near`,
