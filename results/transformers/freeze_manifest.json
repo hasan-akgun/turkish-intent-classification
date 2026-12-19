@@ -180,6 +180,11 @@
           "path": "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_confusion_matrix.csv",
           "bytes": 9086,
           "sha256": "b0815ed56c38adafd65dda4078e247196bbefbda831b9e27a8322ed4dc3b333a"
+        },
+        {
+          "path": "outputs/predictions/transformer_freeze/distilberturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+          "bytes": 2554737,
+          "sha256": "e34ff55015ab61d6e466ca126cf09e9288013ceb7c28926f1198e0bd1c6093ba"
         }
       ]
     },
@@ -289,15 +294,22 @@
           "path": "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_confusion_matrix.csv",
           "bytes": 9086,
           "sha256": "09294081e33afe277248113e3adf10f536b81724ad086d99a01e4c8aae219a9c"
+        },
+        {
+          "path": "outputs/predictions/transformer_freeze/berturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+          "bytes": 2588147,
+          "sha256": "c05a400de28e47f91685be28489154dc32607ca7aa2f65a6126c1914319d5928"
         }
       ]
     }
   },
   "handoff_bundle": {
-    "path": "outputs/handoff/transformer-freeze-2026-12-18.zip",
-    "bytes": 717140138,
-    "sha256": "17c982c55f5a6cbdc2425db03fa37d0c74fed8ec948a4acb4709df3db4672947",
-    "contents": "Selected checkpoints and tokenizers, run summaries and histories, validation predictions and shared-evaluator reports",
+    "path": "outputs/handoff/transformer-freeze-2026-12-18-v2.zip",
+    "bytes": 722283554,
+    "sha256": "bd59c28329d021f965f7a8996bba42a2f5eb8a4f5f88fccdfb63da8517f6f2ac",
+    "revision": 2,
+    "updated_on": "2026-12-19",
+    "contents": "Selected checkpoints and tokenizers, run summaries and histories, ID validation predictions with and without logits, and shared-evaluator reports",
     "distribution_status": "staged_locally_pending_agreed_team_store"
   }
 }
