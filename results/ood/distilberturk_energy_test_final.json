@@ -1,0 +1,41 @@
+{
+  "scope": {
+    "id": "full",
+    "n_expected_id": 2974,
+    "ood": "full"
+  },
+  "overall": {
+    "n_id": 2974,
+    "n_ood": 198,
+    "id_false_rejection_rate": 0.05447209145931405,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9455279085406859,
+    "ood_false_acceptance_rate": 0.4393939393939394,
+    "ood_correct_rejection_rate": 0.5606060606060606,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.8812233285917497,
+    "end_to_end_accuracy": 0.8332212508406187,
+    "auroc": 0.9011466378648625,
+    "aupr_ood": 0.3809804952927168
+  },
+  "near": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.35353535353535354,
+    "ood_correct_rejection_rate": 0.6464646464646465,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9340003939869441,
+    "aupr_ood": 0.31259013213712933
+  },
+  "far": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.5252525252525253,
+    "ood_correct_rejection_rate": 0.47474747474747475,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8682928817427809,
+    "aupr_ood": 0.18442994579872446
+  },
+  "name": "distilberturk_energy_test_final",
+  "split": "test",
+  "id_preds": "outputs/ood_final/distilberturk_energy_final/scored_distilberturk_id_test.csv",
+  "ood_preds": "outputs/ood_final/distilberturk_energy_final/scored_distilberturk_ood_test.csv"
+}

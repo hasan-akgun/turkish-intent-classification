@@ -1,0 +1,41 @@
+{
+  "scope": {
+    "id": "full",
+    "n_expected_id": 2974,
+    "ood": "full"
+  },
+  "overall": {
+    "n_id": 2974,
+    "n_ood": 198,
+    "id_false_rejection_rate": 0.04942837928715535,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9505716207128446,
+    "ood_false_acceptance_rate": 0.3434343434343434,
+    "ood_correct_rejection_rate": 0.6565656565656566,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.8935267067562788,
+    "end_to_end_accuracy": 0.8493611297915266,
+    "auroc": 0.9184328150367155,
+    "aupr_ood": 0.4770430662225834
+  },
+  "near": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.2727272727272727,
+    "ood_correct_rejection_rate": 0.7272727272727273,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9550481275430839,
+    "aupr_ood": 0.42238569831843653
+  },
+  "far": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.41414141414141414,
+    "ood_correct_rejection_rate": 0.5858585858585859,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8818175025303473,
+    "aupr_ood": 0.24035769596351383
+  },
+  "name": "berturk_energy_test_final",
+  "split": "test",
+  "id_preds": "outputs/ood_final/berturk_energy_final/scored_berturk_id_test.csv",
+  "ood_preds": "outputs/ood_final/berturk_energy_final/scored_berturk_ood_test.csv"
+}

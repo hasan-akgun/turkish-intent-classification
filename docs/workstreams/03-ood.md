@@ -8,7 +8,7 @@ Branch: feature/ood-detection. Read AGENTS.md and ../EXPERIMENT_PROTOCOL.md firs
 - [x] Complete the model-assisted first pass with human review, the AI-assisted blind second pass, and human adjudication of disagreements. Keep provenance and group paraphrases to prevent cross-split group leakage.
 - [x] Implement MSP rejection (confidence = max softmax, ood_score = 1-confidence). Select threshold on validation only according to an agreed acceptance target. Begin with synthetic scores or pilot predictions while models are pending.
 - [x] Calculate ID false rejection, OOD false acceptance, coverage, accepted accuracy, AUROC/AUPR (OOD positive) and near/far breakdown. Energy score and temperature scaling are additional targets, not required for initial MSP.
-- [~] Integrate arbitrary-text predictions from Members 1/2 and UNKNOWN decisions from Member 4. No AUROC for LLM without continuous scores; never count API failures as valid rejections. Freeze dataset/thresholds before test.
+- [x] Integrate arbitrary-text predictions from Members 1/2 and UNKNOWN decisions from Member 4. No AUROC for LLM without continuous scores; never count API failures as valid rejections. Freeze dataset/thresholds before test.
 
 ## Proposed files
 data/ood/validation.csv, data/ood/test.csv, src/ood/prepare_ood.py, src/ood/detect_ood.py, src/ood/evaluate_ood.py. Also provide annotation policy and review records. Keep separate from existing strict ID evaluator.
@@ -89,3 +89,6 @@ For the team freeze (issue #9), Member 3 proposes the following, recorded in `re
    check reports a mismatch although the content is identical.
 6. **Member 2.** Thanks for adding the ID validation logits; the v2 bundle works with `detect_ood.py` for both MSP and
    energy.
+
+## Final OOD test (2026-12-19)
+Run on `data/ood/test.csv` (99 near + 99 far) with the validation-selected thresholds (re-selection on validation reproduced `freeze_selection.json`). Results: `results/ood/<run>_<method>_test_final.json`; all five models plus the LLM in `results/final_test/final_comparison.md`. BERTurk with energy has the lowest OOD false acceptance (34.3%; near 27.3%, far 41.4%, AUROC 0.918); TF-IDF and DistilBERTurk are both at 43.9%.
