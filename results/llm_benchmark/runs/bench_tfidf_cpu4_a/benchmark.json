@@ -1,0 +1,38 @@
+{
+  "run_name": "bench_tfidf_cpu4_a",
+  "adapter": "src.benchmark.adapters:tfidf",
+  "split": "validation",
+  "device": "cpu",
+  "threads": 4,
+  "examples_timed": 500,
+  "timing_scope": "adapter.predict() wall time per call, includes tokenization/preprocessing; excludes load and warm-up",
+  "load_time_s": 1.156,
+  "warmup_time_s": 0.018,
+  "latency": [
+    {
+      "batch_size": 1,
+      "calls": 500,
+      "p50_ms": 0.5511000001661159,
+      "p95_ms": 0.6230700000514843,
+      "p99_ms": 0.68760100021791,
+      "throughput_examples_per_s": 1792.3671685830416
+    }
+  ],
+  "latency_inference_only": "unavailable (adapter has no prepare/run_prepared hook)",
+  "rss_after_load_mb": 378.8,
+  "rss_delta_load_mb": 105.3,
+  "rss_peak_mb": 381.9,
+  "vram": "unavailable (CPU run)",
+  "parameter_count": null,
+  "checkpoint_size_mb": 21.84,
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cores": 12,
+    "ram_total_gb": 14.88,
+    "gpu": null,
+    "torch": "2.16.0+cpu"
+  },
+  "precision": "fp32"
+}
