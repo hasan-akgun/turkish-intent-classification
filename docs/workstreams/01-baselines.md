@@ -17,7 +17,7 @@ Branch: feature/classical-neural-baselines. Read AGENTS.md and ../EXPERIMENT_PRO
 - [x] Upload the verified checkpoint archive to Google Drive (reported by Member 1).
 - [x] Reproduce all selected validation metrics and reports through the common prediction interface on CPU.
 - [x] Document shared errors, vocabulary coverage, duplicate sensitivity and confidence calibration on validation.
-- [ ] Confirm checkpoint access for Members 3 and 4 and integration with their OOD and benchmark code.
+- [x] Confirm checkpoint access for Members 3 and 4 and integration with their OOD and benchmark code. Reported in their workstream documentation on 2026-12-19 (`8c9e7e7` and `0b09def`).
 - [ ] Run final test only after team freeze.
 
 ## Files

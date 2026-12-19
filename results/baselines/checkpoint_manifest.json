@@ -6,6 +6,7 @@
   "label_mapping": {
     "path": "configs/label_to_id.json",
     "sha256": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d",
+    "sha256_lf": "bc6f4697a92726a4a914b850c4f4e3053759e671dc44fcfd637e434934cfb9b8",
     "classes": 60
   },
   "archive": {

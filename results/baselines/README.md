@@ -23,18 +23,23 @@ The [validation findings](validation_findings.md) explain the vocabulary, shared
 
 The [checkpoint manifest](checkpoint_manifest.json) lists the three selected runs, inference code revision, model file hashes, label mapping and validation prediction paths. The team freeze decision is pending.
 
-Member 1 prepared `baselines_seed42.zip` (19,337,219 bytes, 26 files) and reported uploading it to Google Drive. Recipient access and integration checks are pending. Git contains only compact reports and plots in this directory.
+Member 1 prepared `baselines_seed42.zip` (19,337,219 bytes, 26 files) and reported uploading it to Google Drive. On 2026-12-19, Member 3 reported verifying the archive and reproducing all 2,033 validation labels per model (commit `8c9e7e7` in the OOD branch). Member 4 reported loading all three baselines and running the common benchmark on the real checkpoints (commit `0b09def` in the benchmark branch). Git contains only compact reports and plots in this directory.
 
 1. Obtain the archive from Member 1. Before loading any model, run `Get-FileHash .\baselines_seed42.zip -Algorithm SHA256` in PowerShell and compare with `3af9171a0fc75cc62a0718624ccb5ce9b45f2bfeeb6b9ba47852449313d07dea`.
 2. Extract the trusted archive at a clean repository root. It provides the `outputs/` directory. Avoid overwriting existing runs. Keep each checkpoint with its accompanying `summary.json`.
 3. In the project environment, run the commands below from the repository root. Expect three passing tests with no skips. The validation check requires the three checkpoints and matching reference CSVs. It compares each predicted label and confidence with the saved values.
 
 ```bash
+python -m src.models.verify_baseline_manifest
 python -m unittest discover -s tests -p test_predict_baselines.py -v
 python -m src.models.predict_baselines --model textcnn --text "yarın sabah saat sekizde beni uyandır"
 ```
 
+The manifest retains the original Windows file checksum (`label_mapping.sha256`) as training provenance. The verification command uses `label_mapping.sha256_lf` to normalize CRLF line endings to LF before hashing. This accepts the identical mapping on Windows, Linux and macOS. Checkpoint and archive hashes still cover exact bytes.
+
 The archive includes evaluator inputs in `outputs/predictions/`, reports in `outputs/metrics/` and scored rows in `outputs/inference/`. Use `sample_id` to join records. Member 3 selects the threshold separately using validation data. Member 4 can use the [batch API](../../docs/workstreams/01-baselines.md#inference-for-members-3-and-4) to measure latency after loading each model.
+
+For the benchmark metadata, TF-IDF uses float64. Its classifier has 2,626,740 fitted coefficients and intercepts (the `classifier_parameters` field in [its summary](tfidf/summary.json)). The neural models use float32. Member 4's benchmark measurements remain the source of latency and memory figures.
 
 ## Final ID evaluation after team freeze
 
@@ -43,15 +48,9 @@ Once the team freezes its configurations, confirm the three checkpoint hashes an
 ```powershell
 $env:OMP_NUM_THREADS = '4'
 $env:OPENBLAS_NUM_THREADS = '4'
+python -m src.models.verify_baseline_manifest
+if ($LASTEXITCODE -ne 0) { throw "Manifest verification failed" }
 $manifest = Get-Content results/baselines/checkpoint_manifest.json -Raw | ConvertFrom-Json
-if ((Get-FileHash -Algorithm SHA256 -LiteralPath $manifest.label_mapping.path).Hash -ne $manifest.label_mapping.sha256) {
-    throw "Label mapping mismatch"
-}
-foreach ($model in $manifest.models) {
-    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $model.checkpoint).Hash -ne $model.sha256) {
-        throw "Checkpoint mismatch for $($model.model)"
-    }
-}
 $tag = 'baselines_final_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
 foreach ($model in $manifest.models) {
     $name = "$($tag)_$($model.model)"
