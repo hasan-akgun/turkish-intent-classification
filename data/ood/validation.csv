@@ -1,0 +1,197 @@
+sample_id,text,ood_type,source,group_id
+ood_val_001,bu gelir tablosundan karlılık oranlarını hesapla,far,llm_assisted,far_balance
+ood_val_002,nakit akış tablosunu yorumlayıp rapor yaz,far,llm_assisted,far_balance
+ood_val_003,şirketin bilançosunu analiz et,far,llm_assisted,far_balance
+ood_val_004,bu hata için detaylı bir bug raporu yaz,far,llm_assisted,far_bugreport
+ood_val_005,bu çökme loglarını inceleyip sebebini bul,far,llm_assisted,far_bugreport
+ood_val_006,kullanıcı şikayetlerinden hata kaydı oluştur,far,llm_assisted,far_bugreport
+ood_val_007,bu pgn dosyasındaki satranç maçımı analiz et,far,llm_assisted,far_chessanalysis
+ood_val_008,oynadığım oyunda nerede hata yaptığımı göster,far,llm_assisted,far_chessanalysis
+ood_val_009,emekli olan hocama teşekkür mektubu yaz,far,llm_assisted,far_condolence
+ood_val_010,geçmiş olsun kartı için içten bir not hazırla,far,llm_assisted,far_condolence
+ood_val_011,vefat eden iş arkadaşımın ailesi için taziye mesajı yaz,far,llm_assisted,far_condolence
+ood_val_012,cv'mdeki deneyimleri etkili cümlelerle yeniden yaz,far,llm_assisted,far_cv
+ood_val_013,özgeçmişimi ats sistemlerine uygun düzenle,far,llm_assisted,far_cv
+ood_val_014,özgeçmişimi daha profesyonel hale getir,far,llm_assisted,far_cv
+ood_val_015,bu kodda neden index hatası alıyorum bul,far,llm_assisted,far_debug
+ood_val_016,bu python kodundaki hatayı bul,far,manual_member3,far_debug
+ood_val_017,java programımdaki null pointer hatasını düzelt,far,llm_assisted,far_debug
+ood_val_018,almanca konuşma pratiği yapalım hatalarımı düzelt,far,llm_assisted,far_dialogue
+ood_val_019,bana ispanyolca gramer alıştırması ver,far,llm_assisted,far_dialogue
+ood_val_020,ingilizce pratik için benimle restoranda geçen bir rol yapma diyaloğu kur,far,llm_assisted,far_dialogue
+ood_val_021,bu proje için dockerfile oluştur,far,llm_assisted,far_docker
+ood_val_022,kubernetes deployment dosyası hazırla,far,llm_assisted,far_docker
+ood_val_023,uygulamam için docker compose dosyası yaz,far,llm_assisted,far_docker
+ood_val_024,düşeyara ile ürün fiyatlarını getiren formül oluştur,far,llm_assisted,far_excelformula
+ood_val_025,iki sütunu karşılaştıran excel formülü yaz,far,llm_assisted,far_excelformula
+ood_val_026,koşullu biçimlendirme için formül hazırla,far,llm_assisted,far_excelformula
+ood_val_027,bu ödevleri rubriğe göre puanla,far,llm_assisted,far_grading
+ood_val_028,sınav kağıtlarındaki cevapları değerlendir,far,llm_assisted,far_grading
+ood_val_029,öğrencilerin kompozisyonlarını notlandır,far,llm_assisted,far_grading
+ood_val_030,iş görüşmesi provası yapalım sen işveren ol,far,llm_assisted,far_interview
+ood_val_031,teknik mülakat için örnek algoritma soruları hazırla,far,llm_assisted,far_interview
+ood_val_032,yazılım mülakatı için bana sorular sor ve cevaplarımı değerlendir,far,llm_assisted,far_interview
+ood_val_033,bu ihtarnamenin hukuki geçerliliğini incele,far,llm_assisted,far_legal
+ood_val_034,iş sözleşmemdeki rekabet yasağı maddesini değerlendir,far,llm_assisted,far_legal
+ood_val_035,kira sözleşmemdeki maddeleri hukuki açıdan incele,far,manual_member3,far_legal
+ood_val_036,bu şiirdeki imgeleri yorumla,far,llm_assisted,far_litanalysis
+ood_val_037,suç ve ceza romanındaki karakterleri analiz et,far,llm_assisted,far_litanalysis
+ood_val_038,tutunamayanlar romanının anlatım tekniğini incele,far,llm_assisted,far_litanalysis
+ood_val_039,kafem için minimalist bir logo tasarla,far,llm_assisted,far_logo
+ood_val_040,markam için renk paleti ve logo öner,far,llm_assisted,far_logo
+ood_val_041,yazılım şirketim için modern bir logo çiz,far,llm_assisted,far_logo
+ood_val_042,bu limitin varlığını epsilon delta ile göster,far,llm_assisted,far_mathproof
+ood_val_043,bu teoremin ispatını adım adım yaz,far,llm_assisted,far_mathproof
+ood_val_044,tümevarım ile bu eşitliği kanıtla,far,llm_assisted,far_mathproof
+ood_val_045,bu ilaç prospektüsündeki yan etkileri benim durumuma göre değerlendir,far,llm_assisted,far_medical
+ood_val_046,emar raporumdaki bulguları açıkla,far,llm_assisted,far_medical
+ood_val_047,kan tahlili sonuçlarımı yorumla,far,llm_assisted,far_medical
+ood_val_048,bu sinir ağının mimarisini çiz ve açıkla,far,llm_assisted,far_mltrain
+ood_val_049,bu veri setiyle bir sınıflandırma modeli eğit,far,llm_assisted,far_mltrain
+ood_val_050,modelimin aşırı öğrenmesini azaltmak için hiperparametre öner,far,llm_assisted,far_mltrain
+ood_val_051,kira artışına itiraz için ikna edici bir mektup yaz,far,llm_assisted,far_negotiation
+ood_val_052,maaş pazarlığı için konuşma metni hazırla,far,llm_assisted,far_negotiation
+ood_val_053,tedarikçiyle fiyat görüşmesi için argümanlar listele,far,llm_assisted,far_negotiation
+ood_val_054,fantastik romanım için büyü sistemi kurgula,far,llm_assisted,far_novel
+ood_val_055,polisiye hikayem için beklenmedik bir son yaz,far,llm_assisted,far_novel
+ood_val_056,romanımın üçüncü bölümünü devam ettir,far,llm_assisted,far_novel
+ood_val_057,bu metni daha akıcı hale getir,far,llm_assisted,far_paraphrase
+ood_val_058,bu yazıyı intihal sayılmayacak şekilde baştan yaz,far,llm_assisted,far_paraphrase
+ood_val_059,şu paragrafı daha resmi bir dille yeniden yaz,far,llm_assisted,far_paraphrase
+ood_val_060,arkadaşımın tezine eleştirel geri bildirim ver,far,llm_assisted,far_peerreview
+ood_val_061,bu araştırmanın yöntem bölümündeki eksikleri bul,far,llm_assisted,far_peerreview
+ood_val_062,bu makale için hakem değerlendirmesi yaz,far,llm_assisted,far_peerreview
+ood_val_063,bu regex neden eşleşmiyor açıkla ve düzelt,far,llm_assisted,far_regex
+ood_val_064,e-posta adreslerini doğrulayan bir regex yaz,far,llm_assisted,far_regex
+ood_val_065,telefon numaralarını yakalayan düzenli ifade oluştur,far,llm_assisted,far_regex
+ood_val_066,evimi kiralamak için ilan metni yaz,far,llm_assisted,far_rentallisting
+ood_val_067,ikinci el bisikletim için ilan açıklaması yaz,far,llm_assisted,far_rentallisting
+ood_val_068,sahibinden için arabamın satış ilanını hazırla,far,llm_assisted,far_rentallisting
+ood_val_069,araştırma önerim için bütçe tablosu hazırla,far,llm_assisted,far_research
+ood_val_070,bu deney için hipotez ve yöntem bölümü yaz,far,llm_assisted,far_research
+ood_val_071,tübitak projesi için iş paketlerini planla,far,llm_assisted,far_research
+ood_val_072,bitirme projem için on slaytlık sunum taslağı hazırla,far,llm_assisted,far_slides
+ood_val_073,bu rapordan powerpoint sunumu oluştur,far,llm_assisted,far_slides
+ood_val_074,sunumum için her slayta konuşma notu yaz,far,llm_assisted,far_slides
+ood_val_075,düğün için sağdıç konuşması yaz,far,llm_assisted,far_speech
+ood_val_076,mezuniyet töreni için veda konuşması hazırla,far,llm_assisted,far_speech
+ood_val_077,şirket yıl sonu toplantısı için açılış konuşması yaz,far,llm_assisted,far_speech
+ood_val_078,bu tablodaki satışları bölgelere göre pivotla,far,llm_assisted,far_spreadsheet
+ood_val_079,excel'deki gider tablosundan pasta grafiği oluştur,far,llm_assisted,far_spreadsheet
+ood_val_080,satış tablosundaki aylık ortalamaları hesapla ve grafik çiz,far,manual_member3,far_spreadsheet
+ood_val_081,bu makaleyi üç cümlede özetle,far,manual_member3,far_summary
+ood_val_082,bu raporun yönetici özetini çıkar,far,llm_assisted,far_summary
+ood_val_083,yüklediğim pdf'i madde madde özetle,far,llm_assisted,far_summary
+ood_val_084,müşteri memnuniyeti anketi hazırla,far,llm_assisted,far_survey
+ood_val_085,tez araştırmam için likert ölçekli bir anket oluştur,far,llm_assisted,far_survey
+ood_val_086,çalışan bağlılığı için soru formu tasarla,far,llm_assisted,far_survey
+ood_val_087,rakip firmaların güçlü ve zayıf yönlerini tablo halinde çıkar,far,llm_assisted,far_swot
+ood_val_088,yeni ürünümüz için pazar analizi hazırla,far,llm_assisted,far_swot
+ood_val_089,şirketimiz için swot analizi yap,far,llm_assisted,far_swot
+ood_val_090,kira gelirim için beyanname taslağı hazırla,far,llm_assisted,far_tax
+ood_val_091,serbest meslek kazancım için vergi hesabını çıkar,far,llm_assisted,far_tax
+ood_val_092,vergi beyannamemi doldur,far,llm_assisted,far_tax
+ood_val_093,figma'da kullanılacak bir arayüz bileşen seti öner,far,llm_assisted,far_uidesign
+ood_val_094,mobil bankacılık uygulamasının giriş ekranını tasarla,far,llm_assisted,far_uidesign
+ood_val_095,yemek uygulaması için ekran tasarımı yap,far,llm_assisted,far_uidesign
+ood_val_096,bu videonun sesini kesip altyazı ekle,far,llm_assisted,far_videoedit
+ood_val_097,tatil videolarını birleştirip müzik ekle,far,llm_assisted,far_videoedit
+ood_val_098,videonun ilk on saniyesini kırp,far,llm_assisted,far_videoedit
+ood_val_099,telefonu uçak moduna al lütfen,near,llm_assisted,near_airplane
+ood_val_100,uçak modunu aç,near,manual_member3,near_airplane
+ood_val_101,uçuş moduna geç,near,llm_assisted,near_airplane
+ood_val_102,facebook uygulamasını cihazdan tamamen kaldır,near,llm_assisted,near_appuninstall
+ood_val_103,kullanmadığım oyun uygulamalarını sil,near,llm_assisted,near_appuninstall
+ood_val_104,tiktok'u telefonumdan kaldır,near,llm_assisted,near_appuninstall
+ood_val_105,bu ayki su faturasını hemen öde,near,llm_assisted,near_bill
+ood_val_106,doğalgaz faturamı kredi kartımla öde,near,llm_assisted,near_bill
+ood_val_107,elektrik faturamı şimdi öde,near,manual_member3,near_bill
+ood_val_108,beni arayan son numarayı kara listeye al,near,llm_assisted,near_block
+ood_val_109,bilinmeyen numaraları engelle,near,llm_assisted,near_block
+ood_val_110,bu numarayı engelle,near,llm_assisted,near_block
+ood_val_111,arabanın camlarını uzaktan kapat,near,llm_assisted,near_carcontrol
+ood_val_112,arabanın motorunu uzaktan çalıştır,near,llm_assisted,near_carcontrol
+ood_val_113,aracın kapılarını kilitle,near,llm_assisted,near_carcontrol
+ood_val_114,hafta sonu için araba kirala,near,llm_assisted,near_carrental
+ood_val_115,izmir havalimanından üç günlüğüne otomatik bir araç kirala,near,llm_assisted,near_carrental
+ood_val_116,kiralık araç rezervasyonumu uzat,near,llm_assisted,near_carrental
+ood_val_117,ahmet'in kartvizitini mehmet'e gönder,near,llm_assisted,near_contactshare
+ood_val_118,rehberimdeki bu kişiyi whatsapp'tan paylaş,near,llm_assisted,near_contactshare
+ood_val_119,kart limitimi düşür,near,llm_assisted,near_creditlimit
+ood_val_120,kartımın limitini on bin liraya çıkar,near,llm_assisted,near_creditlimit
+ood_val_121,kredi kartı limitimi artır,near,llm_assisted,near_creditlimit
+ood_val_122,bin liralık bitcoin al,near,llm_assisted,near_crypto
+ood_val_123,hesabıma dolar alıp yatır,near,llm_assisted,near_crypto
+ood_val_124,kripto cüzdanımdaki ethereum'u sat,near,llm_assisted,near_crypto
+ood_val_125,afad'a iki yüz lira bağışla,near,llm_assisted,near_donation
+ood_val_126,bir hayır kurumuna aylık bağış başlat,near,llm_assisted,near_donation
+ood_val_127,kızılay'a yüz lira bağış yap,near,llm_assisted,near_donation
+ood_val_128,bu kitabı kindle'a gönder,near,llm_assisted,near_ebook
+ood_val_129,e-kitabın yazı tipini değiştir,near,llm_assisted,near_ebook
+ood_val_130,okuduğum e-kitapta kaldığım sayfaya yer imi koy,near,llm_assisted,near_ebook
+ood_val_131,acil durum kartımı güncelle,near,llm_assisted,near_emergencycontact
+ood_val_132,acil durum kişisi olarak annemi ekle,near,llm_assisted,near_emergencycontact
+ood_val_133,sağlık kimliğime kan grubumu yaz,near,llm_assisted,near_emergencycontact
+ood_val_134,e-devlet üzerinden adresimi değiştir,near,llm_assisted,near_eticket
+ood_val_135,e-devletten öğrenci belgemi al,near,llm_assisted,near_eticket
+ood_val_136,nüfus kayıt örneğimi indir,near,llm_assisted,near_eticket
+ood_val_137,parmak izimi telefona kaydet,near,llm_assisted,near_faceid
+ood_val_138,yüz kimliğini sıfırla,near,llm_assisted,near_faceid
+ood_val_139,yüz tanıma ile kilit açmayı etkinleştir,near,llm_assisted,near_faceid
+ood_val_140,ekrandaki harfleri biraz küçült,near,llm_assisted,near_fontsize
+ood_val_141,telefondaki yazıları daha büyük yap,near,llm_assisted,near_fontsize
+ood_val_142,yazı boyutunu büyüt,near,llm_assisted,near_fontsize
+ood_val_143,otel odama ekstra havlu iste,near,llm_assisted,near_hotelguest
+ood_val_144,otelden geç çıkış talep et,near,llm_assisted,near_hotelguest
+ood_val_145,kasko poliçemi uzat,near,llm_assisted,near_insurance
+ood_val_146,konut sigortası için teklif al,near,llm_assisted,near_insurance
+ood_val_147,trafik sigortamı yenile,near,llm_assisted,near_insurance
+ood_val_148,kayıp telefonumu uzaktan sil,near,llm_assisted,near_lostphone
+ood_val_149,tabletimi uzaktan kilitle,near,llm_assisted,near_lostphone
+ood_val_150,cihazın işletim sistemini en son sürüme güncelle,near,llm_assisted,near_osupdate
+ood_val_151,sistem güncellemesini başlat,near,llm_assisted,near_osupdate
+ood_val_152,telefonun yazılım güncellemesini yükle,near,llm_assisted,near_osupdate
+ood_val_153,banka uygulamasının parolasını yenile,near,llm_assisted,near_password
+ood_val_154,e-devlet şifremi değiştir,near,llm_assisted,near_password
+ood_val_155,instagram şifremi sıfırla,near,llm_assisted,near_password
+ood_val_156,cihazın sistem dilini ingilizceye ayarla,near,llm_assisted,near_phonelang
+ood_val_157,menü dilini fransızca olarak değiştir,near,llm_assisted,near_phonelang
+ood_val_158,telefonun dilini almanca yap,near,llm_assisted,near_phonelang
+ood_val_159,kamerayı açıp fotoğraf çek,near,llm_assisted,near_photo
+ood_val_160,ön kamerayla bir fotoğraf çek,near,llm_assisted,near_photo
+ood_val_161,şimdi bir selfie çek,near,llm_assisted,near_photo
+ood_val_162,biniş kartımı yazıcıya gönder,near,llm_assisted,near_print
+ood_val_163,bu belgeyi yazıcıdan çıkar,near,llm_assisted,near_print
+ood_val_164,son indirdiğim pdf'i iki kopya yazdır,near,llm_assisted,near_print
+ood_val_165,aldığım montu iade etmek için talep oluştur,near,llm_assisted,near_return
+ood_val_166,dünkü siparişimdeki bozuk ürün için iade başlat,near,llm_assisted,near_return
+ood_val_167,kargoya verdiğim iadeyi takip et,near,llm_assisted,near_return
+ood_val_168,bildirim sesini kuş cıvıltısı yap,near,llm_assisted,near_ringtone
+ood_val_169,bu şarkıyı zil sesim yap,near,llm_assisted,near_ringtone
+ood_val_170,evdeki modemde misafir ağı aç,near,llm_assisted,near_routerreset
+ood_val_171,modemi yeniden başlat,near,llm_assisted,near_routerreset
+ood_val_172,modemin şifresini değiştir,near,llm_assisted,near_routerreset
+ood_val_173,bu dönemki derslerime kaydol,near,llm_assisted,near_schoolportal
+ood_val_174,notlarımı obs'den çek,near,llm_assisted,near_schoolportal
+ood_val_175,öğrenci sisteminden ders kaydımı yap,near,llm_assisted,near_schoolportal
+ood_val_176,ekran kaydını başlat,near,llm_assisted,near_screenshot
+ood_val_177,ekranın görüntüsünü al,near,llm_assisted,near_screenshot
+ood_val_178,şu anki ekranı kaydet ve galeriye at,near,llm_assisted,near_screenshot
+ood_val_179,gereksiz dosyaları silip depolamayı boşalt,near,llm_assisted,near_storage
+ood_val_180,telefonda yer açmak için önbelleği temizle,near,llm_assisted,near_storage
+ood_val_181,telefonumdaki kopya fotoğrafları temizle,near,llm_assisted,near_storage
+ood_val_182,evdeki ısıtmayı bir derece düşür,near,llm_assisted,near_thermostat
+ood_val_183,kombiyi yirmi iki dereceye ayarla,near,llm_assisted,near_thermostat
+ood_val_184,termostatı gece için on sekiz dereceye çek,near,llm_assisted,near_thermostat
+ood_val_185,telefonda gizli dns ayarını aç,near,llm_assisted,near_vpn
+ood_val_186,vpn bağlantısını kes,near,llm_assisted,near_vpn
+ood_val_187,vpn'i aç,near,llm_assisted,near_vpn
+ood_val_188,ana ekran duvar kağıdına kızımın fotoğrafını koy,near,llm_assisted,near_wallpaper
+ood_val_189,duvar kağıdımı değiştir,near,llm_assisted,near_wallpaper
+ood_val_190,kilit ekranı arka planını deniz fotoğrafı yap,near,llm_assisted,near_wallpaper
+ood_val_191,akıllı saatte adım hedefimi on bine çıkar,near,llm_assisted,near_watchface
+ood_val_192,saatimin kadranını değiştir,near,llm_assisted,near_watchface
+ood_val_193,saatteki bildirimleri kapat,near,llm_assisted,near_watchface
+ood_val_194,aile için yeni bir whatsapp grubu oluştur,near,llm_assisted,near_whatsappgroup
+ood_val_195,iş grubundan çık,near,llm_assisted,near_whatsappgroup
+ood_val_196,sınıf grubuna ali'yi ekle,near,llm_assisted,near_whatsappgroup

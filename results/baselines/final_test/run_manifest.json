@@ -1,0 +1,183 @@
+{
+  "run": "baselines_final_20261219T165806Z",
+  "split": "test",
+  "status": "completed",
+  "git_head": "f22fe6dc363e2bb11fc8e39b221fd587ca46ec24",
+  "team_freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
+  "authorization": "User (Member 1) confirmed team lead authorization in chat on 2026-12-19; recorded main manifest still marks final_test_authorized false.",
+  "dataset_sha256": "4fd535709af88efa04450c1073fa92ba52059eb84c7ae31c05af4860d4216c26",
+  "label_mapping_sha256": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d",
+  "samples": 2974,
+  "device": "cpu",
+  "batch_size": 64,
+  "omp_threads": 4,
+  "openblas_threads": 4,
+  "hardware": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpus": 12
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "torch": "2.7.1+cu118",
+    "threadpoolctl": "3.7.0"
+  },
+  "python": "3.13.17",
+  "models": [
+    {
+      "model": "tfidf",
+      "selected_run": "tfidf_charwb35_c5_seed42",
+      "checkpoint": "outputs/tfidf/tfidf_charwb35_c5_seed42/model.joblib",
+      "checkpoint_sha256": "fb62a4b8848839ae3214aaf0c62afc43ff54f6297032fced291bb7f7b5825085",
+      "predictions": "outputs/predictions/baselines_final_20261219T165806Z_tfidf_test.csv",
+      "prediction_sha256": "08226bf7ee1cf25ab92d48952b0e799d4f4d98c8671b4bc57a3486be7b7a3242",
+      "metrics_dir": "outputs/metrics/baselines_final_20261219T165806Z_tfidf",
+      "metrics": {
+        "samples": 2974,
+        "present_classes": 59,
+        "accuracy": 0.8261600537995964,
+        "macro_f1_present": 0.8022918856526612,
+        "macro_f1_60": 0.7889203542251166
+      },
+      "correct": 2457,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "-m",
+          "src.models.predict_baselines",
+          "--model",
+          "tfidf",
+          "--checkpoint",
+          "outputs/tfidf/tfidf_charwb35_c5_seed42/model.joblib",
+          "--input",
+          "data/processed/test.csv",
+          "--output",
+          "outputs/predictions/baselines_final_20261219T165806Z_tfidf_test.csv",
+          "--device",
+          "cpu",
+          "--batch-size",
+          "64"
+        ],
+        [
+          "python",
+          "-B",
+          "-m",
+          "src.evaluation.evaluate",
+          "--split",
+          "test",
+          "--predictions",
+          "outputs/predictions/baselines_final_20261219T165806Z_tfidf_test.csv",
+          "--model-name",
+          "baselines_final_20261219T165806Z_tfidf"
+        ]
+      ]
+    },
+    {
+      "model": "bilstm",
+      "selected_run": "bilstm_lr002_seed42",
+      "checkpoint": "outputs/neural/bilstm_lr002_seed42/best.pt",
+      "checkpoint_sha256": "a8741944d17585ab90d97b79a750a3ea183010c685fa68158e1e89b3eeeb6213",
+      "predictions": "outputs/predictions/baselines_final_20261219T165806Z_bilstm_test.csv",
+      "prediction_sha256": "97e108222e56b5aeae1ee4495b7100c7c97bad279a28b37bfb691e7b15e7f068",
+      "metrics_dir": "outputs/metrics/baselines_final_20261219T165806Z_bilstm",
+      "metrics": {
+        "samples": 2974,
+        "present_classes": 59,
+        "accuracy": 0.7511768661735037,
+        "macro_f1_present": 0.7239922648901507,
+        "macro_f1_60": 0.7119257271419813
+      },
+      "correct": 2234,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "-m",
+          "src.models.predict_baselines",
+          "--model",
+          "bilstm",
+          "--checkpoint",
+          "outputs/neural/bilstm_lr002_seed42/best.pt",
+          "--input",
+          "data/processed/test.csv",
+          "--output",
+          "outputs/predictions/baselines_final_20261219T165806Z_bilstm_test.csv",
+          "--device",
+          "cpu",
+          "--batch-size",
+          "64"
+        ],
+        [
+          "python",
+          "-B",
+          "-m",
+          "src.evaluation.evaluate",
+          "--split",
+          "test",
+          "--predictions",
+          "outputs/predictions/baselines_final_20261219T165806Z_bilstm_test.csv",
+          "--model-name",
+          "baselines_final_20261219T165806Z_bilstm"
+        ]
+      ]
+    },
+    {
+      "model": "textcnn",
+      "selected_run": "textcnn_lr002_seed42",
+      "checkpoint": "outputs/neural/textcnn_lr002_seed42/best.pt",
+      "checkpoint_sha256": "d0e17d84d91ec3b68aee9fcf2194541f1320fe3a5d4656f9ffcb0094e5cffe02",
+      "predictions": "outputs/predictions/baselines_final_20261219T165806Z_textcnn_test.csv",
+      "prediction_sha256": "3c7811a6f68f599053001cbaf2c5ac60c3d0d899c1297fbc43303baa8585e89b",
+      "metrics_dir": "outputs/metrics/baselines_final_20261219T165806Z_textcnn",
+      "metrics": {
+        "samples": 2974,
+        "present_classes": 59,
+        "accuracy": 0.7545393409549428,
+        "macro_f1_present": 0.7296929840424711,
+        "macro_f1_60": 0.7175314343084299
+      },
+      "correct": 2244,
+      "commands": [
+        [
+          "python",
+          "-B",
+          "-m",
+          "src.models.predict_baselines",
+          "--model",
+          "textcnn",
+          "--checkpoint",
+          "outputs/neural/textcnn_lr002_seed42/best.pt",
+          "--input",
+          "data/processed/test.csv",
+          "--output",
+          "outputs/predictions/baselines_final_20261219T165806Z_textcnn_test.csv",
+          "--device",
+          "cpu",
+          "--batch-size",
+          "64"
+        ],
+        [
+          "python",
+          "-B",
+          "-m",
+          "src.evaluation.evaluate",
+          "--split",
+          "test",
+          "--predictions",
+          "outputs/predictions/baselines_final_20261219T165806Z_textcnn_test.csv",
+          "--model-name",
+          "baselines_final_20261219T165806Z_textcnn"
+        ]
+      ]
+    }
+  ],
+  "absent_test_classes": [
+    "cooking_query"
+  ],
+  "evaluation_scope": "Closed-set ID classification over the full official test split; raw top-1 labels.",
+  "local_execution_log_directory": "outputs/handoff/baselines_final_20261219T165806Z"
+}

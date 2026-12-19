@@ -1,0 +1,36 @@
+{
+  "overall": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.8316326530612245,
+    "ood_correct_rejection_rate": 0.1683673469387755,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.7939958592132506,
+    "end_to_end_accuracy": 0.7545499262174127,
+    "auroc": 0.8032401598120802,
+    "aupr_ood": 0.21259448831657834
+  },
+  "near": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.7244897959183674,
+    "ood_correct_rejection_rate": 0.2755102040816326,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8281944848770793,
+    "aupr_ood": 0.1562172934959431
+  },
+  "far": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.9387755102040817,
+    "ood_correct_rejection_rate": 0.061224489795918366,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.7782858347470812,
+    "aupr_ood": 0.096731828703734
+  },
+  "name": "bilstm_lr002_seed42_msp_validation",
+  "split": "validation",
+  "id_preds": "outputs/ood/bilstm_lr002_seed42_msp/scored_id_validation.csv",
+  "ood_preds": "outputs/ood/bilstm_lr002_seed42_msp/scored_ood_validation.csv"
+}

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "model": "textcnn",
+    "run_name": "textcnn_lr002_seed42",
+    "epochs": 12,
+    "batch_size": 64,
+    "learning_rate": 0.002,
+    "dropout": 0.3,
+    "max_length": 40,
+    "min_freq": 2,
+    "patience": 3,
+    "seed": 42,
+    "threads": 4,
+    "device": "cuda",
+    "test_only": false
+  },
+  "command": "python -m src.models.train_neural --model textcnn --device cuda --run-name textcnn_lr002_seed42 --learning-rate 0.002",
+  "git_head": "5b889a834256973d7629d25ac12340bc368e4d87",
+  "trainer_sha256": "bd128f29311b2892c0d556cc5a177d6c9d407521b9e186d88ea1d8883b4c3181",
+  "dataset": "MASSIVE tr-TR",
+  "input_sha256": {
+    "train.csv": "58c495c32e05c71edfcba59c5e043f4f974a8abf01ec785b0bb06854ad560ca3",
+    "validation.csv": "972662afc6567472d45519c730daf8b821f9a4e583ee21084158c274aa6ec740",
+    "label_to_id.json": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d"
+  },
+  "train_samples": 11514,
+  "truncated_samples": {
+    "train": 0,
+    "validation": 0
+  },
+  "parameters": 329340,
+  "vocabulary_size": 4002,
+  "best_epoch": 12,
+  "best_validation_macro_f1_60": 0.7198771266138149,
+  "validation": {
+    "samples": 2033,
+    "present_classes": 59,
+    "accuracy": 0.7535661583866208,
+    "macro_f1_present": 0.7320784338445575,
+    "macro_f1_60": 0.7198771266138149
+  },
+  "training_seconds": 14.701584299999922,
+  "checkpoint": "outputs/neural/textcnn_lr002_seed42/best.pt",
+  "checkpoint_bytes": 1403932,
+  "checkpoint_sha256": "d0e17d84d91ec3b68aee9fcf2194541f1320fe3a5d4656f9ffcb0094e5cffe02",
+  "precision": "torch.float32",
+  "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "gpu": "GeForce GTX 1650",
+  "cuda_version": "11.8",
+  "python": "3.13.17",
+  "torch_version": "2.7.1+cu118",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  }
+}

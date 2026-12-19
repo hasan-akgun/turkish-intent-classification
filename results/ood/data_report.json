@@ -1,0 +1,31 @@
+{
+  "pool_size": 457,
+  "review_status": {
+    "agreed_second_pass": 442,
+    "adjudicated": 15
+  },
+  "pending_review": 0,
+  "exact_duplicates_dropped": 0,
+  "duplicates_across_groups": [],
+  "id_overlap_dropped": [],
+  "group_leakage": [],
+  "near_duplicates_across_splits": [],
+  "split_counts": {
+    "validation": {
+      "far": 98,
+      "near": 98
+    },
+    "test": {
+      "far": 99,
+      "near": 99
+    }
+  },
+  "reserve": 54,
+  "excluded": 9,
+  "warnings": [
+    "validation/far: 98 < target 100",
+    "validation/near: 98 < target 100",
+    "test/far: 99 < target 100",
+    "test/near: 99 < target 100"
+  ]
+}

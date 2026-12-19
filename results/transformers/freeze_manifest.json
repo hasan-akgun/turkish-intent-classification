@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "prepared_on": "2026-12-18",
+  "scope": "Combined team freeze and Transformer checkpoint provenance",
+  "team_freeze_status": "confirmed",
+  "test_split_used": true,
+  "final_test_authorized": false,
+  "final_test_hold_reason": "Member 2 completed the explicitly authorized closed-set test runs. Any additional final test execution requires explicit authorization.",
+  "selection": {
+    "split": "validation",
+    "primary_metric": "macro_f1_60",
+    "rule": "For each encoder, select the highest shared-evaluator validation Macro-F1 among the best checkpoints for seeds 42, 43 and 44 at the validation-selected configuration.",
+    "seed_42_used_for_hyperparameter_selection": true
+  },
+  "dataset": {
+    "name": "Amazon MASSIVE",
+    "locale": "tr-TR",
+    "label_count": 60,
+    "train": {
+      "path": "data/processed/train.csv",
+      "bytes": 752993,
+      "sha256": "58c495c32e05c71edfcba59c5e043f4f974a8abf01ec785b0bb06854ad560ca3",
+      "samples": 11514
+    },
+    "validation": {
+      "path": "data/processed/validation.csv",
+      "bytes": 141974,
+      "sha256": "972662afc6567472d45519c730daf8b821f9a4e583ee21084158c274aa6ec740",
+      "samples": 2033
+    },
+    "label_mapping": {
+      "path": "configs/label_to_id.json",
+      "bytes": 1479,
+      "sha256": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d"
+    }
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 3e-05,
+    "batch_size": 16,
+    "epochs": 3,
+    "gradient_clip_norm": 1.0,
+    "torch_threads": 4,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "precision": "float32",
+    "python": "3.13.1",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.24.1"
+  },
+  "inference": {
+    "source_commit": "1b8604f",
+    "module": "src.models.predict_transformer",
+    "required_run_files": [
+      "best/",
+      "summary.json"
+    ],
+    "confidence": "maximum softmax probability",
+    "ood_score": "1 - confidence, higher is more OOD-like",
+    "optional_logit_order": "ascending numeric label ID"
+  },
+  "ood_annotation_review": {
+    "status": "approved",
+    "approved_on": "2026-12-19",
+    "decision_url": "https://github.com/hasan-akgun/turkish-intent-classification/issues/5#issuecomment-7873177019",
+    "method": "Model-assisted annotation with human review and adjudication",
+    "ood_split_commit": "e22513d7acecd8c04628f417d153202278fe9dac",
+    "candidate_count": 457,
+    "second_pass_agreements": 442,
+    "human_adjudications": 15
+  },
+  "team_freeze": {
+    "approved_on": "2026-12-19",
+    "approval_issue": "https://github.com/hasan-akgun/turkish-intent-classification/issues/9",
+    "sign_offs": {
+      "member_1": "https://github.com/hasan-akgun/turkish-intent-classification/issues/9#issuecomment-7873390660",
+      "member_2": "https://github.com/hasan-akgun/turkish-intent-classification/issues/9",
+      "member_3": "https://github.com/hasan-akgun/turkish-intent-classification/issues/9#issuecomment-7873518135",
+      "member_4": "https://github.com/hasan-akgun/turkish-intent-classification/issues/9#issuecomment-7873408607",
+      "v2_id_only_validation": "https://github.com/hasan-akgun/turkish-intent-classification/issues/9#issuecomment-7873524207"
+    },
+    "baseline_checkpoints": {
+      "manifest": "https://github.com/hasan-akgun/turkish-intent-classification/blob/f22fe6dc363e2bb11fc8e39b221fd587ca46ec24/results/baselines/checkpoint_manifest.json",
+      "models": [
+        {
+          "model": "tfidf",
+          "run_name": "tfidf_charwb35_c5_seed42",
+          "seed": 42,
+          "checkpoint": "outputs/tfidf/tfidf_charwb35_c5_seed42/model.joblib",
+          "sha256": "fb62a4b8848839ae3214aaf0c62afc43ff54f6297032fced291bb7f7b5825085"
+        },
+        {
+          "model": "bilstm",
+          "run_name": "bilstm_lr002_seed42",
+          "seed": 42,
+          "checkpoint": "outputs/neural/bilstm_lr002_seed42/best.pt",
+          "sha256": "a8741944d17585ab90d97b79a750a3ea183010c685fa68158e1e89b3eeeb6213",
+          "epoch": 11
+        },
+        {
+          "model": "textcnn",
+          "run_name": "textcnn_lr002_seed42",
+          "seed": 42,
+          "checkpoint": "outputs/neural/textcnn_lr002_seed42/best.pt",
+          "sha256": "d0e17d84d91ec3b68aee9fcf2194541f1320fe3a5d4656f9ffcb0094e5cffe02",
+          "epoch": 12
+        }
+      ],
+      "bundle": {
+        "filename": "baselines_seed42.zip",
+        "sha256": "3af9171a0fc75cc62a0718624ccb5ce9b45f2bfeeb6b9ba47852449313d07dea",
+        "bytes": 19337219,
+        "files": 26
+      }
+    },
+    "transformer_checkpoints": {
+      "distilberturk": {
+        "seed": 42,
+        "run_name": "distilberturk_sweep_lr3e5_bs16_seed42",
+        "epoch": 3,
+        "macro_f1_60": 0.7792011101966007
+      },
+      "berturk": {
+        "seed": 42,
+        "run_name": "berturk_sweep_lr3e5_bs16_seed42",
+        "epoch": 3,
+        "macro_f1_60": 0.8248233600039644
+      }
+    },
+    "ood": {
+      "selection_manifest": "https://github.com/hasan-akgun/turkish-intent-classification/blob/7e7c67198c574c86c619ddaf1fad60027d5cedc9/results/ood/freeze_selection.json",
+      "splits": {
+        "annotation_review": "approved 2026-12-19 (issue #5): model-assisted annotation with human review and adjudication",
+        "built_at_commit": "e22513d7acecd8c04628f417d153202278fe9dac",
+        "validation": {
+          "path": "data/ood/validation.csv",
+          "rows": 196,
+          "near": 98,
+          "far": 98,
+          "sha256": "a15170253e3e589d604b3e31e0a69c62dbfb201bf3d3f3d0c73e6a5c7b018f16"
+        },
+        "test": {
+          "path": "data/ood/test.csv",
+          "rows": 198,
+          "near": 99,
+          "far": 99,
+          "sha256": "b4d5f2e87caec1ea25f392a070d98953fef3edcc7d1bbe815d904eaa724d93c7"
+        },
+        "report": "results/ood/data_report.json"
+      },
+      "id_accept_target": 0.95,
+      "selection_rule": "Thresholds are selected on validation only (2,033 ID rows from data/processed/validation.csv and 196 rows from data/ood/validation.csv) so that 95% of ID validation is accepted. For each checkpoint, the selected score is the one with the lowest validation OOD false acceptance at that target; energy needs logits and is only available for the Transformer checkpoints. The same choice also has the higher validation AUROC for both Transformers.",
+      "decision_rule": "accept a prediction if ood_score <= ood_score_threshold, otherwise answer UNKNOWN; for MSP ood_score = 1 - confidence, for energy ood_score = -T * logsumexp(logits / T) with T = 1",
+      "checkpoints": {
+        "tfidf": {
+          "run_name": "tfidf_charwb35_c5_seed42",
+          "method": "msp",
+          "ood_score_threshold": 0.8052522253488692,
+          "confidence_threshold": 0.1947477746511308
+        },
+        "textcnn": {
+          "run_name": "textcnn_lr002_seed42",
+          "method": "msp",
+          "ood_score_threshold": 0.6591871976852417,
+          "confidence_threshold": 0.3408128023147583
+        },
+        "bilstm": {
+          "run_name": "bilstm_lr002_seed42",
+          "method": "msp",
+          "ood_score_threshold": 0.6632948517799377,
+          "confidence_threshold": 0.33670514822006226
+        },
+        "distilberturk": {
+          "run_name": "distilberturk_sweep_lr3e5_bs16_seed42",
+          "method": "energy",
+          "ood_score_threshold": -3.730962866506223,
+          "confidence_threshold": null,
+          "temperature": 1
+        },
+        "berturk": {
+          "run_name": "berturk_sweep_lr3e5_bs16_seed42",
+          "method": "energy",
+          "ood_score_threshold": -6.181956673638024,
+          "confidence_threshold": null,
+          "temperature": 1
+        }
+      }
+    },
+    "llm": {
+      "source_commit": "730e7824d144ef5790370576cca452bac2c109c2",
+      "primary_model": "gpt-6.3-astra",
+      "model_id_source": "Codex CLI configuration; not independently verified",
+      "runner": "Codex CLI 0.166.0, manual-chat workflow",
+      "reasoning_effort": "xhigh",
+      "secondary_reference": {
+        "model": "claude-sonnet-5-5 subagent",
+        "scope": "300-row validation reference"
+      },
+      "prompt": {
+        "version": "v2-batch",
+        "mode": "zero-shot",
+        "id_only_allow_unknown": false,
+        "ood_allow_unknown": true,
+        "source": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/src/llm/prompts.py"
+      },
+      "validation": {
+        "v2_id_only_summary": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/results/llm_benchmark/runs/llm_codex_val300_v2_zeroshot/validation_summary.json",
+        "v2_unknown_decisions": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/results/llm_benchmark/ood_llm_v2_unknown_validation.json",
+        "scope_note": "The v2 ID-only check used the same 300 validation IDs as v1; the published full-validation ID-only result used v1. Prompt v2 was evaluated on the full ID validation split in UNKNOWN-enabled mode."
+      },
+      "invalid_response_policy": "Retain invalid and error rows and count them as incorrect for ID accuracy and Macro-F1 over the 60 intents. Report coverage and failures. Count a valid UNKNOWN as an ID rejection or an OOD rejection, as applicable. Keep invalid responses and errors separate from valid UNKNOWN. No manual correction."
+    },
+    "benchmark": {
+      "methodology": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/docs/workstreams/04-llm-benchmark.md",
+      "validation_examples": 500,
+      "seed": 42,
+      "precision": "fp32",
+      "warmup": {
+        "calls": 1,
+        "examples": 20
+      },
+      "cpu": {
+        "threads": 4,
+        "batch_size": 1
+      },
+      "gpu": {
+        "batch_sizes": [
+          1,
+          8,
+          16,
+          32
+        ],
+        "tfidf_supported": false
+      },
+      "timing_scope": "adapter.predict() including preprocessing; load and warm-up reported separately",
+      "run_conditions": "Use the approved existing results with their documented Balanced power plan, approximately 20% background CPU load, and different CPU/GPU PyTorch builds. LLM chat latency, tokens and cost are unavailable."
+    }
+  },
+  "member_2_final_test": {
+    "status": "completed",
+    "completed_on": "2026-12-19",
+    "scope": "Member 2 closed-set ID test runs only",
+    "results_path": "results/transformers/final_test_results.json",
+    "freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
+    "run_names": {
+      "distilberturk": "distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
+      "berturk": "berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533"
+    }
+  },
+  "models": {
+    "distilberturk": {
+      "selected": {
+        "seed": 42,
+        "run_name": "distilberturk_sweep_lr3e5_bs16_seed42",
+        "epoch": 3,
+        "macro_f1_60": 0.7792011101966007
+      },
+      "candidate_checkpoints": [
+        {
+          "seed": 42,
+          "run_name": "distilberturk_sweep_lr3e5_bs16_seed42",
+          "epoch": 3,
+          "macro_f1_60": 0.7792011101966007
+        },
+        {
+          "seed": 43,
+          "run_name": "distilberturk_repeat_lr3e5_bs16_seed43",
+          "epoch": 3,
+          "macro_f1_60": 0.7617760418868169
+        },
+        {
+          "seed": 44,
+          "run_name": "distilberturk_repeat_lr3e5_bs16_seed44",
+          "epoch": 3,
+          "macro_f1_60": 0.773405345728732
+        }
+      ],
+      "three_seed_mean_macro_f1_60": 0.7714608326040499,
+      "three_seed_sample_sd_macro_f1_60": 0.008873787233712741,
+      "pretrained_model": "dbmdz/distilbert-base-turkish-cased",
+      "model_and_tokenizer_revision": "8ecd4d034c2612d4c5940795b4f2552a9f3543d6",
+      "trainer_commit": "1703db41c05ceb70b85687e4c09bcab6873614a0",
+      "training_command": ".\\.venv\\Scripts\\python.exe -m src.models.train_transformer --model distilberturk --run-name distilberturk_sweep_lr3e5_bs16_seed42 --device cuda --epochs 3 --batch-size 16 --learning-rate 3e-5 --seed 42 --threads 4",
+      "parameters": 68134716,
+      "training_epoch_loop_seconds": 143.31408840045333,
+      "training_command_wall_seconds": 154.5623476,
+      "training_peak_cuda_allocated_bytes": 1388402688,
+      "max_length": 20,
+      "train_truncation_rate": 0.00868507903421921,
+      "run_dir": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42",
+      "checkpoint_total_bytes": 273310619,
+      "checkpoint_files": [
+        {
+          "path": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42/best/config.json",
+          "bytes": 4048,
+          "sha256": "f71826d840dd1b9d1d264b4997642f6f3cb7a3da614e94511db1f8bf678268b0"
+        },
+        {
+          "path": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42/best/model.safetensors",
+          "bytes": 272551408,
+          "sha256": "c1d904bcd1838668f94e78d6839a21cad08afbd70797d829353fb8e8742968ac"
+        },
+        {
+          "path": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42/best/tokenizer.json",
+          "bytes": 754778,
+          "sha256": "4d6350f23692c21fd0e0e1778071a78c3336ebdaa36cdb60f2325d2b83d3daea"
+        },
+        {
+          "path": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42/best/tokenizer_config.json",
+          "bytes": 385,
+          "sha256": "be12b1d8cf7d14c712d90fc1b1d0bb49e18ff795918d34686ba4943962dd77bb"
+        }
+      ],
+      "validation_metrics": {
+        "samples": 2033,
+        "present_classes": 59,
+        "accuracy": 0.8475159862272503,
+        "macro_f1_present": 0.7924079086745092,
+        "macro_f1_60": 0.7792011101966007
+      },
+      "reload_verification": {
+        "device": "cuda",
+        "validation_labels_matching_original": 2033,
+        "max_absolute_confidence_delta": 0.0,
+        "cpu_batch_1_unlabeled_smoke_samples": 3
+      },
+      "validation_and_run_files": [
+        {
+          "path": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42/summary.json",
+          "bytes": 767,
+          "sha256": "6f8364f697a0a98118abf7b0bba22218654ca4dde85a6350f4ff584ab0d7c53e"
+        },
+        {
+          "path": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42/history.csv",
+          "bytes": 461,
+          "sha256": "823e5c2dc2213abb4d18f322a10e246bb7c13caa7ebd0c91bb5ee726cd651407"
+        },
+        {
+          "path": "outputs/predictions/transformer_freeze/distilberturk_sweep_lr3e5_bs16_seed42_validation.csv",
+          "bytes": 185677,
+          "sha256": "52503ac9d602bcf095db4e59b2ae26e1eeed7d540a3d15fae7da7f4c6abaca8b"
+        },
+        {
+          "path": "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_metrics.json",
+          "bytes": 165,
+          "sha256": "0ea1f764feda76e8643e72a2eeb4512c9ffe0d41a39238fa4d02d0dfb5f17023"
+        },
+        {
+          "path": "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_class_report.csv",
+          "bytes": 3951,
+          "sha256": "909735aea4b72529cfb8de94f996bd6f9ce3c3d6053c6ae4e578ab4b61d4abac"
+        },
+        {
+          "path": "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_confusion_matrix.csv",
+          "bytes": 9086,
+          "sha256": "b0815ed56c38adafd65dda4078e247196bbefbda831b9e27a8322ed4dc3b333a"
+        },
+        {
+          "path": "outputs/predictions/transformer_freeze/distilberturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+          "bytes": 2554737,
+          "sha256": "e34ff55015ab61d6e466ca126cf09e9288013ceb7c28926f1198e0bd1c6093ba"
+        }
+      ]
+    },
+    "berturk": {
+      "selected": {
+        "seed": 42,
+        "run_name": "berturk_sweep_lr3e5_bs16_seed42",
+        "epoch": 3,
+        "macro_f1_60": 0.8248233600039644
+      },
+      "candidate_checkpoints": [
+        {
+          "seed": 42,
+          "run_name": "berturk_sweep_lr3e5_bs16_seed42",
+          "epoch": 3,
+          "macro_f1_60": 0.8248233600039644
+        },
+        {
+          "seed": 43,
+          "run_name": "berturk_repeat_lr3e5_bs16_seed43",
+          "epoch": 3,
+          "macro_f1_60": 0.8209025194646837
+        },
+        {
+          "seed": 44,
+          "run_name": "berturk_repeat_lr3e5_bs16_seed44",
+          "epoch": 3,
+          "macro_f1_60": 0.8182496149257208
+        }
+      ],
+      "three_seed_mean_macro_f1_60": 0.821325164798123,
+      "three_seed_sample_sd_macro_f1_60": 0.003307189576791971,
+      "pretrained_model": "dbmdz/bert-base-turkish-cased",
+      "model_and_tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "trainer_commit": "1703db41c05ceb70b85687e4c09bcab6873614a0",
+      "training_command": ".\\.venv\\Scripts\\python.exe -m src.models.train_transformer --model berturk --run-name berturk_sweep_lr3e5_bs16_seed42 --device cuda --epochs 3 --batch-size 16 --learning-rate 3e-5 --seed 42 --threads 4",
+      "parameters": 110663484,
+      "training_epoch_loop_seconds": 250.8950255997479,
+      "training_command_wall_seconds": 262.2054539,
+      "training_peak_cuda_allocated_bytes": 2245995520,
+      "max_length": 20,
+      "train_truncation_rate": 0.00868507903421921,
+      "run_dir": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42",
+      "checkpoint_total_bytes": 443436759,
+      "checkpoint_files": [
+        {
+          "path": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42/best/config.json",
+          "bytes": 4124,
+          "sha256": "db031ebbe4a79b1c194253f7b583b6e4913de7234ca98472e0d3bf99be7a9673"
+        },
+        {
+          "path": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42/best/model.safetensors",
+          "bytes": 442677472,
+          "sha256": "3f215b0bea1a9efd78e1ed6f14c4b362fbfd9a424a05e71b36e019f0a6389c8f"
+        },
+        {
+          "path": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42/best/tokenizer.json",
+          "bytes": 754778,
+          "sha256": "4d6350f23692c21fd0e0e1778071a78c3336ebdaa36cdb60f2325d2b83d3daea"
+        },
+        {
+          "path": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42/best/tokenizer_config.json",
+          "bytes": 385,
+          "sha256": "be12b1d8cf7d14c712d90fc1b1d0bb49e18ff795918d34686ba4943962dd77bb"
+        }
+      ],
+      "validation_metrics": {
+        "samples": 2033,
+        "present_classes": 59,
+        "accuracy": 0.8647319232661091,
+        "macro_f1_present": 0.838803416953184,
+        "macro_f1_60": 0.8248233600039644
+      },
+      "reload_verification": {
+        "device": "cuda",
+        "validation_labels_matching_original": 2033,
+        "max_absolute_confidence_delta": 0.0,
+        "cpu_batch_1_unlabeled_smoke_samples": 3
+      },
+      "validation_and_run_files": [
+        {
+          "path": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42/summary.json",
+          "bytes": 749,
+          "sha256": "dfe1748baf83212c58b99f07f75fee20a480cd7052bbb1876a4720eca72b9a93"
+        },
+        {
+          "path": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42/history.csv",
+          "bytes": 460,
+          "sha256": "8e381055daa17290911599173535dc196f64bc540a11521d5d30ab39a7dc799a"
+        },
+        {
+          "path": "outputs/predictions/transformer_freeze/berturk_sweep_lr3e5_bs16_seed42_validation.csv",
+          "bytes": 173446,
+          "sha256": "08927bed51543847a26f61f6d88905de4bd447759b903713cdbb8176e4a7e274"
+        },
+        {
+          "path": "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_metrics.json",
+          "bytes": 164,
+          "sha256": "2ef164ce3b0baba3a10d0496db0894297f6ef98210371022a1ecd8f13de40cc3"
+        },
+        {
+          "path": "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_class_report.csv",
+          "bytes": 4006,
+          "sha256": "673e0a0ab0e457857818152ec098cf30a1e089e2a6da48e8c19ba2c387e2c0d9"
+        },
+        {
+          "path": "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_freeze_reload/validation_confusion_matrix.csv",
+          "bytes": 9086,
+          "sha256": "09294081e33afe277248113e3adf10f536b81724ad086d99a01e4c8aae219a9c"
+        },
+        {
+          "path": "outputs/predictions/transformer_freeze/berturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+          "bytes": 2588147,
+          "sha256": "c05a400de28e47f91685be28489154dc32607ca7aa2f65a6126c1914319d5928"
+        }
+      ]
+    }
+  },
+  "handoff_bundle": {
+    "path": "outputs/handoff/transformer-freeze-2026-12-18-v2.zip",
+    "bytes": 722283554,
+    "sha256": "bd59c28329d021f965f7a8996bba42a2f5eb8a4f5f88fccdfb63da8517f6f2ac",
+    "revision": 2,
+    "updated_on": "2026-12-19",
+    "contents": "Selected checkpoints and tokenizers, run summaries and histories, ID validation predictions with and without logits, and shared-evaluator reports",
+    "distribution_status": "shared_with_team",
+    "shared_via": "WhatsApp",
+    "download_url": "https://drive.google.com/file/d/1xcfdLmdvtZqPjidzD6daaNjPEeSBX0_n/view"
+  }
+}

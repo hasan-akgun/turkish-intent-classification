@@ -146,13 +146,14 @@ For an alternative run, pass its original `--run-name` and matching `--model` wi
 
 No benchmark scores are claimed until training and evaluation on MASSIVE have been completed. Softmax confidence is recorded for future OOD experiments; it is not itself a validated OOD detector.
 
-## Small Turkish Transformer (DistilBERTurk)
+## Turkish Transformers (DistilBERTurk and BERTurk)
 
 After preparing MASSIVE, install the transformer dependencies and run a short pilot:
 
 ```bash
 python -m pip install -r requirements-transformer.txt
 python -m src.models.train_transformer --pilot --run-name distilberturk_pilot
+python -m src.models.train_transformer --model berturk --pilot --run-name berturk_pilot --device cuda
 ```
 
 After a successful pilot, run full training on CPU:
@@ -161,7 +162,7 @@ After a successful pilot, run full training on CPU:
 python -m src.models.train_transformer --run-name distilberturk_seed42
 ```
 
-Use unique run names. The trainer selects the best checkpoint by validation Macro-F1 across all 60 labels and saves the model and tokenizer under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover a sampled subset. All runs use train and validation only.
+DistilBERTurk is the default. Pass `--model berturk` to use BERTurk for either a pilot or a full run. Use unique run names. The trainer selects the best checkpoint by validation Macro-F1 across all 60 labels and saves the model and tokenizer under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover a sampled subset. All runs use train and validation only.
 
 ### Reproduce the Windows CUDA validation run
 

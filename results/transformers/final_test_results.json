@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "workstream": "Member 2 Transformer final closed-set evaluation",
+  "run_date": "2026-12-19",
+  "freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
+  "inference_code_commit": "4c1785a9cbca4043f6fae19fbfe9769a6603e206",
+  "authorization": {
+    "scope": "One final ID test run per selected Member 2 Transformer checkpoint",
+    "date": "2026-12-19"
+  },
+  "split": {
+    "name": "test",
+    "path": "data/processed/test.csv",
+    "samples": 2974,
+    "present_classes": 59,
+    "git_blob": "fa6262e804be1fca1c748e1be5f85aa0bd8a688f"
+  },
+  "file_sha256": {
+    "data/processed/test.csv": "4fd535709af88efa04450c1073fa92ba52059eb84c7ae31c05af4860d4216c26",
+    "configs/label_to_id.json": "fd22bb58ea4dbfd2978f818a75ee968ad8afbc9141f5a03d27ec5311b936c15d",
+    "src/models/predict_transformer.py": "4d877f69aa39386b8bb4112f26a6d4fee056e6ba069c6e6f1ec0f13cba057a3a",
+    "src/evaluation/evaluate.py": "67d0687bc0751851fad6946e13985ad5929ae5cdcfe9d5edcc99b341aea8188a"
+  },
+  "environment": {
+    "platform": "Windows",
+    "python": "3.13.1",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.1",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1"
+    },
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "device": "cuda",
+    "batch_size": 16,
+    "threads": 4,
+    "hf_hub_offline": true,
+    "python_utf8": true
+  },
+  "metrics_source": "Shared closed-set evaluator: src.evaluation.evaluate",
+  "runs": {
+    "distilberturk": {
+      "checkpoint_run": "distilberturk_sweep_lr3e5_bs16_seed42",
+      "checkpoint_dir": "outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42",
+      "seed": 42,
+      "epoch": 3,
+      "evaluation_run": "distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
+      "correct": 2537,
+      "metrics": {
+        "samples": 2974,
+        "present_classes": 59,
+        "accuracy": 0.8530598520511096,
+        "macro_f1_present": 0.783278513735593,
+        "macro_f1_60": 0.7702238718399996
+      },
+      "predict_command": ".\\.venv\\Scripts\\python.exe -m src.models.predict_transformer --run-dir outputs/transformer/distilberturk_sweep_lr3e5_bs16_seed42 --input data/processed/test.csv --output outputs/predictions/distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533_test.csv --device cuda --batch-size 16 --threads 4",
+      "evaluate_command": ".\\.venv\\Scripts\\python.exe -m src.evaluation.evaluate --split test --predictions outputs/predictions/distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533_test.csv --model-name distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
+      "local_artifact_sha256": {
+        "outputs/predictions/distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533_test.csv": "ef9b105b0ceb401b80ef9a782ac38041e77537a582105311c761a37555197e60",
+        "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533/test_metrics.json": "d7ab24f2190f004459e103f7a70cc212a2d09ce06111a1cd43639ef6671863ff",
+        "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533/test_class_report.csv": "17e9ebaedec7e226665c2c67870d0f42cb8cc196fb4b175ff339f04dfa26306f",
+        "outputs/metrics/distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533/test_confusion_matrix.csv": "d81e38554ffa633407978cdf6c29c8def27e1ecdb1256c5517c3dd43772b6764"
+      }
+    },
+    "berturk": {
+      "checkpoint_run": "berturk_sweep_lr3e5_bs16_seed42",
+      "checkpoint_dir": "outputs/transformer/berturk_sweep_lr3e5_bs16_seed42",
+      "seed": 42,
+      "epoch": 3,
+      "evaluation_run": "berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
+      "correct": 2576,
+      "metrics": {
+        "samples": 2974,
+        "present_classes": 59,
+        "accuracy": 0.8661735036987223,
+        "macro_f1_present": 0.8381931108405168,
+        "macro_f1_60": 0.8242232256598415
+      },
+      "predict_command": ".\\.venv\\Scripts\\python.exe -m src.models.predict_transformer --run-dir outputs/transformer/berturk_sweep_lr3e5_bs16_seed42 --input data/processed/test.csv --output outputs/predictions/berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533_test.csv --device cuda --batch-size 16 --threads 4",
+      "evaluate_command": ".\\.venv\\Scripts\\python.exe -m src.evaluation.evaluate --split test --predictions outputs/predictions/berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533_test.csv --model-name berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
+      "local_artifact_sha256": {
+        "outputs/predictions/berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533_test.csv": "0534080cc1c75f84c6ba026715e9dfb25f4ccb9a87588aca681a4cb35ad8075d",
+        "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533/test_metrics.json": "c49c1650680ab7fb232f8e24c1732137b147fd260038866eb54a6659fa1904d5",
+        "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533/test_class_report.csv": "e7731dfc1893ba0e2bac9603991a1e0cfe66b797f5a89369765bff8833c67c68",
+        "outputs/metrics/berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533/test_confusion_matrix.csv": "fbe2d1311b6db98d2efa557621c219997d1a323e71f6935efe7675e6aa2da5e2"
+      }
+    }
+  }
+}

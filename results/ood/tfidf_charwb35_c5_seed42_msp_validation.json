@@ -1,0 +1,36 @@
+{
+  "overall": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.40816326530612246,
+    "ood_correct_rejection_rate": 0.5918367346938775,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.8581780538302277,
+    "end_to_end_accuracy": 0.8155435317265125,
+    "auroc": 0.9340474015479285,
+    "aupr_ood": 0.5417108171655318
+  },
+  "near": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.45918367346938777,
+    "ood_correct_rejection_rate": 0.5408163265306123,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9337362096830862,
+    "aupr_ood": 0.3887645010712117
+  },
+  "far": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.35714285714285715,
+    "ood_correct_rejection_rate": 0.6428571428571429,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9343585934127709,
+    "aupr_ood": 0.3838861024263796
+  },
+  "name": "tfidf_charwb35_c5_seed42_msp_validation",
+  "split": "validation",
+  "id_preds": "outputs/ood/tfidf_charwb35_c5_seed42_msp/scored_id_validation.csv",
+  "ood_preds": "outputs/ood/tfidf_charwb35_c5_seed42_msp/scored_ood_validation.csv"
+}
