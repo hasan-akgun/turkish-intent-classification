@@ -21,3 +21,6 @@ After core experiments, evaluate offline LLM fallback using cached predictions: 
 
 ## Manual chat-based LLM run (added 2026-12-19)
 API runs are replaced by a blind chat run on a subscription model. `python -m src.llm.manual_eval package ...` builds a zip (instructions, utterances without gold labels, PROGRESS.md); `python -m src.llm.manual_eval score ...` scores the pasted answers into outputs/llm/<run>/. Tokens, latency and cost are not measurable in this mode and are reported as unavailable. Only the seeded subset is evaluated and must be reported as a subset. Plumbing verified with simulated answers only; no real model result exists yet.
+
+## Benchmark adapters (added 2026-12-19)
+src/benchmark/adapters.py wraps Member 1's predict_baselines (tfidf, textcnn, bilstm) and Member 2's TransformerPredictor (distilberturk, berturk). Tested end to end only for TF-IDF, on a throwaway model retrained locally in a temporary worktree (not Member 1's checkpoint; numbers discarded). TextCNN, BiLSTM and Transformer adapters are untested: no checkpoints or torch/transformers were available. Real measurements still need the team-store checkpoints and a shared hardware/thread setting.
