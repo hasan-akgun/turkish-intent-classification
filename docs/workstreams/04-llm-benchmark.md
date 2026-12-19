@@ -4,11 +4,11 @@ Branch: feature/llm-benchmark. Read AGENTS.md and ../EXPERIMENT_PROTOCOL.md firs
 
 ## Tasks
 - [ ] Select at least one accessible frontier LLM; record exact model ID/version, date, access and approved API budget. Store keys in environment variables; do a small validation pilot before paid full runs.
-- [ ] Version prompts with all 60 label names and short descriptions. Zero-shot has no examples; few-shot uses a fixed set from train only. Separate ID-only and UNKNOWN-enabled prompts.
-- [ ] Implement automatic evaluation with structured intent response, raw response, parsed label, sample_id, tokens, latency and retry/error records. Keep every attempted example; apply the agreed invalid-response policy. No manual correction or silent dropping.
-- [ ] Build local benchmark skeleton before checkpoints arrive. Separate loading, warm-up and inference; CPU batch 1 at fixed threads, GPU batch 1 and feasible larger batches if available. Use adapters from model owners.
+- [x] Version prompts with all 60 label names and short descriptions. Zero-shot has no examples; few-shot uses a fixed set from train only. Separate ID-only and UNKNOWN-enabled prompts. (src/llm/prompts.py, v1; descriptions pending review by Member 3.)
+- [~] Implemented and smoke-tested with a mock provider only (no real API run yet): automatic evaluation with structured intent response, raw response, parsed label, sample_id, tokens, latency and retry/error records. Keep every attempted example; apply the agreed invalid-response policy. No manual correction or silent dropping.
+- [~] Skeleton done and tested with a dummy adapter only (src/benchmark/benchmark_models.py); real adapters pending from Members 1/2. Build local benchmark skeleton before checkpoints arrive. Separate loading, warm-up and inference; CPU batch 1 at fixed threads, GPU batch 1 and feasible larger batches if available. Use adapters from model owners.
 - [ ] Record p50/p95 latency, throughput, RAM/VRAM where measurable, checkpoint size, hardware and timing scope. Separate tokenizer-inclusive latency, API network/retries and cost. Use actual token counts and dated prices. Mark unavailable measurements explicitly.
-- [ ] Aggregate ID metrics from Members 1/2, OOD decisions from Member 3, and LLM results. Produce quality/latency/resource comparison and plots. Freeze prompts and settings before final test.
+- [~] Aggregation script exists (src/benchmark/compare_results.py), OOD input pending Member 3. Aggregate ID metrics from Members 1/2, OOD decisions from Member 3, and LLM results. Produce quality/latency/resource comparison and plots. Freeze prompts and settings before final test.
 
 ## Proposed files
 src/llm/prompts.py, src/llm/evaluate_llm.py, src/benchmark/benchmark_models.py, src/benchmark/compare_results.py. Coordinate class descriptions and UNKNOWN/error policy with Member 3. Do not change ID evaluator to accept invalid labels without team agreement.
