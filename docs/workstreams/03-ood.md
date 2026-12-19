@@ -29,6 +29,11 @@ Share OOD schema and annotation policy early with all members; request reusable 
   (98 near + 98 far) and `data/ood/test.csv` (99 near + 99 far, frozen), see `results/ood/data_report.json`.
 - Code: `prepare_ood.py`, `detect_ood.py` (MSP and energy), `evaluate_ood.py` and `annotation_sheets.py` with tests in
   `tests/ood/`.
+- Coverage (issue #4): `evaluate_ood.py` now requires the ID predictions to cover exactly the expected sample IDs,
+  the whole split by default, and rejects missing, extra and duplicate IDs. An intentional subset run (for example a
+  300-row LLM subset) passes `--id-subset <csv with sample_id>`, and every result records its scope under `scope`.
+  `detect_ood.py` selects thresholds only on the complete ID and OOD validation files. Re-running the evaluator on the
+  published Member 1 runs gives identical metrics; all published OOD results cover 2,033 ID and 196 OOD rows.
 - Member 1's `baselines_seed42.zip` was checked: the archive and checkpoint SHA-256 values match
   `results/baselines/checkpoint_manifest.json`, and `predict_baselines.py` reproduced all 2,033 validation labels of
   TF-IDF, TextCNN and BiLSTM. Member 2's v2 bundle was run locally on a trial OOD file with `--include-logits`.

@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evaluate_ood import UNKNOWN, compute_metrics, ok_mask  # noqa: E402
+from evaluate_ood import UNKNOWN, check_coverage, compute_metrics, ok_mask  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -90,6 +90,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     id_val, ood_val = read_predictions(args.id_val), read_predictions(args.ood_val)
+    # Thresholds are selected on the whole validation split only, never on a partial file.
+    check_coverage(id_val, read_predictions(ROOT / "data" / "processed" / "validation.csv")["sample_id"], "ID validation")
+    check_coverage(ood_val, read_predictions(ROOT / "data" / "ood" / "validation.csv")["sample_id"], "OOD validation")
     id_scores = ood_scores(id_val, args.method, args.temperature)
     ood_val_scores = ood_scores(ood_val, args.method, args.temperature)
     threshold = choose_threshold(id_scores[ok_mask(id_val)], ood_val_scores[ok_mask(ood_val)],

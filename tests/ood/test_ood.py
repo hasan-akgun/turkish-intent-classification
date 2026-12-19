@@ -6,7 +6,9 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "ood"))
 from detect_ood import apply_threshold, choose_threshold, ood_scores  # noqa: E402
-from evaluate_ood import compute_metrics  # noqa: E402
+import pytest  # noqa: E402
+from evaluate_ood import check_coverage, compute_metrics, evaluate, load_id_subset  # noqa: E402
+from evaluate_ood import main as evaluate_main  # noqa: E402
 from prepare_ood import assign_splits, resolve_label, cohens_kappa, near_duplicates_across_splits, tr_normalize  # noqa: E402
 
 
@@ -88,3 +90,56 @@ def test_second_pass_agreement_resolves_labels():
     assert resolve_label({"annotator_1": "near", "second_pass_agrees": "no"}) == ("", "disagreement")
     assert resolve_label({"annotator_1": "near", "second_pass_agrees": "no", "adjudicated": "far"}) == ("far", "adjudicated")
     assert resolve_label({"annotator_1": "far"}) == ("far", "single")
+
+
+def _id_preds(ids):
+    return pd.DataFrame({"sample_id": ids, "predicted_label": ["a"] * len(ids), "accepted": ["1"] * len(ids)})
+
+
+OOD_DATA = pd.DataFrame({"sample_id": ["o1", "o2"], "ood_type": ["near", "far"]})
+OOD_PREDS = pd.DataFrame({"sample_id": ["o1", "o2"], "predicted_label": ["UNKNOWN", "a"]})
+
+
+def test_missing_id_rows_are_rejected():
+    # The case from issue #4: one of two expected ID rows used to report 100% coverage.
+    with pytest.raises(ValueError, match="missing=1"):
+        evaluate(_id_preds(["i1"]), OOD_PREDS, ["i1", "i2"], OOD_DATA)
+
+
+def test_extra_and_duplicate_id_rows_are_rejected():
+    with pytest.raises(ValueError, match="extra=1"):
+        evaluate(_id_preds(["i1", "i2", "i9"]), OOD_PREDS, ["i1", "i2"], OOD_DATA)
+    with pytest.raises(ValueError, match="duplicates=1"):
+        check_coverage(_id_preds(["i1", "i1", "i2"]), ["i1", "i2"], "ID")
+
+
+def test_full_run_reports_scope_and_coverage():
+    result = evaluate(_id_preds(["i1", "i2"]), OOD_PREDS, ["i1", "i2"], OOD_DATA)
+    assert result["scope"] == {"id": "full", "n_expected_id": 2, "ood": "full"}
+    assert result["overall"]["coverage"] == 1.0
+    assert result["near"]["ood_false_acceptance_rate"] == 0.0 and result["far"]["ood_false_acceptance_rate"] == 1.0
+
+
+def test_subset_must_be_explicit_and_inside_the_split(tmp_path):
+    subset_file = tmp_path / "subset.csv"
+    subset_file.write_text("sample_id\ni1\n", encoding="utf-8")
+    assert load_id_subset(subset_file, ["i1", "i2"]) == ["i1"]
+    result = evaluate(_id_preds(["i1"]), OOD_PREDS, ["i1"], OOD_DATA, id_scope="subset")
+    assert result["scope"]["id"] == "subset" and result["scope"]["n_expected_id"] == 1
+    subset_file.write_text("sample_id\ni1\ni7\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="not in the split"):
+        load_id_subset(subset_file, ["i1", "i2"])
+
+
+def test_cli_subset_run_on_real_splits(tmp_path):
+    root = Path(__file__).resolve().parents[2]
+    id_ids = pd.read_csv(root / "data" / "processed" / "validation.csv", dtype=str)["sample_id"].head(2).tolist()
+    ood_ids = pd.read_csv(root / "data" / "ood" / "validation.csv", dtype=str)["sample_id"].tolist()
+    _id_preds(id_ids).to_csv(tmp_path / "id.csv", index=False)
+    pd.DataFrame({"sample_id": ood_ids, "predicted_label": "UNKNOWN"}).to_csv(tmp_path / "ood.csv", index=False)
+    pd.DataFrame({"sample_id": id_ids}).to_csv(tmp_path / "subset.csv", index=False)
+    common = ["--name", "t", "--split", "validation", "--no-gold", "--results-dir", str(tmp_path),
+              "--id-preds", str(tmp_path / "id.csv"), "--ood-preds", str(tmp_path / "ood.csv")]
+    with pytest.raises(ValueError, match="ID coverage mismatch"):
+        evaluate_main(common)  # two rows without --id-subset is not a full run
+    assert evaluate_main(common + ["--id-subset", str(tmp_path / "subset.csv")]) == 0

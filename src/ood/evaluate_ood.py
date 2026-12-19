@@ -16,10 +16,19 @@ All rates use the full attempted count as denominator:
 - *_failure_rate          : invalid/error rows / all
 - auroc, aupr_ood         : only with continuous ood_score (never for LLM decisions), on ok rows
 
+Coverage is checked before any metric is computed. ID predictions must cover exactly the
+expected ID sample IDs (the whole split by default, or the --id-subset file for an intentional
+subset run), and OOD predictions must cover exactly data/ood/<split>.csv. Missing, extra and
+duplicate sample IDs are errors. The evaluated scope is written to the result under "scope".
+
 Example:
     python src/ood/evaluate_ood.py --name textcnn_msp_validation --split validation \
         --id-preds outputs/ood/textcnn_msp/scored_id_validation.csv \
         --ood-preds outputs/ood/textcnn_msp/scored_ood_validation.csv
+
+Intentional ID subset run (e.g. a 300-row LLM subset):
+    python src/ood/evaluate_ood.py --name llm_v2_subset300_validation --split validation \
+        --id-preds ... --ood-preds ... --id-subset path/to/subset_ids.csv
 """
 import argparse
 import json
@@ -48,6 +57,35 @@ def accepted_mask(frame):
 
 def rate(numerator, denominator):
     return float(numerator) / denominator if denominator else None
+
+
+def check_coverage(frame, expected, name):
+    """Raise unless frame["sample_id"] is exactly the expected set, with no duplicates."""
+    ids = frame["sample_id"].astype(str)
+    expected = {str(sample_id) for sample_id in expected}
+    duplicates = sorted(set(ids[ids.duplicated()]))
+    given = set(ids)
+    missing, extra = sorted(expected - given), sorted(given - expected)
+    if duplicates or missing or extra:
+        examples = {k: v[:3] for k, v in [("missing", missing), ("extra", extra), ("duplicates", duplicates)] if v}
+        raise ValueError(f"{name} coverage mismatch: missing={len(missing)}, extra={len(extra)}, "
+                         f"duplicates={len(duplicates)}, expected={len(expected)}; examples={examples}")
+
+
+def load_id_subset(path, split_ids):
+    """Read an explicit ID subset (CSV with a sample_id column) and check it against the split."""
+    subset = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if "sample_id" not in subset.columns:
+        raise ValueError(f"{path} has no sample_id column")
+    ids = subset["sample_id"]
+    if ids.empty:
+        raise ValueError(f"{path} lists no sample IDs")
+    if ids.duplicated().any():
+        raise ValueError(f"{path} lists {int(ids.duplicated().sum())} duplicate sample IDs")
+    outside = sorted(set(ids) - set(split_ids))
+    if outside:
+        raise ValueError(f"{path} lists {len(outside)} sample IDs that are not in the split, e.g. {outside[:3]}")
+    return list(ids)
 
 
 def compute_metrics(id_frame, ood_frame, gold=None):
@@ -79,15 +117,21 @@ def compute_metrics(id_frame, ood_frame, gold=None):
     return metrics
 
 
-def evaluate(id_frame, ood_frame, ood_data=None, gold=None):
-    for name, frame in [("ID", id_frame), ("OOD", ood_frame)]:
-        if frame["sample_id"].duplicated().any():
-            raise ValueError(f"Duplicate sample_id in {name} predictions")
-    result = {"overall": compute_metrics(id_frame, ood_frame, gold)}
+def evaluate(id_frame, ood_frame, expected_id_ids, ood_data=None, gold=None, id_scope="full"):
+    """expected_id_ids is required: the whole split for a full run, the explicit subset otherwise."""
+    if id_scope not in {"full", "subset"}:
+        raise ValueError(f"id_scope must be 'full' or 'subset', not {id_scope!r}")
+    check_coverage(id_frame, expected_id_ids, "ID")
     if ood_data is not None:
-        expected, given = set(ood_data["sample_id"]), set(ood_frame["sample_id"])
-        if expected != given:
-            raise ValueError(f"OOD coverage mismatch: missing={len(expected - given)}, extra={len(given - expected)}")
+        check_coverage(ood_frame, ood_data["sample_id"], "OOD")
+    elif ood_frame["sample_id"].duplicated().any():
+        raise ValueError("Duplicate sample_id in OOD predictions")
+    result = {
+        "scope": {"id": id_scope, "n_expected_id": len(set(map(str, expected_id_ids))),
+                  "ood": "full" if ood_data is not None else "unchecked"},
+        "overall": compute_metrics(id_frame, ood_frame, gold),
+    }
+    if ood_data is not None:
         types = ood_frame["sample_id"].map(ood_data.set_index("sample_id")["ood_type"])
         for ood_type in ["near", "far"]:
             subset = ood_frame[(types == ood_type).to_numpy()]
@@ -104,18 +148,24 @@ def main(argv=None):
     parser.add_argument("--id-preds", required=True)
     parser.add_argument("--ood-preds", required=True)
     parser.add_argument("--no-gold", action="store_true", help="Skip accepted/end-to-end accuracy")
+    parser.add_argument("--id-subset", help="CSV with a sample_id column for an intentional ID subset run; "
+                                            "without it the ID predictions must cover the whole split")
     parser.add_argument("--results-dir", default=str(ROOT / "results" / "ood"))
     args = parser.parse_args(argv)
 
     id_frame = pd.read_csv(args.id_preds, dtype={"sample_id": str, "predicted_label": str}, keep_default_na=False)
     ood_frame = pd.read_csv(args.ood_preds, dtype={"sample_id": str, "predicted_label": str}, keep_default_na=False)
     ood_data = pd.read_csv(ROOT / "data" / "ood" / f"{args.split}.csv", dtype=str, keep_default_na=False)
-    gold = None
-    if not args.no_gold:
-        gold = pd.read_csv(ROOT / "data" / "processed" / f"{args.split}.csv", dtype=str,
-                           keep_default_na=False).set_index("sample_id")["label"]
+    id_data = pd.read_csv(ROOT / "data" / "processed" / f"{args.split}.csv", dtype=str, keep_default_na=False)
+    gold = None if args.no_gold else id_data.set_index("sample_id")["label"]
+    if args.id_subset:
+        expected_id_ids, id_scope = load_id_subset(args.id_subset, id_data["sample_id"]), "subset"
+    else:
+        expected_id_ids, id_scope = id_data["sample_id"], "full"
 
-    result = evaluate(id_frame, ood_frame, ood_data, gold)
+    result = evaluate(id_frame, ood_frame, expected_id_ids, ood_data, gold, id_scope)
+    if args.id_subset:
+        result["scope"]["id_subset_file"] = args.id_subset
     result.update({"name": args.name, "split": args.split, "id_preds": args.id_preds, "ood_preds": args.ood_preds})
     if "ood_score" not in id_frame.columns:
         result["note"] = "No continuous ood_score: decision rates only, AUROC/AUPR not computed."
