@@ -49,7 +49,7 @@
     "transformers": "5.24.1"
   },
   "inference": {
-    "source_commit": "1b8604f",
+    "source_commit": "befdda6",
     "module": "src.models.predict_transformer",
     "required_run_files": [
       "best/",
@@ -187,7 +187,7 @@
       }
     },
     "llm": {
-      "source_commit": "730e7824d144ef5790370576cca452bac2c109c2",
+      "source_commit": "1f0fca7d7e143ce3f6cfaf66403138c4d6a37604",
       "primary_model": "gpt-6.3-astra",
       "model_id_source": "Codex CLI configuration; not independently verified",
       "runner": "Codex CLI 0.166.0, manual-chat workflow",
@@ -201,17 +201,17 @@
         "mode": "zero-shot",
         "id_only_allow_unknown": false,
         "ood_allow_unknown": true,
-        "source": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/src/llm/prompts.py"
+        "source": "https://github.com/hasan-akgun/turkish-intent-classification/blob/1f0fca7d7e143ce3f6cfaf66403138c4d6a37604/src/llm/prompts.py"
       },
       "validation": {
-        "v2_id_only_summary": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/results/llm_benchmark/runs/llm_codex_val300_v2_zeroshot/validation_summary.json",
-        "v2_unknown_decisions": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/results/llm_benchmark/ood_llm_v2_unknown_validation.json",
+        "v2_id_only_summary": "https://github.com/hasan-akgun/turkish-intent-classification/blob/1f0fca7d7e143ce3f6cfaf66403138c4d6a37604/results/llm_benchmark/runs/llm_codex_val300_v2_zeroshot/validation_summary.json",
+        "v2_unknown_decisions": "https://github.com/hasan-akgun/turkish-intent-classification/blob/1f0fca7d7e143ce3f6cfaf66403138c4d6a37604/results/llm_benchmark/ood_llm_v2_unknown_validation.json",
         "scope_note": "The v2 ID-only check used the same 300 validation IDs as v1; the published full-validation ID-only result used v1. Prompt v2 was evaluated on the full ID validation split in UNKNOWN-enabled mode."
       },
       "invalid_response_policy": "Retain invalid and error rows and count them as incorrect for ID accuracy and Macro-F1 over the 60 intents. Report coverage and failures. Count a valid UNKNOWN as an ID rejection or an OOD rejection, as applicable. Keep invalid responses and errors separate from valid UNKNOWN. No manual correction."
     },
     "benchmark": {
-      "methodology": "https://github.com/hasan-akgun/turkish-intent-classification/blob/730e7824d144ef5790370576cca452bac2c109c2/docs/workstreams/04-llm-benchmark.md",
+      "methodology": "https://github.com/hasan-akgun/turkish-intent-classification/blob/1f0fca7d7e143ce3f6cfaf66403138c4d6a37604/docs/workstreams/04-llm-benchmark.md",
       "validation_examples": 500,
       "seed": 42,
       "precision": "fp32",
@@ -241,7 +241,7 @@
     "completed_on": "2026-12-19",
     "scope": "Member 2 closed-set ID test runs only",
     "results_path": "results/transformers/final_test_results.json",
-    "freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
+    "freeze_commit": "548c8203ec1eed804c4a6846a161147a79605df0",
     "run_names": {
       "distilberturk": "distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
       "berturk": "berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533"
@@ -279,7 +279,7 @@
       "three_seed_sample_sd_macro_f1_60": 0.008873787233712741,
       "pretrained_model": "dbmdz/distilbert-base-turkish-cased",
       "model_and_tokenizer_revision": "8ecd4d034c2612d4c5940795b4f2552a9f3543d6",
-      "trainer_commit": "1703db41c05ceb70b85687e4c09bcab6873614a0",
+      "trainer_commit": "c85667f7be206d3345330aa14ae2dba5c2ff592e",
       "training_command": ".\\.venv\\Scripts\\python.exe -m src.models.train_transformer --model distilberturk --run-name distilberturk_sweep_lr3e5_bs16_seed42 --device cuda --epochs 3 --batch-size 16 --learning-rate 3e-5 --seed 42 --threads 4",
       "parameters": 68134716,
       "training_epoch_loop_seconds": 143.31408840045333,
@@ -393,7 +393,7 @@
       "three_seed_sample_sd_macro_f1_60": 0.003307189576791971,
       "pretrained_model": "dbmdz/bert-base-turkish-cased",
       "model_and_tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
-      "trainer_commit": "1703db41c05ceb70b85687e4c09bcab6873614a0",
+      "trainer_commit": "c85667f7be206d3345330aa14ae2dba5c2ff592e",
       "training_command": ".\\.venv\\Scripts\\python.exe -m src.models.train_transformer --model berturk --run-name berturk_sweep_lr3e5_bs16_seed42 --device cuda --epochs 3 --batch-size 16 --learning-rate 3e-5 --seed 42 --threads 4",
       "parameters": 110663484,
       "training_epoch_loop_seconds": 250.8950255997479,

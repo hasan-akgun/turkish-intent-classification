@@ -2,8 +2,8 @@
   "version": 1,
   "workstream": "Member 2 Transformer final closed-set evaluation",
   "run_date": "2026-12-19",
-  "freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
-  "inference_code_commit": "4c1785a9cbca4043f6fae19fbfe9769a6603e206",
+  "freeze_commit": "548c8203ec1eed804c4a6846a161147a79605df0",
+  "inference_code_commit": "0b8688def355e98d5fae7e1586eb9fbdad86185b",
   "authorization": {
     "scope": "One final ID test run per selected Member 2 Transformer checkpoint",
     "date": "2026-12-19"

@@ -19,7 +19,7 @@
     "estimated_cost_usd": null,
     "note": "subscription chat; tokens, latency and cost not measurable"
   },
-  "git_commit": "0b09def73024f6a342218c1289b028ec79c79113",
+  "git_commit": "95bc1b7eea84a7427494e56c36af9a3013aa996c",
   "responses_files": [
     "ood_val_v2_unknown.answers.txt"
   ],

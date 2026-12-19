@@ -48,7 +48,7 @@ The pilot completed one epoch on 128 training and 64 validation examples. An ind
 
 The BERTurk pilot (`berturk_pilot_pinned`) completed one epoch on 128 training and 64 validation examples at batch size 16 on an RTX 3050 Laptop GPU. Peak PyTorch CUDA allocation was 2.09 GiB. A CPU pilot (`distilberturk_shared_cli_pilot`) also completed using the default model and cached weights. Both pilots saved checkpoints and tokenizers and exported 64 validation predictions. Both tokenizers gave a 20-token cap and 0.87% training truncation using the full training length distribution. Pilot runs are smoke tests on sampled data. Use the shared evaluator on full validation exports for model comparisons.
 
-The full DistilBERTurk run `distilberturk_full_seed42_bs16` completed on 2026-12-18 using trainer commit `9c3793f`, AdamW at `2e-5`, batch size 16, three epochs, seed 42 and a 20-token cap on CUDA. Epoch 3 had the highest validation Macro-F1 over 60 labels (0.7350), with 83.37% accuracy and 0.6450 loss. The trainer took 200.82 seconds wall-clock and peaked at 1.29 GiB of PyTorch CUDA allocation. The checkpoint, run history and validation outputs are under the ignored `outputs/` directory. The test split remains unused for this run.
+The full DistilBERTurk run `distilberturk_full_seed42_bs16` completed on 2026-12-18 using trainer commit `1a8433d`, AdamW at `2e-5`, batch size 16, three epochs, seed 42 and a 20-token cap on CUDA. Epoch 3 had the highest validation Macro-F1 over 60 labels (0.7350), with 83.37% accuracy and 0.6450 loss. The trainer took 200.82 seconds wall-clock and peaked at 1.29 GiB of PyTorch CUDA allocation. The checkpoint, run history and validation outputs are under the ignored `outputs/` directory. The test split remains unused for this run.
 
 ### Full BERTurk validation run
 
@@ -60,7 +60,7 @@ $env:HF_HUB_OFFLINE = '1'
 .\.venv\Scripts\python.exe -m src.models.train_transformer --model berturk --run-name berturk_full_seed42_bs16 --device cuda --epochs 3 --batch-size 16 --learning-rate 2e-5 --seed 42 --threads 4
 ```
 
-BERTurk completed on 2026-12-18 with trainer commit `4ab2764` and model/tokenizer revision `b6e1de16c983e0f2c70664591ea3f22810072608`. The run used the RTX 3050 Laptop GPU and the Windows environment above. Both runs used 11,514 training examples and 2,033 validation examples, with a 20-token cap and 0.87% training truncation. Epoch 3 was selected for both by validation Macro-F1 over all 60 labels. The test split was unused.
+BERTurk completed on 2026-12-18 with trainer commit `a2a7728` and model/tokenizer revision `b6e1de16c983e0f2c70664591ea3f22810072608`. The run used the RTX 3050 Laptop GPU and the Windows environment above. Both runs used 11,514 training examples and 2,033 validation examples, with a 20-token cap and 0.87% training truncation. Epoch 3 was selected for both by validation Macro-F1 over all 60 labels. The test split was unused.
 
 | Validation metric | DistilBERTurk | BERTurk | BERTurk change |
 |---|---:|---:|---:|
@@ -100,7 +100,7 @@ foreach ($model in 'distilberturk', 'berturk') {
 }
 ```
 
-On 2026-12-18, all four new runs completed with trainer commit `1703db4`. The four commands took 726.53 seconds (12m 7s) end to end, including 682.07 seconds in the trainers' epoch loops. The earlier estimate included both pilots. Each full run used 11,514 train and 2,033 validation examples and a 20-token cap. Epoch 3 had the highest validation Macro-F1 over 60 labels in all six runs.
+On 2026-12-18, all four new runs completed with trainer commit `c85667f`. The four commands took 726.53 seconds (12m 7s) end to end, including 682.07 seconds in the trainers' epoch loops. The earlier estimate included both pilots. Each full run used 11,514 train and 2,033 validation examples and a 20-token cap. Epoch 3 had the highest validation Macro-F1 over 60 labels in all six runs.
 
 | Encoder | Learning rate | Batch | Validation Macro-F1 by epoch | Validation accuracy | Epoch-loop time | Command time |
 |---|---:|---:|---|---:|---:|---:|
@@ -131,7 +131,7 @@ foreach ($seed in 43, 44) {
 }
 ```
 
-All four repeats completed on 2026-12-18 at trainer commit `e4f08f5`. Their combined command wall time was 839.34 seconds (13m 59s), plus about 21 seconds for the two pilots. The repeats spent 794.12 seconds in the trainer epoch loops. Every full run selected epoch 3 by validation Macro-F1. Recomputed scores using the shared evaluator matched the saved results on all 2,033 validation samples per run.
+All four repeats completed on 2026-12-18 at trainer commit `b68c8b2`. Their combined command wall time was 839.34 seconds (13m 59s), plus about 21 seconds for the two pilots. The repeats spent 794.12 seconds in the trainer epoch loops. Every full run selected epoch 3 by validation Macro-F1. Recomputed scores using the shared evaluator matched the saved results on all 2,033 validation samples per run.
 
 | Encoder | Seed 42 | Seed 43 | Seed 44 | Mean Macro-F1 | Sample SD |
 |---|---:|---:|---:|---:|---:|
