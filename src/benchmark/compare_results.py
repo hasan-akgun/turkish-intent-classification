@@ -48,6 +48,31 @@ def collect(split, pairs):
     return pd.DataFrame(rows).fillna(NA)
 
 
+def paired_subset(split, llm_run):
+    """Score local models and the LLM on exactly the same rows (the LLM run's sample IDs), with and without train duplicates."""
+    from sklearn.metrics import accuracy_score, f1_score
+
+    from src.llm.prompts import ALL_LABELS
+
+    data = ROOT / "data" / "processed"
+    gold = pd.read_csv(data / f"{split}.csv", dtype=str, keep_default_na=False)
+    train_texts = set(pd.read_csv(data / "train.csv", dtype=str, keep_default_na=False)["text"].str.lower().str.strip())
+    gold["train_duplicate"] = gold["text"].str.lower().str.strip().isin(train_texts)
+    llm = pd.read_csv(OUTPUTS / "llm" / llm_run / f"{split}_predictions_all.csv", dtype=str, keep_default_na=False)
+    llm["predicted_label"] = llm["predicted_label"].where(llm["status"] == "ok", "__INVALID__")  # failures stay wrong
+    sources = {llm_run: llm[["sample_id", "predicted_label"]]}
+    for path in sorted((OUTPUTS / "predictions").glob(f"*_{split}.csv")):
+        sources[path.name[:-len(f"_{split}.csv")]] = pd.read_csv(path, dtype=str, keep_default_na=False)[["sample_id", "predicted_label"]]
+    ids = set(llm["sample_id"])
+    rows = []
+    for name, preds in sources.items():
+        merged = gold[gold["sample_id"].isin(ids)].merge(preds, on="sample_id", how="left").fillna({"predicted_label": "__INVALID__"})
+        for scope, part in (("all rows", merged), ("excluding train duplicates", merged[~merged["train_duplicate"]])):
+            rows.append({"model": name, "scope": scope, "n": len(part), "accuracy": accuracy_score(part["label"], part["predicted_label"]),
+                         "macro_f1_60": f1_score(part["label"], part["predicted_label"], labels=ALL_LABELS, average="macro", zero_division=0)})
+    return pd.DataFrame(rows)
+
+
 def plot(table, path):
     numeric = table[pd.to_numeric(table["p50_ms"], errors="coerce").notna()].copy()
     if numeric.empty:
@@ -72,7 +97,14 @@ def main():
     parser.add_argument("--split", choices=["validation", "test"], default="validation")
     parser.add_argument("--pair", action="append", default=[], help="model=benchmark_run_name")
     parser.add_argument("--out", default="results/llm_benchmark")
+    parser.add_argument("--paired-llm-run", help="LLM run name; also score all local prediction files on exactly its rows")
     args = parser.parse_args()
+    if args.paired_llm_run:
+        paired = paired_subset(args.split, args.paired_llm_run)
+        out_dir = ROOT / args.out
+        out_dir.mkdir(parents=True, exist_ok=True)
+        paired.to_csv(out_dir / f"paired_subset_{args.split}.csv", index=False)
+        print(paired.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
     pairs = dict(item.split("=", 1) for item in args.pair)
     table = collect(args.split, pairs)
     out = ROOT / args.out

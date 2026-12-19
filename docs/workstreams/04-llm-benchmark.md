@@ -27,6 +27,18 @@ Code on this branch: src/llm/{prompts,evaluate_llm,manual_eval}.py, src/benchmar
 
 First real result (validation only, 300-row seeded subset, zero-shot ID-only, prompt v1-batch, one blind subagent run, model self-reported as claude-sonnet-5-5): accuracy 0.8667, macro_f1_60 0.7320, coverage 1.0. Twelve of the 300 rows have an exact text match in train (all correct); the other 288 give 0.8611. A single run; no seed or repeat variance is known.
 
+### Same-subset comparison (validation, the 300 LLM rows)
+Command: `python -m src.benchmark.compare_results --split validation --paired-llm-run llm_subagent_sonnet55_val300_zeroshot --out results/llm_benchmark`. Local rows use Member 1's bundle baselines_seed42.zip (SHA-256 3af9171a...dea matches checkpoint_manifest.json; the shared evaluator reproduced the three full-validation metrics).
+
+| Model | Accuracy, 300 rows | Macro-F1 (60), 300 rows | Accuracy, 288 non-duplicate rows |
+|---|---:|---:|---:|
+| LLM (claude-sonnet-5-5 subagent, zero-shot) | 0.8667 | 0.7320 | 0.8611 |
+| TF-IDF (charwb35 C5) | 0.7967 | 0.6539 | 0.7882 |
+| BiLSTM (lr 0.002) | 0.7333 | 0.6008 | 0.7257 |
+| TextCNN (lr 0.002) | 0.7267 | 0.6169 | 0.7153 |
+
+Single seed, single LLM run, validation only. Macro-F1 over 60 classes on 300 rows is noisy (few examples per class); read accuracy first. Transformers are not yet included.
+
 ### Benchmark adapters
 src/benchmark/adapters.py wraps Member 1's predict_baselines (tfidf, textcnn, bilstm) and Member 2's TransformerPredictor (distilberturk, berturk). benchmark_models.py reports predict() latency (tokenization included) and, for adapters with prepare/run_prepared (Transformers), an inference-only latency. Tested end to end only for TF-IDF (throwaway model, numbers discarded) and with a dummy adapter; the neural and Transformer adapters are untested because checkpoints and torch/transformers were not available in the build environment.
 
@@ -44,7 +56,7 @@ Add `--device cuda --batch-sizes 1 8 16 32` for a GPU run (use new run names, e.
 ### Not done / depends on others
 - Team freeze (checkpoints, prompts, thresholds, error policy, benchmark settings, checkpoint store) pending; no test-split run by anyone.
 - CPU/GPU benchmark measurements on real checkpoints: not run.
-- Same-subset comparison of the local models on the 300 LLM rows: needs the checkpoint prediction CSVs; not implemented in compare_results yet.
+- Same-subset comparison of the Transformer models on the 300 LLM rows: needs Member 2's validation prediction CSVs (outputs/predictions/transformer_freeze/). Baselines are done, see below.
 - UNKNOWN-enabled LLM run on ID + OOD validation: needs Member 3's reviewed data/ood/validation.csv. Disclose that the OOD pool is LLM-drafted and annotator_1 labels are model-assisted.
 - Prompt v2 (add Member 3's broad-label notes) not written. Tune on validation only and re-run before freezing.
 - Offline LLM fallback experiment: needs LLM answers for the routed rows and Member 3's thresholds.
