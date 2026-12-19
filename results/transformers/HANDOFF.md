@@ -11,7 +11,9 @@ The [freeze manifest](freeze_manifest.json) records the pinned model/tokenizer r
 
 ## Get the artifacts
 
-Use a checkout that includes `src/models/predict_transformer.py` and the official `configs/label_to_id.json`. Member 2 staged `transformer-freeze-2026-12-18-v2.zip` under the source workspace's ignored `outputs/handoff/` directory. The team store location is pending. Once the bundle is available, verify its hash against `handoff_bundle.sha256` in the manifest and extract it at the repository root. Preserve the `outputs/` paths inside the ZIP.
+Member 2 shared the v2 checkpoint bundle with the team on WhatsApp. Anyone with the Drive link can view it. The archive size and SHA-256 reported by Drive match the freeze manifest. [Download the checkpoint bundle](https://drive.google.com/file/d/1xcfdLmdvtZqPjidzD6daaNjPEeSBX0_n/view)
+
+Use a checkout that includes `src/models/predict_transformer.py` and the official `configs/label_to_id.json`. Verify the downloaded archive against `handoff_bundle.sha256` in the manifest, then extract it at the repository root. Preserve the `outputs/` paths inside the ZIP.
 
 Each `outputs/transformer/<run>/` contains `best/` with the weights and tokenizer, `summary.json` with the token limit and training metadata, and `history.csv`. The bundle also contains ID validation predictions in `outputs/predictions/transformer_freeze/` and JSON metrics, per-class reports, and confusion matrices in `outputs/metrics/<run>_freeze_reload/`.
 
