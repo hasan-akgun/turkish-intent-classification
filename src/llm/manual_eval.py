@@ -19,7 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.llm.evaluate_llm import compute_metrics, git_commit
-from src.llm.prompts import ALL_LABELS, PROMPT_VERSION, build_system_prompt, prompt_manifest, select_few_shot
+from src.llm.prompts import ALL_LABELS, PROMPT_VERSION, UNKNOWN_LABEL, build_system_prompt, prompt_manifest, select_few_shot
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "processed"
@@ -33,21 +33,24 @@ Output format: for EVERY input line return exactly one JSON object on its own li
 Do not skip, merge, reorder or add lines. Do not add commentary, code fences or explanations. Classify each utterance independently."""
 
 
-def load_subset(split, n, seed):
+def load_subset(split, n, seed, input_csv=None):
+    if input_csv:  # unlabeled OOD rows (sample_id,text[,...]); all rows, no sampling
+        frame = pd.read_csv(input_csv, dtype=str, keep_default_na=False)
+        return frame.assign(label=frame["label"] if "label" in frame else "")
     frame = pd.read_csv(DATA_DIR / f"{split}.csv", dtype=str, keep_default_na=False)
     return frame.sample(n=min(n, len(frame)), random_state=seed).reset_index(drop=True)  # same sampling as evaluate_llm.py
 
 
-def batch_system_prompt(mode, seed):
+def batch_system_prompt(mode, seed, allow_unknown=False):
     few_shot = select_few_shot(1, seed) if mode == "few-shot" else None
-    single = build_system_prompt(False, few_shot)
+    single = build_system_prompt(allow_unknown, few_shot)
     single = single.replace('Respond with only a JSON object on one line: {"intent": "<intent name>"}. No other text.', "")
     return single.strip() + "\n\n" + BATCH_RULES, few_shot
 
 
 def package(args):
-    subset = load_subset(args.split, args.n, args.seed)
-    system, few_shot = batch_system_prompt(args.mode, args.seed)
+    subset = load_subset(args.split, args.n, args.seed, args.input_csv)
+    system, few_shot = batch_system_prompt(args.mode, args.seed, args.allow_unknown)
     if few_shot and args.split == "validation" and set(item["sample_id"] for item in few_shot) & set(subset["sample_id"]):
         raise SystemExit("few-shot examples must come from train only")
     out = PACKAGE_DIR / args.name
@@ -110,10 +113,11 @@ def parse_answers(text):
 
 
 def score(args):
-    subset = load_subset(args.split, args.n, args.seed)
+    subset = load_subset(args.split, args.n, args.seed, args.input_csv)
     text = "\n".join(Path(path).read_text(encoding="utf-8") for path in args.responses)
     answers = parse_answers(text)
     expected = set(subset["sample_id"])
+    valid_labels = ALL_LABELS + [UNKNOWN_LABEL] if args.allow_unknown else ALL_LABELS
     records = []
     for row in subset.itertuples():
         found = answers.get(row.sample_id, [])
@@ -124,8 +128,8 @@ def score(args):
             label, status, raw, error = None, "invalid", " | ".join(blob for blob, _ in found), "conflicting duplicate answers"
         else:
             label = found[0][1] if isinstance(found[0][1], str) else None
-            status = "ok" if label in ALL_LABELS else "invalid"
-            raw, error = found[0][0], None if status == "ok" else "label not in the 60 intents"
+            status = "ok" if label in valid_labels else "invalid"
+            raw, error = found[0][0], None if status == "ok" else "label not in the allowed intents"
         records.append({"sample_id": row.sample_id, "label": row.label, "predicted_label": label, "status": status, "raw_response": raw,
                         "input_tokens": None, "output_tokens": None, "latency_ms": None, "attempts": None, "error": error,
                         "model_version": args.model_version})
@@ -138,17 +142,18 @@ def score(args):
             file.write(json.dumps(record, ensure_ascii=False) + "\n")
     valid = frame[(frame["status"] == "ok")]
     valid[["sample_id", "predicted_label"]].to_csv(out / f"{args.split}_predictions_valid_only.csv", index=False, encoding="utf-8")
-    metrics = compute_metrics(frame, False)
-    system, few_shot = batch_system_prompt(args.mode, args.seed)
-    total = len(pd.read_csv(DATA_DIR / f"{args.split}.csv"))
+    labeled = (subset["label"] != "").all()
+    metrics = compute_metrics(frame, args.allow_unknown) if labeled else {"note": "no gold labels (OOD rows); score with src/ood/evaluate_ood.py"}
+    system, few_shot = batch_system_prompt(args.mode, args.seed, args.allow_unknown)
+    total = len(subset) if args.input_csv else len(pd.read_csv(DATA_DIR / f"{args.split}.csv"))
     summary = {"run_name": args.run_name, "split": args.split, "provider": "manual-chat", "model_version": args.model_version,
-               "run_date": args.run_date, "mode": args.mode, "allow_unknown": False, "prompt_version": BATCH_PROMPT_VERSION, "seed": args.seed,
+               "run_date": args.run_date, "mode": args.mode, "allow_unknown": args.allow_unknown, "prompt_version": BATCH_PROMPT_VERSION, "seed": args.seed,
                "subset": f"{len(frame)}/{total} examples (seeded sample)", "metrics": metrics,
                "unexpected_sample_ids_in_answers": sorted(set(answers) - expected),
                "tokens": None, "latency_ms_incl_network_and_retries": None,
                "pricing": {"estimated_cost_usd": None, "note": "subscription chat; tokens, latency and cost not measurable"},
                "git_commit": git_commit(), "responses_files": [str(p) for p in args.responses],
-               "prompt": {**prompt_manifest(False, few_shot), "system_prompt": system}}
+               "prompt": {**prompt_manifest(args.allow_unknown, few_shot), "system_prompt": system}}
     (out / f"{args.split}_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(metrics, ensure_ascii=False, indent=2))
     print(f"Saved to {out}")
@@ -163,6 +168,8 @@ def main():
         p.add_argument("--n", type=int, default=300)
         p.add_argument("--mode", choices=["zero-shot", "few-shot"], default="zero-shot")
         p.add_argument("--seed", type=int, default=42)
+        p.add_argument("--allow-unknown", action="store_true", help="UNKNOWN-enabled prompt (OOD-style)")
+        p.add_argument("--input-csv", help="unlabeled utterance CSV (e.g. data/ood/validation.csv) instead of a processed split")
     sub.choices["package"].add_argument("--name", required=True)
     sub.choices["package"].add_argument("--pilot", type=int, default=30)
     sub.choices["score"].add_argument("--responses", nargs="+", required=True)
