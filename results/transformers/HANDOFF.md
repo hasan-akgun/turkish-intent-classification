@@ -11,19 +11,21 @@ The [freeze manifest](freeze_manifest.json) records the pinned model/tokenizer r
 
 ## Get the artifacts
 
-Use a checkout that includes `src/models/predict_transformer.py` and the official `configs/label_to_id.json`. Member 2 staged `transformer-freeze-2026-12-18.zip` under the source workspace's ignored `outputs/handoff/` directory. The team store location is pending. Once the bundle is available, verify its hash against `handoff_bundle.sha256` in the manifest and extract it at the repository root. Preserve the `outputs/` paths inside the ZIP.
+Use a checkout that includes `src/models/predict_transformer.py` and the official `configs/label_to_id.json`. Member 2 staged `transformer-freeze-2026-12-18-v2.zip` under the source workspace's ignored `outputs/handoff/` directory. The team store location is pending. Once the bundle is available, verify its hash against `handoff_bundle.sha256` in the manifest and extract it at the repository root. Preserve the `outputs/` paths inside the ZIP.
 
 Each `outputs/transformer/<run>/` contains `best/` with the weights and tokenizer, `summary.json` with the token limit and training metadata, and `history.csv`. The bundle also contains ID validation predictions in `outputs/predictions/transformer_freeze/` and JSON metrics, per-class reports, and confusion matrices in `outputs/metrics/<run>_freeze_reload/`.
 
 ## Member 3 · Validation OOD scoring
 
-Use the packaged ID validation prediction files. When the reviewed OOD validation CSV is available, run the same selected checkpoints on its `sample_id,text` columns. Additional columns such as `ood_type` and `group_id` stay in the OOD dataset for evaluation and can be joined by `sample_id`.
+The bundle contains `outputs/predictions/transformer_freeze/<run>_validation_logits.csv` for each selected checkpoint. Each file has all 2,033 ID validation examples and 60 raw `logit_<intent>` columns in ascending numeric label ID order. Use those files as `--id-val` for energy scoring. The original `<run>_validation.csv` files are also available for MSP. Both exports reproduced the original ID validation labels, confidences and shared-evaluator metrics. To reproduce the ID exports, use the inference command below with `--input data/processed/validation.csv` and a new output path.
+
+When the reviewed OOD validation CSV is available, run the same selected checkpoints on its `sample_id,text` columns. The example exports logits for energy scoring and also includes the confidence used by MSP. Additional columns such as `ood_type` and `group_id` stay in the OOD dataset and can be joined by `sample_id`.
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
 foreach ($model in 'distilberturk', 'berturk') {
     $run = "${model}_sweep_lr3e5_bs16_seed42"
-    python -m src.models.predict_transformer --run-dir "outputs/transformer/$run" --input data/ood/validation.csv --output "outputs/predictions/transformer_freeze/${run}_ood_validation.csv" --device cuda --batch-size 16 --threads 4
+    python -m src.models.predict_transformer --run-dir "outputs/transformer/$run" --input data/ood/validation.csv --output "outputs/predictions/transformer_freeze/${run}_ood_validation_logits.csv" --device cuda --batch-size 16 --threads 4 --include-logits
 }
 ```
 
