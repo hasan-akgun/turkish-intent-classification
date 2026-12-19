@@ -30,7 +30,7 @@
   },
   "git_commit": "a1d37399f99a08bd55d179e380ebe9050b759391",
   "responses_files": [
-    "C:/Users/Ayanoglu/AppData/Local/Temp/claude/s/799108562400/scratchpad/codexrun/codex_val300_v2.answers.txt"
+    "codex_val300_v2.answers.txt"
   ],
   "prompt": {
     "prompt_version": "v2",

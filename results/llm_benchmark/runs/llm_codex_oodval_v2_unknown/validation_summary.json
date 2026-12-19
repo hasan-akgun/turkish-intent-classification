@@ -21,7 +21,7 @@
   },
   "git_commit": "0b09def73024f6a342218c1289b028ec79c79113",
   "responses_files": [
-    "C:/Users/Ayanoglu/AppData/Local/Temp/claude/s/799108562400/scratchpad/codexrun/ood_val_v2_unknown.answers.txt"
+    "ood_val_v2_unknown.answers.txt"
   ],
   "prompt": {
     "prompt_version": "v2",
