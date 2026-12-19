@@ -3,15 +3,52 @@
 Branch: feature/ood-detection. Read AGENTS.md and ../EXPERIMENT_PROTOCOL.md first.
 
 ## Tasks
-- [ ] Write annotation policy using all 60 supported intent labels. ID is a supported request; OOD is unsupported. Typos alone do not make an ID request OOD. Keep ambiguous and multi-intent utterances separate.
-- [ ] Build approximately 400 human-reviewed OOD examples: 200 validation and 200 test, each balanced near/far. Near = similar assistant language but unsupported operation; far = unrelated domain. Store sample_id,text,ood_type,source,group_id.
-- [ ] Have two team members independently review each example; third adjudicates disagreements. Keep provenance and group paraphrases; prevent cross-split group leakage. Document synthetic source and human verification if used.
-- [ ] Implement MSP rejection (confidence = max softmax, ood_score = 1-confidence). Select threshold on validation only according to an agreed acceptance target. Begin with synthetic scores or pilot predictions while models are pending.
-- [ ] Calculate ID false rejection, OOD false acceptance, coverage, accepted accuracy, AUROC/AUPR (OOD positive) and near/far breakdown. Energy score and temperature scaling are additional targets, not required for initial MSP.
-- [ ] Integrate arbitrary-text predictions from Members 1/2 and UNKNOWN decisions from Member 4. No AUROC for LLM without continuous scores; never count API failures as valid rejections. Freeze dataset/thresholds before test.
+- [x] Write annotation policy using all 60 supported intent labels. ID is a supported request; OOD is unsupported. Typos alone do not make an ID request OOD. Keep ambiguous and multi-intent utterances separate.
+- [~] Build approximately 400 human-reviewed OOD examples: 200 validation and 200 test, each balanced near/far. Near = similar assistant language but unsupported operation; far = unrelated domain. Store sample_id,text,ood_type,source,group_id.
+- [~] Have two team members independently review each example; third adjudicates disagreements. Keep provenance and group paraphrases; prevent cross-split group leakage. Document synthetic source and human verification if used.
+- [x] Implement MSP rejection (confidence = max softmax, ood_score = 1-confidence). Select threshold on validation only according to an agreed acceptance target. Begin with synthetic scores or pilot predictions while models are pending.
+- [x] Calculate ID false rejection, OOD false acceptance, coverage, accepted accuracy, AUROC/AUPR (OOD positive) and near/far breakdown. Energy score and temperature scaling are additional targets, not required for initial MSP.
+- [~] Integrate arbitrary-text predictions from Members 1/2 and UNKNOWN decisions from Member 4. No AUROC for LLM without continuous scores; never count API failures as valid rejections. Freeze dataset/thresholds before test.
 
 ## Proposed files
 data/ood/validation.csv, data/ood/test.csv, src/ood/prepare_ood.py, src/ood/detect_ood.py, src/ood/evaluate_ood.py. Also provide annotation policy and review records. Keep separate from existing strict ID evaluator.
 
 ## Handoff and acceptance
 Share OOD schema and annotation policy early with all members; request reusable inference and scores from model owners. Provide Member 4 frozen thresholds, OOD metric definitions, final decisions and near/far results. Done when both splits and annotation evidence exist, leakage checks pass, MSP and evaluator work, and per-model decision tables and error examples are reproducible. All members contribute to annotation review.
+
+## Status (2026-12-19)
+- Annotation policy: draft v0.2 in `docs/ood/annotation_policy.md`, pending team approval.
+- Candidate pool: `data/ood/raw_pool.csv`, 457 rows in 153 paraphrase groups (229 proposed near, 228 proposed far).
+  Most candidates were drafted with an LLM assistant and are marked `llm_assisted`.
+- `annotator_1` (Member 3) is filled with model-assisted labels: an LLM assistant proposed a label for every row and
+  Member 3 reviewed them (219 near, 226 far, 12 ambiguous). Report this as model-assisted, not as an independent
+  blind human label. `annotator_2` and `adjudicated` are empty, so `data/ood/validation.csv` and `test.csv` are not
+  built yet.
+- Code: `prepare_ood.py`, `detect_ood.py` (MSP and energy), `evaluate_ood.py` and `annotation_sheets.py` with tests in
+  `tests/ood/`.
+- Member 1's `baselines_seed42.zip` was checked: the archive and checkpoint SHA-256 values match
+  `results/baselines/checkpoint_manifest.json`, and `predict_baselines.py` reproduced all 2,033 validation labels of
+  TF-IDF, TextCNN and BiLSTM. Member 2's v2 bundle was run locally on a trial OOD file with `--include-logits`.
+  No OOD results are committed until the reviewed splits exist.
+
+## Notes for the team
+1. **Second annotator needed (anyone except Member 3).** Open `data/ood/review/annotator_2.xlsx`, choose `near`,
+   `far`, `id` or `ambiguous` for each of the 457 rows (about 40 to 60 minutes; rules are on the `Kurallar` sheet),
+   and do not look at the `annotator_1` column of the pool. Save the sheet as CSV and run
+   `python src/ood/annotation_sheets.py merge --annotator annotator_2 --sheet <your file>.csv`, or send the file to
+   Member 3. A third member then adjudicates only the disagreements
+   (`annotation_sheets.py export --annotator adjudicated --disagreements-only`).
+2. **ID acceptance target.** Proposed: accept 95% of ID validation (`--id-accept-target 0.95`), one threshold per
+   model selected on validation only. Please object in the PR or the group before the freeze.
+3. **Decision needed on code and maths requests.** Train labels some help requests as `general_quirky`
+   (`kodlama hatalarını ayıklama konusunda yardımcı olmanı istiyorum`). Proposal: concrete code, writing and maths
+   task requests count as far OOD; annotators may mark borderline ones `ambiguous`.
+4. **Member 4, invalid LLM answers.** `evaluate_ood.py` never counts `status` invalid or error as a rejection or an
+   acceptance. They stay in the denominator and are reported as `id_failure_rate` and `ood_failure_rate`, matching
+   `docs/EXPERIMENT_PROTOCOL.md`. UNKNOWN from the LLM is a rejection; no AUROC is computed for LLM decisions. The
+   reviewed `data/ood/validation.csv` follows once the second annotation is done.
+5. **Member 1.** The bundle works in the OOD pipeline. Note: the `label_to_id.json` SHA-256 in
+   `checkpoint_manifest.json` matches the file with Windows (CRLF) line endings; on macOS or Linux checkouts the hash
+   check reports a mismatch although the content is identical.
+6. **Member 2.** Thanks for adding the ID validation logits; the v2 bundle works with `detect_ood.py` for both MSP and
+   energy.
