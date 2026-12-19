@@ -310,6 +310,8 @@
     "revision": 2,
     "updated_on": "2026-12-19",
     "contents": "Selected checkpoints and tokenizers, run summaries and histories, ID validation predictions with and without logits, and shared-evaluator reports",
-    "distribution_status": "staged_locally_pending_agreed_team_store"
+    "distribution_status": "shared_with_team",
+    "shared_via": "WhatsApp",
+    "download_url": "https://drive.google.com/file/d/1xcfdLmdvtZqPjidzD6daaNjPEeSBX0_n/view"
   }
 }
