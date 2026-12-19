@@ -160,3 +160,7 @@ After team freeze, use the [final evaluation instructions](../../results/baselin
 
 ## Handoff and acceptance
 Member 3 needs loaders, confidence and optionally logits for ID/OOD. Member 4 needs checkpoint access, prediction CSVs, parameter counts, size, timing and commands. Done when TF-IDF code, all three model results, neural best.pt/history.csv/summary.json, learning curves, evaluator reports and reproducible inference are available. Document blockers instead of marking unfinished work done.
+
+## Team annotation support
+
+On 2026-12-19, Member 1 approved an AI-assisted annotation draft for all 457 shuffled examples from the Member 3 workbook at commit `8c9e7e7`. The draft contains 214 near, 225 far and 18 ambiguous suggestions. The Excel workbook, compatible `row_id,text,label` CSV and provenance JSON are available for separate handoff to Member 3. The original blank sheet is preserved. The draft approval does not establish independent blind human annotation or verified per-row human review. Member 3 retains ownership of the OOD pool, review decisions and dataset freeze.
