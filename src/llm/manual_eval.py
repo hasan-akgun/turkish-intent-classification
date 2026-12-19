@@ -140,7 +140,7 @@ def score(args):
     with open(out / f"{args.split}_responses.jsonl", "w", encoding="utf-8") as file:
         for record in records:
             file.write(json.dumps(record, ensure_ascii=False) + "\n")
-    valid = frame[(frame["status"] == "ok")]
+    valid = frame[(frame["status"] == "ok") & frame["predicted_label"].isin(ALL_LABELS)]  # closed-set labels only; UNKNOWN stays in predictions_all.csv
     valid[["sample_id", "predicted_label"]].to_csv(out / f"{args.split}_predictions_valid_only.csv", index=False, encoding="utf-8")
     labeled = (subset["label"] != "").all()
     metrics = compute_metrics(frame, args.allow_unknown) if labeled else {"note": "no gold labels (OOD rows); score with src/ood/evaluate_ood.py"}
@@ -148,7 +148,7 @@ def score(args):
     total = len(subset) if args.input_csv else len(pd.read_csv(DATA_DIR / f"{args.split}.csv"))
     summary = {"run_name": args.run_name, "split": args.split, "provider": "manual-chat", "model_version": args.model_version,
                "run_date": args.run_date, "mode": args.mode, "allow_unknown": args.allow_unknown, "prompt_version": BATCH_PROMPT_VERSION, "seed": args.seed,
-               "subset": f"{len(frame)}/{total} examples (seeded sample)", "metrics": metrics,
+               "subset": f"{len(frame)}/{total} examples ({'full ' + args.split + ' split' if len(frame) == total else 'seeded sample'})", "metrics": metrics,
                "unexpected_sample_ids_in_answers": sorted(set(answers) - expected),
                "tokens": None, "latency_ms_incl_network_and_retries": None,
                "pricing": {"estimated_cost_usd": None, "note": "subscription chat; tokens, latency and cost not measurable"},

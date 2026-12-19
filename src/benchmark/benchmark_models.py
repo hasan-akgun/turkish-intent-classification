@@ -108,7 +108,7 @@ def main():
     parser.add_argument("--threads", type=int, default=4, help="fixed CPU thread count (recorded)")
     parser.add_argument("--batch-sizes", type=int, nargs="+", default=[1], help="CPU: 1; GPU: 1 8 16 32 if feasible")
     parser.add_argument("--n-examples", type=int, default=500)
-    parser.add_argument("--warmup", type=int, default=20)
+    parser.add_argument("--warmup", type=int, default=20, help="number of examples in the single warm-up call")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--run-name", required=True)
     args = parser.parse_args()
@@ -153,7 +153,7 @@ def main():
         "examples_timed": len(texts), "timing_scope": "adapter.predict() wall time per call, includes tokenization/preprocessing; excludes load and warm-up",
         "load_time_s": round(load_s, 3), "warmup_time_s": round(warmup_s, 3), "latency": results, "latency_inference_only": inference_only,
         "rss_after_load_mb": round(rss_after_load / 1e6, 1), "rss_delta_load_mb": round((rss_after_load - rss_before) / 1e6, 1),
-        "rss_peak_mb": round(process.memory_info().rss / 1e6, 1), "vram": vram if vram else "unavailable (CPU run)",
+        "rss_end_mb": round(process.memory_info().rss / 1e6, 1), "vram": vram if vram else "unavailable (CPU run)",
         "parameter_count": getattr(adapter, "parameter_count", None),
         "checkpoint_size_mb": checkpoint_size_mb(getattr(adapter, "checkpoint_path", None)),
         "hardware": hardware_info(),

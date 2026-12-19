@@ -10,6 +10,7 @@ Usage: python -m src.benchmark.compare_results --split validation --pair textcnn
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -40,7 +41,9 @@ def collect(split, pairs):
     for summary_path in sorted((OUTPUTS / "llm").glob(f"*/{split}_summary.json")):
         s = load_json(summary_path)
         m = s["metrics"]
-        rows.append({"model": f"{s['run_name']} ({s['model_version']})", "kind": "llm", "scope": s["subset"] + f", {s['mode']}",
+        if "accuracy_failures_incorrect" not in m:  # unlabeled OOD run: scored with src/ood/evaluate_ood.py instead
+            continue
+        rows.append({"model": f"{s['run_name']} ({s['model_version']})", "kind": "llm", "scope": re.sub(r"^(\d+)/\1 examples \(seeded sample\)", r"\1/\1 examples (full validation split)", s["subset"]) + f", {s['mode']}" + (", UNKNOWN-enabled" if s.get("allow_unknown") else ""),
                      "accuracy": m["accuracy_failures_incorrect"], "macro_f1_60": m["macro_f1_60_failures_incorrect"], "coverage": m["coverage"],
                      "p50_ms": (s["latency_ms_incl_network_and_retries"] or {}).get("p50", NA), "p95_ms": (s["latency_ms_incl_network_and_retries"] or {}).get("p95", NA),
                      "params": NA, "checkpoint_mb": NA, "cost_usd": s["pricing"]["estimated_cost_usd"] if s["pricing"]["estimated_cost_usd"] is not None else NA,
