@@ -1,0 +1,97 @@
+{
+  "run_name": "bench_berturk_gpu_b",
+  "adapter": "src.benchmark.adapters:berturk",
+  "split": "validation",
+  "device": "cuda",
+  "threads": 4,
+  "examples_timed": 500,
+  "timing_scope": "adapter.predict() wall time per call, includes tokenization/preprocessing; excludes load and warm-up",
+  "load_time_s": 4.598,
+  "warmup_time_s": 0.186,
+  "latency": [
+    {
+      "batch_size": 1,
+      "calls": 500,
+      "p50_ms": 11.77624999991167,
+      "p95_ms": 12.512009999795737,
+      "p99_ms": 13.050048999843966,
+      "throughput_examples_per_s": 83.67865702041911
+    },
+    {
+      "batch_size": 8,
+      "calls": 63,
+      "p50_ms": 13.68529999990642,
+      "p95_ms": 14.413920000015423,
+      "p99_ms": null,
+      "throughput_examples_per_s": 575.2037486712575
+    },
+    {
+      "batch_size": 16,
+      "calls": 32,
+      "p50_ms": 17.57950000001074,
+      "p95_ms": 20.595830000092974,
+      "p99_ms": null,
+      "throughput_examples_per_s": 876.7509154172287
+    },
+    {
+      "batch_size": 32,
+      "calls": 16,
+      "p50_ms": 31.018549999998868,
+      "p95_ms": 36.39084999997522,
+      "p99_ms": null,
+      "throughput_examples_per_s": 996.2229204191152
+    }
+  ],
+  "latency_inference_only": [
+    {
+      "batch_size": 1,
+      "calls": 500,
+      "p50_ms": 9.027399999922636,
+      "p95_ms": 12.963085000069439,
+      "p99_ms": 13.267053999657037,
+      "throughput_examples_per_s": 104.05417326656298
+    },
+    {
+      "batch_size": 8,
+      "calls": 63,
+      "p50_ms": 10.339699999803997,
+      "p95_ms": 11.420410000255288,
+      "p99_ms": null,
+      "throughput_examples_per_s": 761.2325573067482
+    },
+    {
+      "batch_size": 16,
+      "calls": 32,
+      "p50_ms": 14.820900000131587,
+      "p95_ms": 18.145475000119404,
+      "p99_ms": null,
+      "throughput_examples_per_s": 1027.7321179211472
+    },
+    {
+      "batch_size": 32,
+      "calls": 16,
+      "p50_ms": 27.691850000110207,
+      "p95_ms": 32.17309999979534,
+      "p99_ms": null,
+      "throughput_examples_per_s": 1116.7265083175273
+    }
+  ],
+  "rss_after_load_mb": 897.9,
+  "rss_delta_load_mb": 298.5,
+  "rss_peak_mb": 1294.8,
+  "vram": {
+    "max_allocated_mb": 474.0
+  },
+  "parameter_count": 110663484,
+  "checkpoint_size_mb": 443.44,
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cores": 12,
+    "ram_total_gb": 14.88,
+    "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "torch": "2.14.1+cu130"
+  },
+  "precision": "float32"
+}

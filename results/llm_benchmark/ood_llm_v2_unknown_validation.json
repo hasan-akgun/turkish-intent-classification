@@ -1,0 +1,29 @@
+{
+  "overall": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.019675356615838663,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9803246433841614,
+    "ood_false_acceptance_rate": 0.0,
+    "ood_correct_rejection_rate": 1.0,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.8926241846462619,
+    "end_to_end_accuracy": 0.8750614854894245
+  },
+  "near": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.0,
+    "ood_correct_rejection_rate": 1.0,
+    "ood_failure_rate": 0.0
+  },
+  "far": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.0,
+    "ood_correct_rejection_rate": 1.0,
+    "ood_failure_rate": 0.0
+  },
+  "name": "llm_codex_v2_unknown_validation",
+  "split": "validation",
+  "note": "No continuous ood_score: decision rates only, AUROC/AUPR not computed."
+}

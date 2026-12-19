@@ -1,0 +1,47 @@
+{
+  "run_name": "bench_berturk_cpu4_a",
+  "adapter": "src.benchmark.adapters:berturk",
+  "split": "validation",
+  "device": "cpu",
+  "threads": 4,
+  "examples_timed": 500,
+  "timing_scope": "adapter.predict() wall time per call, includes tokenization/preprocessing; excludes load and warm-up",
+  "load_time_s": 3.787,
+  "warmup_time_s": 0.317,
+  "latency": [
+    {
+      "batch_size": 1,
+      "calls": 500,
+      "p50_ms": 32.481500000130836,
+      "p95_ms": 39.85591499981638,
+      "p99_ms": 41.47800499989444,
+      "throughput_examples_per_s": 30.15095037120638
+    }
+  ],
+  "latency_inference_only": [
+    {
+      "batch_size": 1,
+      "calls": 500,
+      "p50_ms": 28.699299999971117,
+      "p95_ms": 33.34620999971776,
+      "p99_ms": 35.167991000180336,
+      "throughput_examples_per_s": 34.43609889414715
+    }
+  ],
+  "rss_after_load_mb": 897.2,
+  "rss_delta_load_mb": 623.5,
+  "rss_peak_mb": 915.1,
+  "vram": "unavailable (CPU run)",
+  "parameter_count": 110663484,
+  "checkpoint_size_mb": 443.44,
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cores": 12,
+    "ram_total_gb": 14.88,
+    "gpu": null,
+    "torch": "2.16.0+cpu"
+  },
+  "precision": "float32"
+}
