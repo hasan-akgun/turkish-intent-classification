@@ -46,7 +46,9 @@ Share OOD schema and annotation policy early with all members; request reusable 
 4. **Member 4, invalid LLM answers.** `evaluate_ood.py` never counts `status` invalid or error as a rejection or an
    acceptance. They stay in the denominator and are reported as `id_failure_rate` and `ood_failure_rate`, matching
    `docs/EXPERIMENT_PROTOCOL.md`. UNKNOWN from the LLM is a rejection; no AUROC is computed for LLM decisions. The
-   reviewed `data/ood/validation.csv` follows once the second annotation is done.
+   reviewed `data/ood/validation.csv` follows once the second annotation is done. The review of the prompt v1
+   label descriptions, with suggested v2 wording and an UNKNOWN instruction, is in
+   `docs/ood/label_description_review.md`.
 5. **Member 1.** The bundle works in the OOD pipeline. Note: the `label_to_id.json` SHA-256 in
    `checkpoint_manifest.json` matches the file with Windows (CRLF) line endings; on macOS or Linux checkouts the hash
    check reports a mismatch although the content is identical.
