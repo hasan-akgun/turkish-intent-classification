@@ -7,7 +7,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "ood"))
 from detect_ood import apply_threshold, choose_threshold, ood_scores  # noqa: E402
 from evaluate_ood import compute_metrics  # noqa: E402
-from prepare_ood import assign_splits, cohens_kappa, tr_normalize  # noqa: E402
+from prepare_ood import assign_splits, cohens_kappa, near_duplicates_across_splits, tr_normalize  # noqa: E402
 
 
 def test_turkish_normalisation():
@@ -60,3 +60,24 @@ def test_annotation_sheet_roundtrip():
     merged["annotator_2"] = ["near", "near", "id"]
     adjudication = sheets.export_sheet(merged, "adjudicated", disagreements_only=True)
     assert list(adjudication["text"]) == ["bu kodu düzelt"]
+
+
+def test_mixed_type_group_stays_in_one_split():
+    frame = pd.DataFrame({
+        "ood_type": ["near", "far", "near", "far", "far", "near", "far", "near"],
+        "group_id": ["mix", "mix", "mix", "f1", "f1", "n1", "f2", "n2"],
+        "text": [f"t{i}" for i in range(8)],
+    })
+    for seed in range(20):
+        split = assign_splits(frame, per_type=3, seed=seed)
+        placed = frame.assign(split=split)
+        placed = placed[placed["split"] != "reserve"]
+        assert placed.groupby("group_id")["split"].nunique().max() == 1
+
+
+def test_near_duplicates_across_splits_are_reported():
+    frame = pd.DataFrame({
+        "text": ["uçak modunu aç lütfen", "uçak modunu aç", "bu kodu düzelt"],
+        "split": ["validation", "test", "test"],
+    })
+    assert near_duplicates_across_splits(frame, threshold=0.7) == [["uçak modunu aç lütfen", "uçak modunu aç"]]

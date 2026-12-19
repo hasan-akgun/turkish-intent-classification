@@ -70,14 +70,19 @@ def cohens_kappa(first, second):
 
 
 def assign_splits(frame, per_type, seed):
-    """Assign whole paraphrase groups to validation/test per ood_type; groups that do not fit go to reserve."""
+    """Assign whole paraphrase groups to validation/test; groups that do not fit go to reserve.
+
+    A group is balanced under its majority ood_type, so a group whose rows were adjudicated to different types
+    (one near, one far) still moves as one unit and can never sit in both splits.
+    """
     rng = random.Random(seed)
     split = pd.Series("reserve", index=frame.index)
+    groups = defaultdict(list)
+    for index, group_id in frame["group_id"].items():
+        groups[group_id].append(index)
+    group_type = {g: frame.loc[rows, "ood_type"].value_counts().sort_index().idxmax() for g, rows in groups.items()}
     for ood_type in OOD_TYPES:
-        groups = defaultdict(list)
-        for index, group_id in frame.loc[frame["ood_type"] == ood_type, "group_id"].items():
-            groups[group_id].append(index)
-        order = sorted(groups)
+        order = sorted(g for g, t in group_type.items() if t == ood_type)
         rng.shuffle(order)
         counts = {"validation": 0, "test": 0}
         for group_id in order:
@@ -88,6 +93,20 @@ def assign_splits(frame, per_type, seed):
                     counts[name] += size
                     break
     return split
+
+
+def near_duplicates_across_splits(frame, threshold=0.8):
+    """Pairs of validation/test texts whose word sets overlap by at least `threshold` (Jaccard)."""
+    def words(text):
+        return set(tr_normalize(text).split())
+    val = [(t, words(t)) for t in frame.loc[frame["split"] == "validation", "text"]]
+    test = [(t, words(t)) for t in frame.loc[frame["split"] == "test", "text"]]
+    pairs = []
+    for text_a, a in val:
+        for text_b, b in test:
+            if a and b and len(a & b) / len(a | b) >= threshold:
+                pairs.append([text_a, text_b])
+    return pairs
 
 
 def main(argv=None):
@@ -161,6 +180,7 @@ def main(argv=None):
     report["group_leakage"] = leakage[leakage > 1].index.tolist()
     if report["group_leakage"]:
         sys.exit(f"Paraphrase groups crossed splits: {report['group_leakage']}")
+    report["near_duplicates_across_splits"] = near_duplicates_across_splits(ood)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     report["split_counts"] = {}
@@ -176,6 +196,9 @@ def main(argv=None):
     report["warnings"] = [f"{name}/{t}: {count} < target {args.per_type}"
                           for name, counts in report["split_counts"].items()
                           for t, count in counts.items() if count < args.per_type]
+    if report["near_duplicates_across_splits"]:
+        report["warnings"].append(f"{len(report['near_duplicates_across_splits'])} validation/test text pairs look like "
+                                  "paraphrases from different groups; review near_duplicates_across_splits")
 
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
     Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
