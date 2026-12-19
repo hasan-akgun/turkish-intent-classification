@@ -18,3 +18,6 @@ Request checkpoint access, model loading instructions, parameter counts, predict
 
 ## Additional target
 After core experiments, evaluate offline LLM fallback using cached predictions: route low-confidence inputs to LLM, permit UNKNOWN, compare quality, OOD false acceptance, routing rate, cost and serial latency against always-LLM. Use validation-selected thresholds only.
+
+## Manual chat-based LLM run (added 2026-12-19)
+API runs are replaced by a blind chat run on a subscription model. `python -m src.llm.manual_eval package ...` builds a zip (instructions, utterances without gold labels, PROGRESS.md); `python -m src.llm.manual_eval score ...` scores the pasted answers into outputs/llm/<run>/. Tokens, latency and cost are not measurable in this mode and are reported as unavailable. Only the seeded subset is evaluated and must be reported as a subset. Plumbing verified with simulated answers only; no real model result exists yet.

@@ -42,9 +42,9 @@ def collect(split, pairs):
         m = s["metrics"]
         rows.append({"model": f"{s['run_name']} ({s['model_version']})", "kind": "llm", "scope": s["subset"] + f", {s['mode']}",
                      "accuracy": m["accuracy_failures_incorrect"], "macro_f1_60": m["macro_f1_60_failures_incorrect"], "coverage": m["coverage"],
-                     "p50_ms": s["latency_ms_incl_network_and_retries"]["p50"], "p95_ms": s["latency_ms_incl_network_and_retries"]["p95"],
+                     "p50_ms": (s["latency_ms_incl_network_and_retries"] or {}).get("p50", NA), "p95_ms": (s["latency_ms_incl_network_and_retries"] or {}).get("p95", NA),
                      "params": NA, "checkpoint_mb": NA, "cost_usd": s["pricing"]["estimated_cost_usd"] if s["pricing"]["estimated_cost_usd"] is not None else NA,
-                     "timing": "API round trip incl. network/retries (not comparable to local)"})
+                     "timing": "API round trip incl. network/retries (not comparable to local)" if s["latency_ms_incl_network_and_retries"] else "not measurable (manual chat run)"})
     return pd.DataFrame(rows).fillna(NA)
 
 
