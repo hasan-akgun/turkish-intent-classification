@@ -19,9 +19,9 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 
 - [x] Share the selected checkpoint bundle with the team.
 
-- [ ] Confirm the team freeze.
+- [x] Confirm the combined team freeze and record it in the freeze manifest.
 
-- [ ] Run final test evaluation after the team freezes configurations.
+- [ ] Run final test evaluation after Hasan Akgun explicitly authorizes execution.
 
 ## Implementation files
 - src/models/train_transformer.py — shared fine-tuning entry point and validation prediction export.
@@ -159,7 +159,7 @@ Final ID test evaluation requires a team freeze. Final OOD evaluation also requi
 
 ## Handoff and acceptance
 
-Seed 42, epoch 3 had the highest validation Macro-F1 for both encoders. The [freeze manifest](../../results/transformers/freeze_manifest.json) records the exact selections, provenance, and file hashes. The [handoff for Members 3 and 4](../../results/transformers/HANDOFF.md) links to the checkpoint bundle shared with the team on WhatsApp and provides validation OOD scoring commands and benchmark loading instructions. Final test evaluation remains on hold until the team freeze.
+Seed 42, epoch 3 had the highest validation Macro-F1 for both encoders. The [freeze manifest](../../results/transformers/freeze_manifest.json) records the exact selections, provenance, and file hashes. The [handoff for Members 3 and 4](../../results/transformers/HANDOFF.md) links to the checkpoint bundle shared with the team on WhatsApp and provides validation OOD scoring commands and benchmark loading instructions. Final test evaluation remains on hold pending Hasan Akgun's explicit authorization to run it.
 
 ## Additional target after core delivery
 If time permits, coordinate with Member 1/3/4 on teacher-student distillation and ONNX/INT8. Choose teacher by validation performance, freeze it, cache train-only logits, compare standard vs distilled student at equal training budget. For INT8, verify FP32 ONNX parity before quantization and reselect OOD thresholds on validation. Do not let these targets delay core delivery.
