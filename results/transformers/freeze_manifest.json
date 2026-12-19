@@ -3,9 +3,9 @@
   "prepared_on": "2026-12-18",
   "scope": "Combined team freeze and Transformer checkpoint provenance",
   "team_freeze_status": "confirmed",
-  "test_split_used": false,
+  "test_split_used": true,
   "final_test_authorized": false,
-  "final_test_hold_reason": "Run final test commands only after Hasan Akgun explicitly authorizes execution.",
+  "final_test_hold_reason": "Member 2 completed the explicitly authorized closed-set test runs. Any additional final test execution requires explicit authorization.",
   "selection": {
     "split": "validation",
     "primary_metric": "macro_f1_60",
@@ -234,6 +234,17 @@
       },
       "timing_scope": "adapter.predict() including preprocessing; load and warm-up reported separately",
       "run_conditions": "Use the approved existing results with their documented Balanced power plan, approximately 20% background CPU load, and different CPU/GPU PyTorch builds. LLM chat latency, tokens and cost are unavailable."
+    }
+  },
+  "member_2_final_test": {
+    "status": "completed",
+    "completed_on": "2026-12-19",
+    "scope": "Member 2 closed-set ID test runs only",
+    "results_path": "results/transformers/final_test_results.json",
+    "freeze_commit": "938718b2b321aae65d48e6a91bd471c43e9fed62",
+    "run_names": {
+      "distilberturk": "distilberturk_sweep_lr3e5_bs16_seed42_final_20261219_225533",
+      "berturk": "berturk_sweep_lr3e5_bs16_seed42_final_20261219_225533"
     }
   },
   "models": {
