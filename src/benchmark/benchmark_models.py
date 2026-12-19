@@ -4,8 +4,9 @@ Model owners provide an adapter: a Python factory "package.module:function" that
 object with   load() -> None   and   predict(texts: list[str]) -> list[dict]   (one record per
 input, same order, keys: predicted_label, confidence). Optional attributes: parameter_count,
 checkpoint_path, precision. Loading, warm-up and timed inference are measured separately.
-Latency includes everything inside the adapter's predict() (tokenization included); a
-tokenizer-free, inference-only timing needs a separate adapter hook and is not measured yet.
+Latency of predict() includes tokenization/preprocessing. An adapter may also provide
+prepare(texts) -> prepared and run_prepared(prepared) -> list[dict]; then a second, inference-only
+latency (preprocessing done outside the timer) is reported. Without that hook it is "unavailable".
 
 Smoke test:  python -m src.benchmark.benchmark_models --adapter src.benchmark.benchmark_models:dummy_adapter --run-name bench_dummy
 """
@@ -37,6 +38,12 @@ class DummyAdapter:
     def predict(self, texts):
         return [{"predicted_label": "general_quirky", "confidence": None} for _ in texts]
 
+    def prepare(self, texts):
+        return list(texts)
+
+    def run_prepared(self, prepared):
+        return self.predict(prepared)
+
 
 def dummy_adapter():
     return DummyAdapter()
@@ -64,16 +71,18 @@ def checkpoint_size_mb(path):
     return round(sum(p.stat().st_size for p in files) / 1e6, 2) if files else None
 
 
-def timed_calls(adapter, texts, batch_size, sync):
+def timed_calls(adapter, texts, batch_size, sync, inference_only=False):
     latencies = []
     for start in range(0, len(texts), batch_size):
         batch = texts[start:start + batch_size]
+        if inference_only:
+            batch = adapter.prepare(batch)  # preprocessing happens outside the timer
         sync()
         t0 = time.perf_counter()
-        out = adapter.predict(batch)
+        out = adapter.run_prepared(batch) if inference_only else adapter.predict(batch)
         sync()
         latencies.append((time.perf_counter() - t0) * 1000)
-        assert len(out) == len(batch), "adapter must return one record per input"
+        assert len(out) == len(texts[start:start + batch_size]), "adapter must return one record per input"
     return latencies
 
 
@@ -130,6 +139,9 @@ def main():
     warmup_s = time.perf_counter() - t0
 
     results = [percentile_summary(timed_calls(adapter, texts, bs, sync), bs, len(texts)) for bs in args.batch_sizes]
+    has_hook = hasattr(adapter, "prepare") and hasattr(adapter, "run_prepared")
+    inference_only = ([percentile_summary(timed_calls(adapter, texts, bs, sync, inference_only=True), bs, len(texts)) for bs in args.batch_sizes]
+                      if has_hook else "unavailable (adapter has no prepare/run_prepared hook)")
     vram = None
     if args.device == "cuda":
         import torch
@@ -138,7 +150,7 @@ def main():
     summary = {
         "run_name": args.run_name, "adapter": args.adapter, "split": args.split, "device": args.device, "threads": args.threads,
         "examples_timed": len(texts), "timing_scope": "adapter.predict() wall time per call, includes tokenization/preprocessing; excludes load and warm-up",
-        "load_time_s": round(load_s, 3), "warmup_time_s": round(warmup_s, 3), "latency": results,
+        "load_time_s": round(load_s, 3), "warmup_time_s": round(warmup_s, 3), "latency": results, "latency_inference_only": inference_only,
         "rss_after_load_mb": round(rss_after_load / 1e6, 1), "rss_delta_load_mb": round((rss_after_load - rss_before) / 1e6, 1),
         "rss_peak_mb": round(process.memory_info().rss / 1e6, 1), "vram": vram if vram else "unavailable (CPU run)",
         "parameter_count": getattr(adapter, "parameter_count", None),

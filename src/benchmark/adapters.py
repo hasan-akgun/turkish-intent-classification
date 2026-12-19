@@ -58,6 +58,17 @@ class TransformerAdapter:
         self.precision = str(next(self.predictor.model.parameters()).dtype).replace("torch.", "")
         self._torch = torch
 
+    def prepare(self, texts):
+        """Tokenize outside the timer (same truncation as TransformerPredictor)."""
+        return self.predictor.tokenizer(texts, padding=True, truncation=True, max_length=self.predictor.max_length,
+                                        return_tensors="pt").to(self.predictor.device)
+
+    def run_prepared(self, batch):
+        """Forward pass + softmax only; mirrors TransformerPredictor.predict without tokenization."""
+        with self._torch.inference_mode():
+            confidence, prediction = self.predictor.model(**batch).logits.softmax(dim=1).max(dim=1)
+        return [{"predicted_label": self.predictor.labels[i], "confidence": c} for i, c in zip(prediction.tolist(), confidence.tolist())]
+
     def predict(self, texts):
         frame = pd.DataFrame({"sample_id": [str(i) for i in range(len(texts))], "text": texts})
         out = self.predictor.predict(frame, batch_size=max(len(texts), 1))
