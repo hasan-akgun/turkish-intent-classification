@@ -1,0 +1,30 @@
+{
+  "name": "tfidf_charwb35_c5_seed42_msp",
+  "method": "msp",
+  "temperature": 1.0,
+  "criterion": "id_accept",
+  "id_accept_target": 0.95,
+  "ood_score_threshold": 0.8052522253488692,
+  "confidence_threshold": 0.1947477746511308,
+  "score_orientation": "higher ood_score = more OOD-like; accept if ood_score <= threshold",
+  "selected_on": {
+    "id": "predict_baselines --model tfidf on data/processed/validation.csv (matches Member 1 bundle predictions)",
+    "ood": "predict_baselines --model tfidf on data/ood/validation.csv"
+  },
+  "validation_metrics": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.40816326530612246,
+    "ood_correct_rejection_rate": 0.5918367346938775,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9340474015479285,
+    "aupr_ood": 0.5417108171655318
+  },
+  "scored_files": [
+    "outputs/ood/tfidf_charwb35_c5_seed42_msp/scored_id_validation.csv",
+    "outputs/ood/tfidf_charwb35_c5_seed42_msp/scored_ood_validation.csv"
+  ]
+}

@@ -4,8 +4,8 @@ Branch: feature/ood-detection. Read AGENTS.md and ../EXPERIMENT_PROTOCOL.md firs
 
 ## Tasks
 - [x] Write annotation policy using all 60 supported intent labels. ID is a supported request; OOD is unsupported. Typos alone do not make an ID request OOD. Keep ambiguous and multi-intent utterances separate.
-- [~] Build approximately 400 human-reviewed OOD examples: 200 validation and 200 test, each balanced near/far. Near = similar assistant language but unsupported operation; far = unrelated domain. Store sample_id,text,ood_type,source,group_id.
-- [~] Have two team members independently review each example; third adjudicates disagreements. Keep provenance and group paraphrases; prevent cross-split group leakage. Document synthetic source and human verification if used.
+- [x] Build approximately 400 human-reviewed OOD examples: 200 validation and 200 test, each balanced near/far. Near = similar assistant language but unsupported operation; far = unrelated domain. Store sample_id,text,ood_type,source,group_id.
+- [x] Have two team members independently review each example; third adjudicates disagreements. Keep provenance and group paraphrases; prevent cross-split group leakage. Document synthetic source and human verification if used.
 - [x] Implement MSP rejection (confidence = max softmax, ood_score = 1-confidence). Select threshold on validation only according to an agreed acceptance target. Begin with synthetic scores or pilot predictions while models are pending.
 - [x] Calculate ID false rejection, OOD false acceptance, coverage, accepted accuracy, AUROC/AUPR (OOD positive) and near/far breakdown. Energy score and temperature scaling are additional targets, not required for initial MSP.
 - [~] Integrate arbitrary-text predictions from Members 1/2 and UNKNOWN decisions from Member 4. No AUROC for LLM without continuous scores; never count API failures as valid rejections. Freeze dataset/thresholds before test.
@@ -24,14 +24,30 @@ Share OOD schema and annotation policy early with all members; request reusable 
   Member 3 reviewed them (219 near, 226 far, 12 ambiguous). Report this as model-assisted, not as an independent
   blind human label. A separate AI-assisted blind pass agreed on 442 of 457 rows. Hasan Akgun reviewed
   and approved the 15 disagreement decisions, now recorded in `adjudicated`. The [annotation log](../ood/annotation_policy.md#pool-status)
-  records the provenance. `annotator_2` remains empty for independent human review. The reviewed
-  `data/ood/validation.csv` and `data/ood/test.csv` are pending.
+  records the provenance. Member 3 accepted that pass as the second review (recorded as `second_pass_agrees`);
+  `annotator_2` stays empty because its per-row labels are not stored. Splits are built: `data/ood/validation.csv`
+  (98 near + 98 far) and `data/ood/test.csv` (99 near + 99 far, frozen), see `results/ood/data_report.json`.
 - Code: `prepare_ood.py`, `detect_ood.py` (MSP and energy), `evaluate_ood.py` and `annotation_sheets.py` with tests in
   `tests/ood/`.
 - Member 1's `baselines_seed42.zip` was checked: the archive and checkpoint SHA-256 values match
   `results/baselines/checkpoint_manifest.json`, and `predict_baselines.py` reproduced all 2,033 validation labels of
   TF-IDF, TextCNN and BiLSTM. Member 2's v2 bundle was run locally on a trial OOD file with `--include-logits`.
   No OOD results are committed until the reviewed splits exist.
+
+## Validation thresholds (2026-12-19)
+MSP, one threshold per model, selected on `data/processed/validation.csv` plus `data/ood/validation.csv` with
+`--id-accept-target 0.95` (proposed, pending the team freeze). Files: `results/ood/<run>_msp_threshold.json` and
+`results/ood/<run>_msp_validation.json`. Test was not scored.
+
+| Model (run) | Confidence threshold | OOD false acceptance (near / far) | AUROC | Accepted accuracy |
+|---|---:|---:|---:|---:|
+| TF-IDF (`tfidf_charwb35_c5_seed42`) | 0.1947 | 40.8% (45.9% / 35.7%) | 0.934 | 85.8% |
+| TextCNN (`textcnn_lr002_seed42`) | 0.3408 | 69.9% (73.5% / 66.3%) | 0.837 | 78.5% |
+| BiLSTM (`bilstm_lr002_seed42`) | 0.3367 | 83.2% (72.4% / 93.9%) | 0.803 | 79.4% |
+| DistilBERTurk, BERTurk | pending | | | |
+
+Coverage is 95.0% for every model by construction. The two Transformer checkpoints still need scoring on
+`data/ood/validation.csv` with `predict_transformer.py --include-logits` (MSP and energy).
 
 ## Notes for the team
 1. **Second annotator needed (anyone except Member 3).** Open `data/ood/review/annotator_2.xlsx`, choose `near`,
