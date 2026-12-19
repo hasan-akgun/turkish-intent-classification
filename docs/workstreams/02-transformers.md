@@ -21,7 +21,7 @@ Fine-tune lightweight DistilBERTurk and stronger BERTurk encoders on the same 60
 
 - [x] Confirm the combined team freeze and record it in the freeze manifest.
 
-- [ ] Run final test evaluation after Hasan Akgun explicitly authorizes execution.
+- [x] Run both frozen Transformer checkpoints on the official closed-set test split and record the shared-evaluator results after explicit authorization.
 
 ## Implementation files
 - src/models/train_transformer.py — shared fine-tuning entry point and validation prediction export.
@@ -159,7 +159,18 @@ Final ID test evaluation requires a team freeze. Final OOD evaluation also requi
 
 ## Handoff and acceptance
 
-Seed 42, epoch 3 had the highest validation Macro-F1 for both encoders. The [freeze manifest](../../results/transformers/freeze_manifest.json) records the exact selections, provenance, and file hashes. The [handoff for Members 3 and 4](../../results/transformers/HANDOFF.md) links to the checkpoint bundle shared with the team on WhatsApp and provides validation OOD scoring commands and benchmark loading instructions. Final test evaluation remains on hold pending Hasan Akgun's explicit authorization to run it.
+Seed 42, epoch 3 had the highest validation Macro-F1 for both encoders. The [freeze manifest](../../results/transformers/freeze_manifest.json) records the exact selections, provenance, and file hashes. The [handoff for Members 3 and 4](../../results/transformers/HANDOFF.md) links to the checkpoint bundle shared with the team on WhatsApp and provides validation OOD scoring commands and benchmark loading instructions. The authorized Member 2 closed-set test runs are complete. Any additional final test execution requires explicit authorization.
+
+## Final closed-set test results
+
+On 2026-12-19, the shared evaluator scored both frozen seed 42, epoch 3 checkpoints on all 2,974 official MASSIVE tr-TR test examples. Inference ran offline on CUDA with batch size 16 and four PyTorch threads. Each export contained exactly one prediction per official test ID.
+
+| Model | Test examples | Correct | Accuracy | Macro-F1 (60 labels) | Macro-F1 (59 present labels) |
+|---|---:|---:|---:|---:|---:|
+| DistilBERTurk | 2,974 | 2,537 | 85.31% | 0.7702 | 0.7833 |
+| BERTurk | 2,974 | 2,576 | 86.62% | 0.8242 | 0.8382 |
+
+The [results record](../../results/transformers/final_test_results.json) includes the exact commands, environment, and file hashes. Prediction CSVs, per-class reports, confusion matrices, and checkpoint files remain in local `outputs/`.
 
 ## Additional target after core delivery
 If time permits, coordinate with Member 1/3/4 on teacher-student distillation and ONNX/INT8. Choose teacher by validation performance, freeze it, cache train-only logits, compare standard vs distilled student at equal training budget. For INT8, verify FP32 ONNX parity before quantization and reselect OOD thresholds on validation. Do not let these targets delay core delivery.
