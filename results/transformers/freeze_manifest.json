@@ -58,6 +58,16 @@
     "ood_score": "1 - confidence, higher is more OOD-like",
     "optional_logit_order": "ascending numeric label ID"
   },
+  "ood_annotation_review": {
+    "status": "approved",
+    "approved_on": "2026-12-19",
+    "decision_url": "https://github.com/hasan-akgun/turkish-intent-classification/issues/5#issuecomment-7873177019",
+    "method": "Model-assisted annotation with human review and adjudication",
+    "ood_split_commit": "e22513d7acecd8c04628f417d153202278fe9dac",
+    "candidate_count": 457,
+    "second_pass_agreements": 442,
+    "human_adjudications": 15
+  },
   "pending_team_decisions": {
     "member_3": [
       "reviewed OOD splits",
