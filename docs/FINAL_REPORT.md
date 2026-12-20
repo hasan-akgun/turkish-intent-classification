@@ -1,6 +1,6 @@
 # Final report: Turkish intent classification with OOD rejection
 
-The final comparison uses tracked experiment summaries. The team froze model checkpoints, prompts and thresholds before the final runs, and the runs used those frozen settings. See the test run history for the scope of each evaluation.
+We ask when a small task-specific model is worth choosing over a frontier LLM for Turkish intent classification. The final comparison uses tracked experiment summaries. The team froze model checkpoints, prompts and thresholds before the final runs, and the runs used those frozen settings. See the test run history for the scope of each evaluation.
 
 ## Task and data
 Amazon MASSIVE tr-TR, 60 intents: train 11,514, validation 2,033, test 2,974 (59 classes present in test, `cooking_query` has no support; Macro-F1 (60) counts it as 0). OOD sets built by Member 3: validation 196 and test 198 rows, each half near and half far OOD (`data/ood/`, `docs/ood/annotation_policy.md`). Selection metric: Macro-F1 over 60 classes. Thresholds and prompts were chosen on validation only.
@@ -87,6 +87,16 @@ We timed the first 16 utterances from the same seed-42 validation workload in th
 | BERTurk, warmed local CPU | 46.63 ms | 64.09 ms |
 
 Codex timing includes CLI startup, the network request and answer writing. Local timing includes text preprocessing, inference and result assembly. It excludes loading and warm-up. The small subset makes the p95 values descriptive. TF-IDF, TextCNN and BiLSTM remain in the 500-example CPU benchmark. Their frozen checkpoint files were unavailable on this workstation, so they have no matched-subset measurements. [Matched benchmark record](../results/llm_benchmark/runs/matched_validation_batch1_16/benchmark.json)
+
+## When a task-specific model is worth choosing
+
+For this 60-intent task, **BERTurk is a reasonable default when requests mostly fall within the supported intents, fast responses matter, and the application can tolerate the measured accuracy gap.** The frontier LLM is worth considering when individual mistakes are costly or unsupported requests are frequent.
+
+- **Accuracy** — On the same 2,974 closed-set test rows, BERTurk reached **86.62%** accuracy and **82.42%** Macro-F1. ID-only Codex reached **89.54%** accuracy and **86.76%** Macro-F1. The accuracy gap of about 2.9 percentage points amounts to **87 additional errors** for BERTurk on this split. An application should weigh that gap against the consequences of an incorrect intent. [Final comparison](../results/final_test/final_comparison.md)
+- **Latency** — On the same 16 validation utterances at batch size 1 and concurrency 1, BERTurk's median was **46.63 ms** on a warmed local CPU and Codex's was **9.12 s** through a fresh CLI process. The Codex measurement includes startup and network time. These figures describe response times for the tested serving setups. [Matched latency benchmark](../results/llm_benchmark/runs/matched_validation_batch1_16/benchmark.json)
+- **Unsupported requests** — At its validation-selected rejection threshold, BERTurk accepted **68 of 198 OOD requests (34.3%)**. UNKNOWN-enabled Codex rejected **all 198** on this test set. Its original ID run also had **90.55% decision coverage**, with **224 unanswered cases** counted as errors. This small, mostly LLM-drafted OOD set supports the rejection result for these examples. Applications with frequent unsupported requests should weigh false acceptance alongside coverage and failures. [BERTurk OOD results](../results/ood/berturk_energy_test_final.json) · [Codex decision results](../results/ood/llm_codex_v2_unknown_test.json)
+
+The experiments leave quality equivalence, frontier memory use, and dollar savings unverified.
 
 ## Limitations
 1. The original UNKNOWN-enabled ID test retained all 224 credit-related errors in its denominator. The separate follow-up covers those documented groups only.
