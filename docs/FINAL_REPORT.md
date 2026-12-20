@@ -60,6 +60,22 @@ Codex reported 75,300 input tokens, including 12,544 cached input tokens, and 5,
 ## LLM cost and resources
 Codex reported 898,938 tokens for the ID-only test and 624,513 for the UNKNOWN-enabled test packages, for a total of 1,523,451 reported tokens. The UNKNOWN-enabled total comprises 590,397 tokens from the 55 ID groups with token reports and 34,116 from the OOD test. The records contain per-call token totals. The subscription run has no measured USD cost or per-call latency. [Run summaries](../results/llm_benchmark/runs/)
 
+## Frontier LLM latency on the local validation workload
+
+On December 20, 2026, we timed the same 500 MASSIVE validation utterances in the same seed-42 order as the local CPU benchmark. We requested `gpt-6.3-astra` at `xhigh` reasoning effort with the frozen zero-shot, ID-only v2 prompt. Codex CLI `0.174.0-alpha.17` made ten sequential requests of 50 utterances at concurrency 1. Each request used a fresh CLI process. There were no warm-up calls or retries.
+
+| Metric | Result |
+|---|---:|
+| Valid responses | 500 / 500 |
+| Batch latency p50 | 28.11 s |
+| Batch latency p95 | 32.09 s |
+| Total workload wall time | 290.70 s |
+| Effective throughput | 1.72 valid responses/s |
+
+Batch latency includes CLI startup, the subscription request and output writing. It excludes request construction and scoring. The p95 is descriptive across ten requests. The local CPU timings use warmed models at batch size 1 and time `adapter.predict()`. The two sets of timings describe distinct serving configurations. This validation run does not provide a batch-1 LLM latency or a measured speedup over the local models.
+
+Codex reported 149,305 input tokens and 10,237 output tokens across the ten requests, with zero cached input tokens. USD cost remains unavailable. This benchmark used validation inputs only. The held-out comparison remains as published. [Benchmark record](../results/llm_benchmark/runs/frontier_codex_validation_500_bs50_c1/benchmark.json) · [Local CPU reference](../results/llm_benchmark/runs/bench_berturk_cpu4_a/benchmark.json)
+
 ## Limitations
 1. The original UNKNOWN-enabled ID test retained all 224 credit-related errors in its denominator. The separate follow-up covers those documented groups only.
 2. Single seed for the selected checkpoints; one LLM run per mode. The OOD set is small (198) and mostly LLM-drafted with model-assisted annotation, human review and adjudication of 15 disagreements; annotator 2 labels are not stored per row.
