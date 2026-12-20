@@ -1,0 +1,108 @@
+{
+  "run_date": "2026-12-20",
+  "scope": "Retry only: documented missing groups 55-59 of the UNKNOWN-enabled ID test",
+  "model_requested": "gpt-6.3-astra",
+  "reasoning_effort": "xhigh",
+  "runner_version": "codex-cli 0.174.0-alpha.17",
+  "prompt_version": "v2-batch",
+  "prompt_sha256": "62424965e1aad83f8f0b70f282ffdc9297bec5573dbaf2958742cf89c57c05a3",
+  "test_sha256": "4fd535709af88efa04450c1073fa92ba52059eb84c7ae31c05af4860d4216c26",
+  "original_summary": "results/llm_benchmark/runs/llm_codex_testfull_v2_unknown/test_summary.json",
+  "original_summary_sha256": "7535ab1b6fb190e2353f131fc697c8fb47d0039125fe40298da22bf7f5311b9a",
+  "seed": 42,
+  "batch_order": "Reconstructed from the recorded full-split seed and group positions; original request logs unavailable",
+  "input_format": "CSV rows without a header, as allowed by the frozen prompt",
+  "groups": [
+    {
+      "group": 55,
+      "rows": 50,
+      "response_ids": 50,
+      "elapsed_seconds": 31.212,
+      "usage": {
+        "input_tokens": 15172,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1123,
+        "reasoning_output_tokens": 402
+      },
+      "request_sha256": "771890c812c94494e7a416b4065aa7df57fed6ecc5e601f657bcc0eb50a84010",
+      "answer_sha256": "b3dadcb828ece05e4e2482ccd807a62eacb0235409fc485b17c6a602945a7a92"
+    },
+    {
+      "group": 56,
+      "rows": 50,
+      "response_ids": 50,
+      "elapsed_seconds": 31.542,
+      "usage": {
+        "input_tokens": 15143,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1133,
+        "reasoning_output_tokens": 398
+      },
+      "request_sha256": "b5a52de3d9881450ac59af2688f886c012a13e1ac3465c7c12183a9d2c2235e0",
+      "answer_sha256": "6638216d94703e281268a0526222a07020b465cb690dde1736c83d5a6fb47881"
+    },
+    {
+      "group": 57,
+      "rows": 50,
+      "response_ids": 50,
+      "elapsed_seconds": 32.359,
+      "usage": {
+        "input_tokens": 15109,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1212,
+        "reasoning_output_tokens": 475
+      },
+      "request_sha256": "ae11548e7d4fa3eeb96c7cc53686c90cd6a75deccfb720e74c9f5185f6d76abf",
+      "answer_sha256": "e350321f43c4c2e5c99decf39038672fb164d1543884bd23ab42d91264c41bac"
+    },
+    {
+      "group": 58,
+      "rows": 50,
+      "response_ids": 50,
+      "elapsed_seconds": 29.057,
+      "usage": {
+        "input_tokens": 15159,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1007,
+        "reasoning_output_tokens": 276
+      },
+      "request_sha256": "709a3edb09d2d559abb9a267faa2e94f5714df199e56d6429955475e7b163d32",
+      "answer_sha256": "9197d3962e835d366de0be679c6e908fbfb3089d00fd6591e4bce1575c0679f0"
+    },
+    {
+      "group": 59,
+      "rows": 24,
+      "response_ids": 24,
+      "elapsed_seconds": 23.342,
+      "usage": {
+        "input_tokens": 14717,
+        "cached_input_tokens": 12544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 724,
+        "reasoning_output_tokens": 366
+      },
+      "request_sha256": "181a93dc5940124cc0d5f0da5ebbb23ed66b425fc16091224fed4ac181374010",
+      "answer_sha256": "26c6de7dec2f94699ad04c364200def240051ab1b39483b92118d2faf87b4d79"
+    }
+  ],
+  "metrics": {
+    "attempted": 224,
+    "ok": 224,
+    "invalid": 0,
+    "error": 0,
+    "unknown_decisions": 2,
+    "accepted_id_labels": 222,
+    "id_decision_coverage": 0.9910714285714286,
+    "correct": 197,
+    "accuracy_failures_incorrect": 0.8794642857142857,
+    "macro_f1_60_failures_incorrect": 0.7243527898642986,
+    "accepted_accuracy": 0.8873873873873874
+  },
+  "timing_scope": "Per group, wall clock including Codex CLI startup and the subscription request",
+  "estimated_cost_usd": null,
+  "raw_artifacts": "outputs/final_llm/unknown-retry-groups-55-59/"
+}

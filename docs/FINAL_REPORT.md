@@ -41,11 +41,27 @@ Validation results, learning curves and per-class analysis: baselines in `result
 - The subsequent integration runs applied validation-selected thresholds to the local models on the ID and OOD test splits. They included another Transformer ID inference pass to export logits for energy scoring. That pass used the same frozen checkpoints and reproduced the published closed-set metrics. [Integration record](workstreams/04-llm-benchmark.md#final-test-run-2026-12-19-after-the-team-freeze)
 - Member 4 used three LLM packages with the frozen v2 prompt. The ID-only ID package and the UNKNOWN-enabled OOD package completed. The UNKNOWN-enabled ID package retained the unanswered rows as errors after retries failed. The integration report attributes the LLM and OOD runs to the project lead's instruction. The [committed freeze manifest](../results/transformers/freeze_manifest.json) records the completed Member 2 runs and keeps additional final test execution on hold.
 
+## Follow-up on the 224 unanswered ID cases
+
+On December 20, 2026, the project lead authorized a separate retry of documented groups 55–59 from the UNKNOWN-enabled ID test. We reconstructed the five groups from the frozen split and seed 42 using the recorded row positions. The groups contained 50, 50, 50, 50, and 24 rows. The original request logs were unavailable, so the reconstruction could not be compared byte-for-byte with the earlier requests. The frozen v2 batch prompt matched the saved text. The retry requested `gpt-6.3-astra` at `xhigh` reasoning effort through Codex CLI `0.174.0-alpha.17` and sent only the reconstructed groups.
+
+| Retry-only metric | Result |
+|---|---:|
+| Answered | 224 / 224 |
+| Correct, with UNKNOWN counted as incorrect | 197 / 224 (87.95%) |
+| Macro-F1 over 60 labels | 0.7244 |
+| UNKNOWN decisions | 2 |
+| ID decision coverage | 222 / 224 (99.11%) |
+| Accuracy among accepted labels | 197 / 222 (88.74%) |
+| Invalid answers or errors | 0 |
+
+Codex reported 75,300 input tokens, including 12,544 cached input tokens, and 5,199 output tokens. Batch wall-clock times ranged from 23.3 to 32.4 seconds and include CLI startup. USD cost remains unavailable. The original full-split scores retain the 224 original errors. The retry metrics apply only to these five groups. [Retry summary](../results/llm_benchmark/runs/llm_codex_testfull_v2_unknown_retry_55_59/test_summary.json)
+
 ## LLM cost and resources
 Codex reported 898,938 tokens for the ID-only test and 624,513 for the UNKNOWN-enabled test packages, for a total of 1,523,451 reported tokens. The UNKNOWN-enabled total comprises 590,397 tokens from the 55 ID groups with token reports and 34,116 from the OOD test. The records contain per-call token totals. The subscription run has no measured USD cost or per-call latency. [Run summaries](../results/llm_benchmark/runs/)
 
 ## Limitations
-1. The UNKNOWN-enabled ID test is incomplete. Groups 55–59 account for 224 credit-related errors and remain in the test denominator.
+1. The original UNKNOWN-enabled ID test retained all 224 credit-related errors in its denominator. The separate follow-up covers those documented groups only.
 2. Single seed for the selected checkpoints; one LLM run per mode. The OOD set is small (198) and mostly LLM-drafted with model-assisted annotation, human review and adjudication of 15 disagreements; annotator 2 labels are not stored per row.
 3. The full-split ID-only LLM result on validation used prompt v1; test is the first full-split ID-only run with v2 (v2 vs v1 on a 300-row validation subset: 0.8867 vs 0.8900).
 4. Local benchmark conditions: Windows Balanced power plan, about 20% background CPU, CPU and GPU runs with different torch builds; the between-run spread was at most about 10% (`docs/workstreams/04-llm-benchmark.md`). Absolute latencies are indicative.
