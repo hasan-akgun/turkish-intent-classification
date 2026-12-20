@@ -115,12 +115,12 @@ Same Codex method as the validation runs (gpt-6.3-astra, `codex exec`, read-only
 | Run | Rows | Result |
 |---|---|---|
 | ID-only, full test (`llm_codex_testfull_v2_zeroshot`) | 2974 | 2974 ok, 0 invalid; accuracy 0.8954, Macro-F1 (60) 0.8676 |
-| UNKNOWN-enabled, ID test (`llm_codex_testfull_v2_unknown`) | 2974 | **Incomplete**: 224 rows (groups 55-59) got no answer because Codex returned "workspace is out of credits" on the first attempt and two reruns; counted as error (wrong). 57 UNKNOWN on 2750 answered rows; end-to-end accuracy 0.8134 includes the 224 failures |
+| UNKNOWN-enabled, ID test (`llm_codex_testfull_v2_unknown`) | 2974 | **Incomplete**: 224 rows (groups 55-59) got no answer because Codex returned "workspace is out of credits" and retries failed. The scorer counts them as errors. 57 UNKNOWN on 2750 answered rows; end-to-end accuracy 0.8134 includes the 224 failures |
 | UNKNOWN-enabled, OOD test (`llm_codex_oodtest_v2_unknown`) | 198 | 198 ok; UNKNOWN on 198/198 (near 99/99, far 99/99); OOD false acceptance 0.0% |
 
 Decision metrics (`results/ood/llm_codex_v2_unknown_test.json`): ID false rejection 1.92%, ID failure rate 7.53% (credit failure), coverage 90.55%, accepted accuracy 0.8983. The ID false-rejection and coverage figures must be read with the 7.53% failure share; rerun groups 55-59 once credits are available to complete the table.
 Cost: measured tokens (Codex-reported total per call) 898,938 (ID-only) + 590,397 (UNKNOWN ID, 55 of 60 calls) + 34,116 (OOD) = 1,523,451. No per-token USD price applies to the subscription workspace, so USD cost is unavailable; no value was estimated. Per-call latency was not recorded (4 calls ran in parallel).
-Local models were run on test with the frozen thresholds (validation-selected, `results/ood/freeze_selection.json`; re-selection reproduced them) and the Transformer ID test was redone with logits for energy scoring; ID test metrics reproduce Members 1 and 2's published numbers exactly. Results: results/ood/*_test_final.json, summary table: results/final_test/final_comparison.md.
+The integration runs applied the frozen thresholds from `results/ood/freeze_selection.json` to local ID and OOD test predictions. The Transformers needed a second ID inference pass to export energy-score logits. That pass reused the frozen checkpoints and reproduced the published closed-set metrics exactly. See the [test run history](../FINAL_REPORT.md#test-run-history) and the [final comparison](../../results/final_test/final_comparison.md).
 
 ### Not done / depends on others
 - Team freeze is confirmed (issue #9). Test runs are done as listed above; the UNKNOWN-enabled ID test run still needs groups 55-59 (224 rows) once Codex credits are available.
