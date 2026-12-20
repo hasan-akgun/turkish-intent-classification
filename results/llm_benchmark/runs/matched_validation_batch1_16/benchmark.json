@@ -1,0 +1,429 @@
+{
+  "codex": {
+    "split": "validation",
+    "examples_planned": 16,
+    "seed": 42,
+    "positions": "first 16 of the existing seeded 500-row workload",
+    "validation_sha256": "972662afc6567472d45519c730daf8b821f9a4e583ee21084158c274aa6ec740",
+    "ordered_sample_ids_sha256": "4821a330e64131476415932de9453c283f1d7b9217084eaffbee30b6c560ea1c",
+    "reference_workload": "results/llm_benchmark/runs/frontier_codex_validation_500_bs50_c1/benchmark.json",
+    "prompt_version": "v2-batch",
+    "prompt_mode": "zero-shot, ID-only",
+    "prompt_sha256": "b392537f9ea104351a48e0ee3e35109cf0f7e490b3315e9f62f4e571b0039761",
+    "batch_size": 1,
+    "concurrency": 1,
+    "run_date": "2026-12-20",
+    "model_requested": "gpt-6.3-astra",
+    "reasoning_effort": "xhigh",
+    "runner_version": "codex-cli 0.174.0-alpha.17",
+    "warmup_calls": 0,
+    "retries": 0,
+    "timing_scope": "Fresh Codex CLI process launch to exit, including CLI startup, remote request/response and answer writing; excludes prompt assembly and checking",
+    "calls_attempted": 16,
+    "valid_responses": 16,
+    "latency": {
+      "p50_ms": 9122.724001295865,
+      "p95_ms": 11734.067449811846,
+      "minimum_ms": 7753.515301272273,
+      "maximum_ms": 16179.311299696565
+    },
+    "workload_wall_seconds": 152.93107339926064,
+    "valid_responses_per_second": 0.10462229581184221,
+    "usage": {
+      "input_tokens": 229179,
+      "cached_input_tokens": 40960,
+      "output_tokens": 656,
+      "reasoning_output_tokens": 341,
+      "calls_reporting_usage": 16
+    },
+    "estimated_cost_usd": null,
+    "raw_artifacts": "outputs/benchmark/matched_validation_batch1_16/",
+    "calls": [
+      {
+        "batch": 1,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 9.695670299232006,
+        "usage": {
+          "input_tokens": 14322,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 19,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "c7d301a1aa50ec91baa8a4890680f81d54893b772a780bc277934258d97440c4",
+        "answer_sha256": "442b099fc561c68f6d0f1a93c46deffcb1717598c74fd7f1464a4237e541c6da"
+      },
+      {
+        "batch": 2,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 7.753515301272273,
+        "usage": {
+          "input_tokens": 14336,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "243bb0e2036146930230cd73cdfb97353639e56607a703448a504fed519bf2a6",
+        "answer_sha256": "2f8af33f07bff351aa3ece96156c00e8b3c5c762d026e9d6fe59e0fc79b7ad39"
+      },
+      {
+        "batch": 3,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 9.549547400325537,
+        "usage": {
+          "input_tokens": 14321,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 47,
+          "reasoning_output_tokens": 27
+        },
+        "request_sha256": "9bcb5d6fda7df5ac303f296d34dedfdce732001176a7da52de6c4ebb54e11cc0",
+        "answer_sha256": "fc94af078ad20870921c6d4d9ccc3c13dcbfc57cedb45cb0ac299f38a9293151"
+      },
+      {
+        "batch": 4,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 8.985019400715828,
+        "usage": {
+          "input_tokens": 14325,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 48,
+          "reasoning_output_tokens": 28
+        },
+        "request_sha256": "68f1b46e6e276d4d7000efd96e8d7d7ab1aac14c5061213d15c999f42882d1d0",
+        "answer_sha256": "44c5f54a8c7d0899982356172f2a1c12ff894dfe5089dc25111b37c99908c9a0"
+      },
+      {
+        "batch": 5,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 9.17548780143261,
+        "usage": {
+          "input_tokens": 14328,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "c7b284729facfbc007c2464f3447b3daa7c02cd48863b1069fdc8943ca7dc614",
+        "answer_sha256": "88ad881584ae0ec20a32d497c48fdce64a6c89f8af6a8231a48c52d844c2d709"
+      },
+      {
+        "batch": 6,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 8.372054999694228,
+        "usage": {
+          "input_tokens": 14321,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "4ad429e17ac1b4595b9e5e496de50a5b900a9c07835f4de5e6df1c8df6b5bc51",
+        "answer_sha256": "972d7290d406db10d8aa910b2e4d304ac6427b1b80769b494af687ce20227f68"
+      },
+      {
+        "batch": 7,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 8.785707300528884,
+        "usage": {
+          "input_tokens": 14320,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "9846332a7218ba323bcb3cfa5415f0db947a54aed64929bf3f66c021338cb647",
+        "answer_sha256": "c57ecab2a42a5300145f6f4750ec81225df60d4cdf83f7837d71a2c9003b31ae"
+      },
+      {
+        "batch": 8,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 9.06996020115912,
+        "usage": {
+          "input_tokens": 14317,
+          "cached_input_tokens": 12544,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 24,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "bbb8c3f30c30305fd5bf5c7ff53b3a952b396d59a3ea1ca911e45af3843001d6",
+        "answer_sha256": "48f2f93eef9f64cf60224ee6ed4a2ecd21fd49fe971b3a701243fad251b847eb"
+      },
+      {
+        "batch": 9,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 10.252319499850273,
+        "usage": {
+          "input_tokens": 14320,
+          "cached_input_tokens": 14208,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 23,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "77cf7033bcd551633fe68e9ab4d7b28afa67129c3002cc4d740a14851c373afb",
+        "answer_sha256": "05e9db764381cb8480307d540096948c426652b1de1e30cd9e751f59924d2ce6"
+      },
+      {
+        "batch": 10,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 10.250502400100231,
+        "usage": {
+          "input_tokens": 14320,
+          "cached_input_tokens": 14208,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 52,
+          "reasoning_output_tokens": 31
+        },
+        "request_sha256": "3874852f9e63498d9d13b1cf129ad6727b455a1ca0a101eeca3795692e09e27d",
+        "answer_sha256": "59d3672b3155d3202e1d9974bf2fb56dad7565c5d40989d35ee5c20f05336b13"
+      },
+      {
+        "batch": 11,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 8.099329799413681,
+        "usage": {
+          "input_tokens": 14337,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "c23e9d615c9578682325b53f3982b8357e1e662de7594c719abd805ae21d21d8",
+        "answer_sha256": "5c8fb9d009376f7b70ee35b316277e2c6b7c6e26dee59dd07f7a5efb252c348a"
+      },
+      {
+        "batch": 12,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 10.144858298823237,
+        "usage": {
+          "input_tokens": 14330,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 38,
+          "reasoning_output_tokens": 18
+        },
+        "request_sha256": "6a404aefcbeac69c474c4d3e9e87a4535296139978ad755051f503d989a743c8",
+        "answer_sha256": "fdc3c3b213d6ee04565d265bde42f62e845e304b369704d2fa9949210f9bea8e"
+      },
+      {
+        "batch": 13,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 8.33905809931457,
+        "usage": {
+          "input_tokens": 14319,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 19,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "f83e93eac3389ca14e1a6ede0bfce98f68e3a29a99f6f5a3b53054a717e2d317",
+        "answer_sha256": "0fd76f3ea390abdbcc53a48f4dc2b54055cafca42092c1ebf40a386480244a9e"
+      },
+      {
+        "batch": 14,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 16.179311299696565,
+        "usage": {
+          "input_tokens": 14320,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 257,
+          "reasoning_output_tokens": 237
+        },
+        "request_sha256": "9ecf21ec67723780d447337fb89cf7dbff5a39c751620328de91a9efeb3bc2dc",
+        "answer_sha256": "8bb55e241603ed51a5d0d30cbd63c6b0d9e046127d456a2502edc4aa98615ebb"
+      },
+      {
+        "batch": 15,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 8.548901999369264,
+        "usage": {
+          "input_tokens": 14323,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "b1d7caf3db7b89c6ab34d251df1020ae06904f57b5c03fa0598d3e90dba9ebf4",
+        "answer_sha256": "9f622dc56d9f67f9b31630c3590866e55bf4ff08a75fe81d4e16b0ae41c7204f"
+      },
+      {
+        "batch": 16,
+        "rows": 1,
+        "valid_rows": 1,
+        "unexpected_ids": 0,
+        "unexpected_tool_item": false,
+        "exit_code": 0,
+        "elapsed_seconds": 9.300027899444103,
+        "usage": {
+          "input_tokens": 14320,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 21,
+          "reasoning_output_tokens": 0
+        },
+        "request_sha256": "5309db26a83ea96462cc3fcad1971d0e8f0069daf08bbc5576e19ba137ba2d3a",
+        "answer_sha256": "ed61b1130bf7c53141816733394f2dc7d0b54dc4a81696b956f3cadce2a9f203"
+      }
+    ]
+  },
+  "local_cpu": {
+    "split": "validation",
+    "examples_planned": 16,
+    "seed": 42,
+    "positions": "first 16 of the existing seeded 500-row workload",
+    "validation_sha256": "972662afc6567472d45519c730daf8b821f9a4e583ee21084158c274aa6ec740",
+    "ordered_sample_ids_sha256": "4821a330e64131476415932de9453c283f1d7b9217084eaffbee30b6c560ea1c",
+    "reference_workload": "results/llm_benchmark/runs/frontier_codex_validation_500_bs50_c1/benchmark.json",
+    "prompt_version": "v2-batch",
+    "prompt_mode": "zero-shot, ID-only",
+    "prompt_sha256": "b392537f9ea104351a48e0ee3e35109cf0f7e490b3315e9f62f4e571b0039761",
+    "batch_size": 1,
+    "concurrency": 1,
+    "device": "cpu",
+    "threads": 4,
+    "warmup_calls": 1,
+    "warmup_examples": 20,
+    "timing_scope": "Warm adapter.predict() including preprocessing, model forward pass and result assembly; excludes checkpoint load and warm-up",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.24.1",
+    "models": {
+      "distilberturk": {
+        "status": "complete",
+        "valid_responses": 16,
+        "load_seconds": 7.610117899253964,
+        "warmup_seconds": 1.7069453001022339,
+        "latency": {
+          "p50_ms": 25.620450265705585,
+          "p95_ms": 32.09350071847439,
+          "minimum_ms": 18.770501017570496,
+          "maximum_ms": 32.2612002491951
+        },
+        "per_request_seconds": [
+          0.03006329946219921,
+          0.03203760087490082,
+          0.025366701185703278,
+          0.025874199345707893,
+          0.031670400872826576,
+          0.023113399744033813,
+          0.018770501017570496,
+          0.020915500819683075,
+          0.020431499928236008,
+          0.01974100060760975,
+          0.0322612002491951,
+          0.03184890002012253,
+          0.025263000279664993,
+          0.02777250111103058,
+          0.02730030007660389,
+          0.023841701447963715
+        ]
+      },
+      "berturk": {
+        "status": "complete",
+        "valid_responses": 16,
+        "load_seconds": 0.427293099462986,
+        "warmup_seconds": 0.6198562998324633,
+        "latency": {
+          "p50_ms": 46.62740044295788,
+          "p95_ms": 64.09337371587753,
+          "minimum_ms": 39.2937995493412,
+          "maximum_ms": 68.62299889326096
+        },
+        "per_request_seconds": [
+          0.04633229970932007,
+          0.055450599640607834,
+          0.042898399755358696,
+          0.04718410037457943,
+          0.06258349865674973,
+          0.04256720095872879,
+          0.0392937995493412,
+          0.04498229920864105,
+          0.04692250117659569,
+          0.04632809944450855,
+          0.06862299889326096,
+          0.057501498609781265,
+          0.04607889987528324,
+          0.04884359985589981,
+          0.050756100565195084,
+          0.04060870036482811
+        ]
+      },
+      "tfidf": {
+        "status": "unavailable",
+        "reason": "Frozen checkpoint files absent locally"
+      },
+      "textcnn": {
+        "status": "unavailable",
+        "reason": "Frozen checkpoint files absent locally"
+      },
+      "bilstm": {
+        "status": "unavailable",
+        "reason": "Frozen checkpoint files absent locally"
+      }
+    }
+  }
+}
