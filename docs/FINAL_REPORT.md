@@ -76,6 +76,18 @@ Batch latency includes CLI startup, the subscription request and output writing.
 
 Codex reported 149,305 input tokens and 10,237 output tokens across the ten requests, with zero cached input tokens. USD cost remains unavailable. This benchmark used validation inputs only. The held-out comparison remains as published. [Benchmark record](../results/llm_benchmark/runs/frontier_codex_validation_500_bs50_c1/benchmark.json) · [Local CPU reference](../results/llm_benchmark/runs/bench_berturk_cpu4_a/benchmark.json)
 
+### Matched batch-1 validation subset
+
+We timed the first 16 utterances from the same seed-42 validation workload in the same order. All three measured models returned 16 valid labels at batch size 1 and concurrency 1. The Codex run requested `gpt-6.3-astra` with `xhigh` reasoning and the same ID-only v2 prompt. The local models used their frozen checkpoints and four CPU threads, with one untimed warm-up call on 20 separate validation examples.
+
+| Model and serving configuration | p50 | p95 |
+|---|---:|---:|
+| Codex, fresh CLI process and remote request | 9.12 s | 11.73 s |
+| DistilBERTurk, warmed local CPU | 25.62 ms | 32.09 ms |
+| BERTurk, warmed local CPU | 46.63 ms | 64.09 ms |
+
+Codex timing includes CLI startup, the network request and answer writing. Local timing includes text preprocessing, inference and result assembly. It excludes loading and warm-up. The small subset makes the p95 values descriptive. TF-IDF, TextCNN and BiLSTM remain in the 500-example CPU benchmark. Their frozen checkpoint files were unavailable on this workstation, so they have no matched-subset measurements. [Matched benchmark record](../results/llm_benchmark/runs/matched_validation_batch1_16/benchmark.json)
+
 ## Limitations
 1. The original UNKNOWN-enabled ID test retained all 224 credit-related errors in its denominator. The separate follow-up covers those documented groups only.
 2. Single seed for the selected checkpoints; one LLM run per mode. The OOD set is small (198) and mostly LLM-drafted with model-assisted annotation, human review and adjudication of 15 disagreements; annotator 2 labels are not stored per row.
