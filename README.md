@@ -1,12 +1,24 @@
 # Turkish Intent Classification
 
-An NLP and deep learning course project comparing lightweight Turkish intent classifiers with larger language models. We use the **Turkish subset of [Amazon MASSIVE](https://huggingface.co/datasets/AmazonScience/massive)** (60 intent classes) and investigate classification accuracy, out-of-distribution (OOD) detection, latency, and resource usage.
+An NLP and deep learning course project comparing five local classifiers with a frontier LLM on 60 Turkish intent classes. The evaluation uses the official Turkish splits of Amazon MASSIVE, a reviewed near/far out-of-distribution (OOD) set, and separate validation workloads for latency benchmarking. [Amazon MASSIVE on Hugging Face](https://huggingface.co/datasets/AmazonScience/massive)
+
+## Final submission
+
+- [Final report](docs/FINAL_REPORT.md)
+- [Final comparison table](results/final_test/final_comparison.md) · [Full-precision CSV](results/final_test/final_comparison.csv)
+- [Frontier LLM batch-50 validation benchmark](results/llm_benchmark/runs/frontier_codex_validation_500_bs50_c1/benchmark.json) · [Matched batch-1 validation benchmark](results/llm_benchmark/runs/matched_validation_batch1_16/benchmark.json)
+
+The completed experiments cover TF-IDF with logistic regression, TextCNN, BiLSTM, DistilBERTurk, BERTurk, and Codex `gpt-6.3-astra` in ID-only and `UNKNOWN`-enabled modes. The ID-only Codex run reached **89.54% test accuracy**. BERTurk led the local models at **86.62%** and had the lowest local OOD false acceptance rate at **34.3%**. The report records the original `UNKNOWN`-enabled run and its 224-case follow-up, and keeps validation latency separate from held-out quality scores.
+
+Review the saved results directly from this checkout. To regenerate the comparison tables from tracked summaries, run `python -m src.benchmark.final_tables` from the repository root.
+
+For reproducing model runs, use the checkpoint hashes, external artifact locations and run instructions in the handoffs. [Baseline handoff](results/baselines/README.md#checkpoint-handoff-for-members-3-and-4) · [Transformer handoff](results/transformers/HANDOFF.md)
 
 ## Requirements
 
 - Python **3.13** (developed with 3.13.1)
 - Git
-- Internet access for the first dataset download
+- Internet access for optional dataset regeneration and pretrained model downloads
 
 ## Setup
 
@@ -42,7 +54,7 @@ An NLP and deep learning course project comparing lightweight Turkish intent cla
    python -m pip install -r requirements.txt
    ```
 
-5. Prepare the dataset:
+5. The official processed CSVs and label mapping are included. To regenerate them from the source dataset, run the preparation script.
 
    ```bash
    python src/data/prepare_massive.py
@@ -74,10 +86,16 @@ The dataset contains **60 intent labels**. Use **train** for fitting, **validati
 ```text
 configs/               Intent-to-ID mapping
 src/data/              Dataset preparation and analysis
-src/evaluation/        Shared evaluation code
-src/models/            Train-from-scratch neural baselines
+src/evaluation/        Shared closed-set evaluation code
+src/models/            Classical, neural and Transformer models
+src/ood/               OOD dataset preparation, scoring and evaluation
+src/llm/               LLM prompts and scoring
+src/benchmark/         Local inference benchmarking and results aggregation
 data/raw/              Locally cached dataset
 data/processed/        Prepared CSV splits
+data/ood/              Reviewed near/far OOD splits
+docs/FINAL_REPORT.md   Final experiments, results and limitations
+results/               Tracked summaries, manifests and comparison tables
 outputs/               Analysis and model results
 requirements.txt       Python dependencies
 ```
@@ -91,12 +109,6 @@ python src/evaluation/evaluate.py --split validation --predictions outputs/predi
 ```
 
 Run this command **after** generating the prediction file. It writes accuracy, macro-F1, per-class metrics, and a confusion matrix to `outputs/metrics/<model-name>/`.
-
-## Planned Experiments
-
-TF-IDF + Logistic Regression, TextCNN and BiLSTM baselines, small/strong Turkish transformer encoders, frontier LLM comparison, OOD rejection, followed by quantization, knowledge distillation, and LLM fallback experiments.
-
-**Dataset source:** [Amazon MASSIVE on Hugging Face](https://huggingface.co/datasets/AmazonScience/massive).
 
 ## Deep Learning Baselines
 
@@ -135,16 +147,7 @@ python -m src.models.train_neural --model textcnn --dropout 0 --run-name textcnn
 python -m src.models.train_neural --model bilstm --dropout 0 --run-name bilstm_no_dropout
 ```
 
-Select configurations using validation scores. Once the model configurations are fixed, evaluate their saved checkpoints on the untouched test split:
-
-```bash
-python -m src.models.train_neural --model textcnn --test-only
-python -m src.models.train_neural --model bilstm --test-only
-```
-
-For an alternative run, pass its original `--run-name` and matching `--model` with `--test-only`. Do not tune hyperparameters using test results. Compare the final models using the same official split, Macro-F1, accuracy, parameter count and training time. Keep the classical and pretrained Transformer baselines for the NLP comparison. Review the existing cross-split duplicate analysis when interpreting results.
-
-No benchmark scores are claimed until training and evaluation on MASSIVE have been completed. Softmax confidence is recorded for future OOD experiments; it is not itself a validated OOD detector.
+The project selected the final configurations on validation. The baseline results record the TF-IDF, TextCNN and BiLSTM experiments, frozen checkpoints and completed test runs. [Baseline results](results/baselines/README.md) · [Baseline test record](results/baselines/final_test/README.md)
 
 ## Turkish Transformers (DistilBERTurk and BERTurk)
 
@@ -162,7 +165,7 @@ After a successful pilot, run full training on CPU:
 python -m src.models.train_transformer --run-name distilberturk_seed42
 ```
 
-DistilBERTurk is the default. Pass `--model berturk` to use BERTurk for either a pilot or a full run. Use unique run names. The trainer selects the best checkpoint by validation Macro-F1 across all 60 labels and saves the model and tokenizer under `outputs/transformer/<run-name>/best/`. Full runs export validation predictions and shared metrics. Pilot predictions cover a sampled subset. All runs use train and validation only.
+DistilBERTurk is the default. Pass `--model berturk` to use BERTurk for either a pilot or a full training run. Use unique run names. The trainer uses the train and validation splits, selects the best checkpoint by validation Macro-F1 across all 60 labels and saves the model and tokenizer under `outputs/transformer/<run-name>/best/`. Full training runs export validation predictions and shared metrics. Pilot predictions cover a sampled subset. The separate test record documents the completed evaluation of both frozen checkpoints. [Transformer test record](results/transformers/final_test_results.json)
 
 ### Reproduce the Windows CUDA validation run
 
