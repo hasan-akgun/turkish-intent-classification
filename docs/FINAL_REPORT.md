@@ -1,0 +1,53 @@
+# Final report: Turkish intent classification with OOD rejection
+
+The final comparison uses tracked experiment summaries. The team froze model checkpoints, prompts and thresholds before the final runs, and the runs used those frozen settings. See the test run history for the scope of each evaluation.
+
+## Task and data
+Amazon MASSIVE tr-TR, 60 intents: train 11,514, validation 2,033, test 2,974 (59 classes present in test, `cooking_query` has no support; Macro-F1 (60) counts it as 0). OOD sets built by Member 3: validation 196 and test 198 rows, each half near and half far OOD (`data/ood/`, `docs/ood/annotation_policy.md`). Selection metric: Macro-F1 over 60 classes. Thresholds and prompts were chosen on validation only.
+
+## Models
+| Model | Owner | Frozen checkpoint |
+|---|---|---|
+| TF-IDF (char_wb 3-5) + LogReg, C=5 | Member 1 | `tfidf_charwb35_c5_seed42` |
+| TextCNN, lr 0.002 | Member 1 | `textcnn_lr002_seed42` |
+| BiLSTM, lr 0.002 | Member 1 | `bilstm_lr002_seed42` |
+| DistilBERTurk, lr 3e-5, bs 16, 3 epochs | Member 2 | `distilberturk_sweep_lr3e5_bs16_seed42` |
+| BERTurk, same settings | Member 2 | `berturk_sweep_lr3e5_bs16_seed42` |
+| Codex `gpt-6.3-astra` (reasoning xhigh), zero-shot prompt v2 | Member 4 | no training; chat-style runs on the Codex subscription |
+
+## Results on the test split
+Regenerate the [full comparison](../results/final_test/final_comparison.md) from the repository root with `python -m src.benchmark.final_tables`. The command reads tracked summaries and writes the CSV and Markdown tables. The local OOD thresholds target 95% ID acceptance on validation, using MSP for the three baselines and energy for the Transformers.
+
+| Model and mode | ID accuracy | ID Macro-F1 (60) | ID decision coverage | ID failure rate | OOD false acceptance (near / far) | AUROC | CPU batch-1 p50 ms | Checkpoint MB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF | 0.8262 | 0.7889 | 94.55% | 0% | 43.9% (46.5% / 41.4%) | 0.921 | 0.55 | 21.8 |
+| TextCNN | 0.7545 | 0.7175 | 95.19% | 0% | 68.7% (62.6% / 74.7%) | 0.840 | 0.40 | 1.4 |
+| BiLSTM | 0.7512 | 0.7119 | 94.96% | 0% | 78.8% (76.8% / 80.8%) | 0.792 | 0.44 | 1.4 |
+| DistilBERTurk | 0.8531 | 0.7702 | 94.55% | 0% | 43.9% (35.4% / 52.5%) | 0.901 | 17.7 | 273.3 |
+| BERTurk | 0.8662 | 0.8242 | 95.06% | 0% | 34.3% (27.3% / 41.4%) | 0.918 | 32.5 | 443.4 |
+| Codex gpt-6.3-astra, ID-only | 0.8954 | 0.8676 | 100% | 0% | n/a | n/a | unavailable | n/a |
+| Codex gpt-6.3-astra, UNKNOWN-enabled | 0.8134 | 0.8300 | 90.55% | 7.53% | 0.0% (0.0% / 0.0%) | n/a | unavailable | n/a |
+
+Local ID accuracy and Macro-F1 use predictions before rejection. Local decision coverage is the share of ID test rows accepted by the frozen threshold. CPU latency uses the common validation workload.
+
+- In closed-set ID accuracy, Codex ID-only leads BERTurk by 2.9 percentage points and TF-IDF by 6.9 points. TF-IDF has higher Macro-F1 than DistilBERTurk. Batch-1 p50 is about 32 ms on CPU and 11.8 ms on the RTX 3050 Ti for BERTurk. TF-IDF's CPU p50 is about 0.55 ms. GPU batch results are in [the GPU benchmark directory](../results/llm_benchmark/gpu/).
+- The ID-only LLM returned valid labels for all 2,974 rows. With UNKNOWN enabled, 57 ID rows were rejected and 224 went unanswered after the workspace ran out of credits. Both outcomes count as incorrect in the reported end-to-end ID metrics. The UNKNOWN-enabled run rejected all 198 OOD rows in its separate OOD package. The small, mostly LLM-drafted pool limits how far that rejection rate generalizes. [Decision metrics](../results/ood/llm_codex_v2_unknown_test.json)
+
+Validation results, learning curves and per-class analysis: baselines in `results/baselines/` (curves, `per_class_f1.csv`, confusion matrices, `final_test/`), Transformers in `results/transformers/` (freeze manifest, final test results; the three-seed validation spread is Macro-F1 0.771 ± 0.009 for DistilBERTurk and 0.821 ± 0.003 for BERTurk). Test confusion matrices: `results/baselines/final_test/`, and `outputs/metrics/` for the Transformers (not committed).
+
+## Test run history
+
+- The team approved the frozen settings on December 19, 2026. Member 1 scored the three frozen baselines on all 2,974 closed-set ID rows and reported team-lead authorization in chat. Member 2 later recorded explicit authorization for one closed-set ID run per frozen Transformer checkpoint and scored both on the same 2,974 rows. [Team freeze](https://github.com/hasan-akgun/turkish-intent-classification/issues/9) · [Baseline run manifest](../results/baselines/final_test/run_manifest.json) · [Transformer test record](../results/transformers/final_test_results.json)
+- The subsequent integration runs applied validation-selected thresholds to the local models on the ID and OOD test splits. They included another Transformer ID inference pass to export logits for energy scoring. That pass used the same frozen checkpoints and reproduced the published closed-set metrics. [Integration record](workstreams/04-llm-benchmark.md#final-test-run-2026-12-19-after-the-team-freeze)
+- Member 4 used three LLM packages with the frozen v2 prompt. The ID-only ID package and the UNKNOWN-enabled OOD package completed. The UNKNOWN-enabled ID package retained the unanswered rows as errors after retries failed. The integration report attributes the LLM and OOD runs to the project lead's instruction. The [committed freeze manifest](../results/transformers/freeze_manifest.json) records the completed Member 2 runs and keeps additional final test execution on hold.
+
+## LLM cost and resources
+Codex reported 898,938 tokens for the ID-only test and 624,513 for the UNKNOWN-enabled test packages, for a total of 1,523,451 reported tokens. The UNKNOWN-enabled total comprises 590,397 tokens from the 55 ID groups with token reports and 34,116 from the OOD test. The records contain per-call token totals. The subscription run has no measured USD cost or per-call latency. [Run summaries](../results/llm_benchmark/runs/)
+
+## Limitations
+1. The UNKNOWN-enabled ID test is incomplete. Groups 55–59 account for 224 credit-related errors and remain in the test denominator.
+2. Single seed for the selected checkpoints; one LLM run per mode. The OOD set is small (198) and mostly LLM-drafted with model-assisted annotation, human review and adjudication of 15 disagreements; annotator 2 labels are not stored per row.
+3. The full-split ID-only LLM result on validation used prompt v1; test is the first full-split ID-only run with v2 (v2 vs v1 on a 300-row validation subset: 0.8867 vs 0.8900).
+4. Local benchmark conditions: Windows Balanced power plan, about 20% background CPU, CPU and GPU runs with different torch builds; the between-run spread was at most about 10% (`docs/workstreams/04-llm-benchmark.md`). Absolute latencies are indicative.
+5. The official MASSIVE splits contain 129 distinct exact utterances shared between train and test. The 300-row LLM validation subset contained 12 exact train matches, all classified correctly.
+6. The optional fallback, ONNX/INT8, distillation and calibration experiments beyond validation reliability plots remain open.

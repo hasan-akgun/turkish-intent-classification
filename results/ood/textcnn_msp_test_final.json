@@ -1,0 +1,41 @@
+{
+  "scope": {
+    "id": "full",
+    "n_expected_id": 2974,
+    "ood": "full"
+  },
+  "overall": {
+    "n_id": 2974,
+    "n_ood": 198,
+    "id_false_rejection_rate": 0.04808338937457969,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9519166106254203,
+    "ood_false_acceptance_rate": 0.6868686868686869,
+    "ood_correct_rejection_rate": 0.31313131313131315,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.7802896503002472,
+    "end_to_end_accuracy": 0.7427706792199058,
+    "auroc": 0.8397339229551737,
+    "aupr_ood": 0.21596544876786058
+  },
+  "near": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.6262626262626263,
+    "ood_correct_rejection_rate": 0.37373737373737376,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8417734846786629,
+    "aupr_ood": 0.14447369951086403
+  },
+  "far": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.7474747474747475,
+    "ood_correct_rejection_rate": 0.25252525252525254,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8376943612316847,
+    "aupr_ood": 0.10718986878091931
+  },
+  "name": "textcnn_msp_test_final",
+  "split": "test",
+  "id_preds": "outputs/ood_final/textcnn_msp_final/scored_textcnn_id_test.csv",
+  "ood_preds": "outputs/ood_final/textcnn_msp_final/scored_textcnn_ood_test.csv"
+}

@@ -1,0 +1,41 @@
+{
+  "scope": {
+    "id": "full",
+    "n_expected_id": 2974,
+    "ood": "full"
+  },
+  "overall": {
+    "n_id": 2974,
+    "n_ood": 198,
+    "id_false_rejection_rate": 0.05043712172158709,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9495628782784129,
+    "ood_false_acceptance_rate": 0.7878787878787878,
+    "ood_correct_rejection_rate": 0.21212121212121213,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.7808073654390935,
+    "end_to_end_accuracy": 0.7414256893073302,
+    "auroc": 0.7924962469347135,
+    "aupr_ood": 0.17848306917588816
+  },
+  "near": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.7676767676767676,
+    "ood_correct_rejection_rate": 0.23232323232323232,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8170575968154987,
+    "aupr_ood": 0.11433201976658991
+  },
+  "far": {
+    "n_ood": 99,
+    "ood_false_acceptance_rate": 0.8080808080808081,
+    "ood_correct_rejection_rate": 0.1919191919191919,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.7679348970539288,
+    "aupr_ood": 0.08930395060149657
+  },
+  "name": "bilstm_msp_test_final",
+  "split": "test",
+  "id_preds": "outputs/ood_final/bilstm_msp_final/scored_bilstm_id_test.csv",
+  "ood_preds": "outputs/ood_final/bilstm_msp_final/scored_bilstm_ood_test.csv"
+}

@@ -1,9 +1,14 @@
 import argparse
+import hashlib
 import json
+import platform
 import random
 import re
+import subprocess
+import sys
 import time
 from collections import Counter
+from importlib.metadata import version
 from pathlib import Path
 
 import pandas as pd
@@ -39,14 +44,20 @@ def load_split(split):
     return pd.read_csv(DATA_DIR / f"{split}.csv", dtype=str, keep_default_na=False)
 
 
-def make_loader(frame, vocab, labels, max_length, batch_size, shuffle=False, seed=42):
+def encode_texts(texts, vocab, max_length):
+    """Use identical tokenization, truncation and padding for training and inference."""
     sequences, lengths = [], []
-    for text in frame["text"]:
+    for text in texts:
         ids = [vocab.get(token, UNK) for token in tokenize(text)[:max_length]] or [UNK]
         lengths.append(len(ids))
         sequences.append(ids + [PAD] * (max_length - len(ids)))
+    return torch.tensor(sequences, dtype=torch.long), torch.tensor(lengths, dtype=torch.long)
+
+
+def make_loader(frame, vocab, labels, max_length, batch_size, shuffle=False, seed=42):
+    sequences, lengths = encode_texts(frame["text"], vocab, max_length)
     targets = [labels[label] for label in frame["label"]]
-    dataset = TensorDataset(torch.tensor(sequences, dtype=torch.long), torch.tensor(lengths, dtype=torch.long), torch.tensor(targets, dtype=torch.long))
+    dataset = TensorDataset(sequences, lengths, torch.tensor(targets, dtype=torch.long))
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, generator=torch.Generator().manual_seed(seed))
 
 
@@ -161,13 +172,18 @@ def main():
         export_predictions(model, load_split("test"), checkpoint["vocab"], labels, checkpoint["max_length"], args, device, "test", run_name)
         return
 
+    predictions_path = OUTPUT_DIR / "predictions" / f"{run_name}_validation.csv"
+    metrics_dir = OUTPUT_DIR / "metrics" / run_name
+    if any(path.exists() for path in (run_dir, predictions_path, metrics_dir)):
+        parser.error("Outputs already exist. Choose a new run name.")
+
     train, validation = load_split("train"), load_split("validation")
     vocab = build_vocab(train["text"], args.min_freq)
     train_loader = make_loader(train, vocab, labels, args.max_length, args.batch_size, shuffle=True, seed=args.seed)
     validation_loader = make_loader(validation, vocab, labels, args.max_length, args.batch_size)
     model = build_model(args.model, vocab, labels, args.dropout).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
-    run_dir.mkdir(parents=True, exist_ok=True)
+    run_dir.mkdir(parents=True)
     best_f1, best_epoch, history = -1.0, 0, []
     started = time.perf_counter()
     for epoch in range(1, args.epochs + 1):
@@ -185,7 +201,40 @@ def main():
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     model.load_state_dict(checkpoint["state_dict"])
     export_predictions(model, validation, vocab, labels, args.max_length, args, device, "validation", run_name)
-    summary = {"config": vars(args), "parameters": sum(p.numel() for p in model.parameters()), "vocabulary_size": len(vocab), "best_epoch": best_epoch, "best_validation_macro_f1_60": best_f1, "training_seconds": elapsed, "torch_version": str(torch.__version__)}
+    inputs = [DATA_DIR / "train.csv", DATA_DIR / "validation.csv", ROOT / "configs" / "label_to_id.json"]
+    try:
+        git_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        git_head = None
+    summary = {
+        "config": {**vars(args), "run_name": run_name},
+        "command": "python -m src.models.train_neural " + " ".join(sys.argv[1:]),
+        "git_head": git_head,
+        "trainer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "dataset": "MASSIVE tr-TR",
+        "input_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
+        "train_samples": len(train),
+        "truncated_samples": {
+            split: sum(len(tokenize(text)) > args.max_length for text in frame["text"])
+            for split, frame in (("train", train), ("validation", validation))
+        },
+        "parameters": sum(p.numel() for p in model.parameters()),
+        "vocabulary_size": len(vocab),
+        "best_epoch": best_epoch,
+        "best_validation_macro_f1_60": best_f1,
+        "validation": json.loads((metrics_dir / "validation_metrics.json").read_text(encoding="utf-8")),
+        "training_seconds": elapsed,
+        "checkpoint": checkpoint_path.relative_to(ROOT).as_posix(),
+        "checkpoint_bytes": checkpoint_path.stat().st_size,
+        "checkpoint_sha256": hashlib.sha256(checkpoint_path.read_bytes()).hexdigest(),
+        "precision": str(next(model.parameters()).dtype),
+        "processor": platform.processor(),
+        "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+        "cuda_version": torch.version.cuda,
+        "python": platform.python_version(),
+        "torch_version": str(torch.__version__),
+        "packages": {name: version(name) for name in ("numpy", "pandas", "scikit-learn")},
+    }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"Best epoch: {best_epoch}; results: {run_dir}")
 

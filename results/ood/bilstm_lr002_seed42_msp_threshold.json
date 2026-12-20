@@ -1,0 +1,30 @@
+{
+  "name": "bilstm_lr002_seed42_msp",
+  "method": "msp",
+  "temperature": 1.0,
+  "criterion": "id_accept",
+  "id_accept_target": 0.95,
+  "ood_score_threshold": 0.6632948517799377,
+  "confidence_threshold": 0.33670514822006226,
+  "score_orientation": "higher ood_score = more OOD-like; accept if ood_score <= threshold",
+  "selected_on": {
+    "id": "predict_baselines --model bilstm on data/processed/validation.csv (matches Member 1 bundle predictions)",
+    "ood": "predict_baselines --model bilstm on data/ood/validation.csv"
+  },
+  "validation_metrics": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.8316326530612245,
+    "ood_correct_rejection_rate": 0.1683673469387755,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8032401598120802,
+    "aupr_ood": 0.21259448831657834
+  },
+  "scored_files": [
+    "outputs/ood/bilstm_lr002_seed42_msp/scored_id_validation.csv",
+    "outputs/ood/bilstm_lr002_seed42_msp/scored_ood_validation.csv"
+  ]
+}

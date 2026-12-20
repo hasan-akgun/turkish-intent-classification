@@ -1,0 +1,30 @@
+{
+  "name": "berturk_sweep_lr3e5_bs16_seed42_msp",
+  "method": "msp",
+  "temperature": 1.0,
+  "criterion": "id_accept",
+  "id_accept_target": 0.95,
+  "ood_score_threshold": 0.41909801959991455,
+  "confidence_threshold": 0.5809019804000854,
+  "score_orientation": "higher ood_score = more OOD-like; accept if ood_score <= threshold",
+  "selected_on": {
+    "id": "berturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+    "ood": "berturk_sweep_lr3e5_bs16_seed42_ood_validation_logits.csv"
+  },
+  "validation_metrics": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.5102040816326531,
+    "ood_correct_rejection_rate": 0.4897959183673469,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8966366182478893,
+    "aupr_ood": 0.43701089915647623
+  },
+  "scored_files": [
+    "scored_berturk_sweep_lr3e5_bs16_seed42_ood_validation_logits.csv",
+    "scored_berturk_sweep_lr3e5_bs16_seed42_validation_logits.csv"
+  ]
+}

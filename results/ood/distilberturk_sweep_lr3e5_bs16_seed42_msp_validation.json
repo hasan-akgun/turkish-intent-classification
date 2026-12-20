@@ -1,0 +1,36 @@
+{
+  "overall": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.5612244897959183,
+    "ood_correct_rejection_rate": 0.4387755102040816,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.8737060041407867,
+    "end_to_end_accuracy": 0.8303000491883915,
+    "auroc": 0.8996531716474094,
+    "aupr_ood": 0.4558862189067532
+  },
+  "near": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.5,
+    "ood_correct_rejection_rate": 0.5,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9088559181665781,
+    "aupr_ood": 0.38226000014408956
+  },
+  "far": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.6224489795918368,
+    "ood_correct_rejection_rate": 0.37755102040816324,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.8904504251282411,
+    "aupr_ood": 0.24514305549782897
+  },
+  "name": "distilberturk_sweep_lr3e5_bs16_seed42_msp_validation",
+  "split": "validation",
+  "id_preds": "scored_distilberturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+  "ood_preds": "scored_distilberturk_sweep_lr3e5_bs16_seed42_ood_validation_logits.csv"
+}

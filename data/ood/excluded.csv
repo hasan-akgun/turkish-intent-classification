@@ -1,0 +1,10 @@
+text,source,group_id,reason
+cumartesi için iki kişilik otel odası ayırt,manual_member3,near_hotel,ambiguous
+navigasyonu açıp beni havalimanına götür,llm_assisted,near_navigation,ambiguous
+resepsiyona oda servisinden kahvaltı söyle,llm_assisted,near_hotelguest,ambiguous
+alarm sesim için bu parçayı seç,llm_assisted,near_ringtone,id
+doktorun numarasını eşime ilet,llm_assisted,near_contactshare,ambiguous
+en yakın nöbetçi eczaneye beni yönlendir ve navigasyonu başlat,llm_assisted,near_pharmacy,ambiguous
+nöbetçi eczaneye yol tarifini başlat ve sürüşe geç,llm_assisted,near_pharmacy,ambiguous
+kayıp telefonumun yerini haritada işaretle ve kilitle,llm_assisted,near_lostphone,ambiguous
+bu açılışın teorisini ayrıntılı anlat,llm_assisted,far_chessanalysis,ambiguous

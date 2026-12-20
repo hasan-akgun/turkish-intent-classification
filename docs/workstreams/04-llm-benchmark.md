@@ -8,7 +8,7 @@ Branch: feature/llm-benchmark. Read AGENTS.md and ../EXPERIMENT_PROTOCOL.md firs
 - [~] Evaluator and scorer implemented. evaluate_llm.py (API path) was smoke-tested with a mock provider only; manual_eval.py scored one real blind run (below). Automatic evaluation with structured intent response, raw response, parsed label, sample_id, tokens, latency and retry/error records. Keep every attempted example; apply the agreed invalid-response policy. No manual correction or silent dropping.
 - [x] Local benchmark skeleton and adapters (src/benchmark/{benchmark_models,adapters}.py) run end to end on all five real checkpoints, CPU and GPU (2026-12-19). Separate loading, warm-up and inference; CPU batch 1 at fixed threads, GPU batch 1 and larger batches. Settings are still proposals pending team approval.
 - [~] p50/p95 latency, throughput, RSS/VRAM, checkpoint size, hardware and timing scope are recorded for the five local models (see "Local benchmark results"). LLM latency, tokens and cost are not measurable (manual chat run) and stay marked unavailable. Not final: settings not yet frozen by the team.
-- [~] Aggregation script runs (ID quality + CPU/GPU latency tables and quality-vs-latency plot in results/llm_benchmark/); OOD input pending Member 3. Aggregate ID metrics from Members 1/2, OOD decisions from Member 3, and LLM results. Produce quality/latency/resource comparison and plots. Freeze prompts and settings before final test.
+- [x] Aggregation script runs (ID quality + CPU/GPU latency tables and quality-vs-latency plot in results/llm_benchmark/); OOD input pending Member 3. Aggregate ID metrics from Members 1/2, OOD decisions from Member 3, and LLM results. Produce quality/latency/resource comparison and plots. Freeze prompts and settings before final test. Final test comparison: results/final_test/final_comparison.{csv,md} (src/benchmark/final_tables.py).
 
 ## Proposed files
 src/llm/prompts.py, src/llm/evaluate_llm.py, src/benchmark/benchmark_models.py, src/benchmark/compare_results.py. Coordinate class descriptions and UNKNOWN/error policy with Member 3. Do not change ID evaluator to accept invalid labels without team agreement.
@@ -109,9 +109,19 @@ python -m src.benchmark.compare_results --split validation --pair tfidf_charwb35
 ```
 Add `--device cuda --batch-sizes 1 8 16 32` for a GPU run (use new run names, e.g. bench_<model>_gpu). TF-IDF is CPU only. GPU runs need a CUDA torch build. Transformer entries in compare_results need their outputs/metrics/<run>/ reports (in Member 2's bundle) and a matching --pair. Record hardware, library versions and run date from benchmark.json.
 
+### Final test run (2026-12-19, after the team freeze)
+Same Codex method as the validation runs (gpt-6.3-astra, `codex exec`, read-only sandbox, empty directory, 50 rows per call, answers unchanged, prompt v2 zero-shot). Run once on each package; no tuning on test.
+
+| Run | Rows | Result |
+|---|---|---|
+| ID-only, full test (`llm_codex_testfull_v2_zeroshot`) | 2974 | 2974 ok, 0 invalid; accuracy 0.8954, Macro-F1 (60) 0.8676 |
+| UNKNOWN-enabled, ID test (`llm_codex_testfull_v2_unknown`) | 2974 | **Incomplete**: 224 rows (groups 55-59) got no answer because Codex returned "workspace is out of credits" and retries failed. The scorer counts them as errors. 57 UNKNOWN on 2750 answered rows; end-to-end accuracy 0.8134 includes the 224 failures |
+| UNKNOWN-enabled, OOD test (`llm_codex_oodtest_v2_unknown`) | 198 | 198 ok; UNKNOWN on 198/198 (near 99/99, far 99/99); OOD false acceptance 0.0% |
+
+Decision metrics (`results/ood/llm_codex_v2_unknown_test.json`): ID false rejection 1.92%, ID failure rate 7.53% (credit failure), coverage 90.55%, accepted accuracy 0.8983. The ID false-rejection and coverage figures must be read with the 7.53% failure share; rerun groups 55-59 once credits are available to complete the table.
+Cost: measured tokens (Codex-reported total per call) 898,938 (ID-only) + 590,397 (UNKNOWN ID, 55 of 60 calls) + 34,116 (OOD) = 1,523,451. No per-token USD price applies to the subscription workspace, so USD cost is unavailable; no value was estimated. Per-call latency was not recorded (4 calls ran in parallel).
+The integration runs applied the frozen thresholds from `results/ood/freeze_selection.json` to local ID and OOD test predictions. The Transformers needed a second ID inference pass to export energy-score logits. That pass reused the frozen checkpoints and reproduced the published closed-set metrics exactly. See the [test run history](../FINAL_REPORT.md#test-run-history) and the [final comparison](../../results/final_test/final_comparison.md).
+
 ### Not done / depends on others
-- Team freeze (checkpoints, prompts, thresholds, error policy, benchmark settings, checkpoint store) pending; no test-split run by anyone.
-- The benchmark settings used above are not approved by the team yet; rerun if they change (conditions caveats above).
-- Prompt v2 and the UNKNOWN run are done on validation (above). The v2 ID-only 300-row check is done (above). Still open: team freeze of the prompt, and a one-shot test run after the freeze. Disclose that the OOD pool is LLM-drafted and annotator_1 labels are model-assisted.
-- Offline LLM fallback experiment: needs LLM answers for the routed rows and Member 3's thresholds.
-- Confirm the error policy with Member 3 and Member 2's PR #3 request to review the handoff (see the PR comment).
+- Team freeze is confirmed (issue #9). Test runs are done as listed above; the UNKNOWN-enabled ID test run still needs groups 55-59 (224 rows) once Codex credits are available.
+- Offline LLM fallback experiment (additional target): not done; needs LLM answers for the routed rows.

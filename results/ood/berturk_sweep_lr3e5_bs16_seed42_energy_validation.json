@@ -1,0 +1,36 @@
+{
+  "overall": {
+    "n_id": 2033,
+    "n_ood": 196,
+    "id_false_rejection_rate": 0.04968027545499262,
+    "id_failure_rate": 0.0,
+    "coverage": 0.9503197245450073,
+    "ood_false_acceptance_rate": 0.37755102040816324,
+    "ood_correct_rejection_rate": 0.6224489795918368,
+    "ood_failure_rate": 0.0,
+    "accepted_accuracy": 0.8923395445134575,
+    "end_to_end_accuracy": 0.8480078701426463,
+    "auroc": 0.9172079062810564,
+    "aupr_ood": 0.5114012572773228
+  },
+  "near": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.4387755102040816,
+    "ood_correct_rejection_rate": 0.5612244897959183,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9160785809650963,
+    "aupr_ood": 0.33617570068145636
+  },
+  "far": {
+    "n_ood": 98,
+    "ood_false_acceptance_rate": 0.3163265306122449,
+    "ood_correct_rejection_rate": 0.6836734693877551,
+    "ood_failure_rate": 0.0,
+    "auroc": 0.9183372315970165,
+    "aupr_ood": 0.3781674374601855
+  },
+  "name": "berturk_sweep_lr3e5_bs16_seed42_energy_validation",
+  "split": "validation",
+  "id_preds": "scored_berturk_sweep_lr3e5_bs16_seed42_validation_logits.csv",
+  "ood_preds": "scored_berturk_sweep_lr3e5_bs16_seed42_ood_validation_logits.csv"
+}

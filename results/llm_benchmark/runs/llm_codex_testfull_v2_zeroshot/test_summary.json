@@ -1,0 +1,46 @@
+{
+  "run_name": "llm_codex_testfull_v2_zeroshot",
+  "split": "test",
+  "provider": "manual-chat",
+  "model_version": "gpt-6.3-astra",
+  "run_date": "2026-12-19",
+  "mode": "zero-shot",
+  "allow_unknown": false,
+  "prompt_version": "v2-batch",
+  "seed": 42,
+  "subset": "2974/2974 examples (full test split)",
+  "metrics": {
+    "attempted": 2974,
+    "ok": 2974,
+    "invalid": 0,
+    "error": 0,
+    "unknown_decisions": 0,
+    "coverage": 1.0,
+    "accuracy_failures_incorrect": 0.8954270342972428,
+    "macro_f1_60_failures_incorrect": 0.8675900557812019,
+    "valid_only_accuracy": 0.8954270342972428,
+    "valid_only_note": "computed on 2974/2974 examples; not a full-split score"
+  },
+  "unexpected_sample_ids_in_answers": [],
+  "tokens": {
+    "total_reported_by_codex_exec": 898938,
+    "calls_with_token_report": 60,
+    "calls": 60,
+    "note": "sum of the \"tokens used\" line printed by codex exec per call; input/output split not reported"
+  },
+  "latency_ms_incl_network_and_retries": null,
+  "pricing": {
+    "estimated_cost_usd": null,
+    "note": "no per-token USD price applies: the run used the Codex subscription workspace, not a billed API. Measured tokens above are the only cost figure; USD is unavailable."
+  },
+  "git_commit": "3865a51bb37f8b062c80a12b89950cb62c7819a3",
+  "responses_files": [
+    "outputs/final_llm/answers_id_test_v2.txt"
+  ],
+  "prompt": {
+    "prompt_version": "v2",
+    "allow_unknown": false,
+    "few_shot_sample_ids": [],
+    "system_prompt": "You are an intent classifier for a Turkish voice assistant. Classify the Turkish user utterance into exactly one of the following 60 intents.\n\nIntents:\n- datetime_query: asking the current date, time or day\n- iot_hue_lightchange: changing the colour of smart lights or setting them to a specific brightness\n- transport_ticket: buying or asking about transport tickets\n- takeaway_query: asking about a takeaway order or restaurant availability\n- qa_stock: stock prices and market information\n- general_greet: greetings and small social phrases\n- recommendation_events: recommendations for events\n- music_dislikeness: saying one dislikes a song or artist\n- iot_wemo_off: turning a smart plug or a plugged-in appliance off (e.g. oven, washing machine, air conditioner)\n- cooking_recipe: asking for a recipe\n- qa_currency: currency exchange rates and conversion\n- transport_traffic: asking about traffic conditions\n- general_quirky: chit-chat, opinions, comments about one's day and questions about the assistant itself\n- weather_query: asking about the weather\n- audio_volume_up: raising the volume\n- email_addcontact: adding or updating a contact\n- takeaway_order: ordering takeaway food\n- email_querycontact: looking up a contact's details (phone number, email, address)\n- iot_hue_lightup: brightening smart lights\n- recommendation_locations: finding or recommending places, shops, restaurants or hotels, including where to buy something\n- play_audiobook: playing an audiobook\n- lists_createoradd: creating a list or adding an item to a list\n- news_query: asking for news\n- alarm_query: asking which alarms are set\n- iot_wemo_on: turning a smart plug or a plugged-in appliance on (e.g. oven, washing machine, air conditioner)\n- general_joke: asking for a joke\n- qa_definition: asking for the definition or meaning of a word or thing\n- social_query: checking social media content\n- music_settings: music playback settings (repeat, shuffle, skip, etc.)\n- audio_volume_other: other volume requests (e.g. set to a specific level)\n- calendar_remove: deleting a calendar event\n- iot_hue_lightdim: dimming smart lights\n- calendar_query: asking about calendar events\n- email_sendemail: writing or sending an email or message\n- iot_cleaning: controlling a cleaning robot or cleaning device\n- audio_volume_down: lowering the volume\n- play_radio: playing a radio station\n- cooking_query: questions about cooking (times, techniques, ingredients)\n- datetime_convert: converting time between time zones or formats\n- qa_maths: maths calculations\n- iot_hue_lightoff: turning smart lights off\n- iot_hue_lighton: turning smart lights on\n- transport_query: directions, routes, travel times and train or bus schedules and fares\n- music_likeness: saying one likes a song or artist, or saving it to favourites\n- email_query: checking or reading emails and messages\n- play_music: playing a song, artist or playlist\n- audio_volume_mute: muting the sound or stopping the assistant from speaking\n- social_post: posting on social media, including complaints sent to a company's account\n- alarm_set: setting or creating an alarm\n- qa_factoid: general factual questions\n- calendar_set: creating a calendar event, reminder or timer, including \"remind me to call X\"\n- play_game: playing a game\n- alarm_remove: deleting or cancelling an alarm\n- lists_remove: removing an item or a whole list\n- transport_taxi: booking or calling a taxi\n- recommendation_movies: recommendations for movies\n- iot_coffee: controlling a coffee machine\n- music_query: asking what music or song is playing\n- play_podcasts: playing a podcast\n- lists_query: reading or asking about a list\n\nEvery utterance belongs to one of the intents above; always choose the closest one.\n\nInput format: I will paste several utterances at a time as lines `sample_id<TAB>text` (or CSV rows `sample_id,text`).\nOutput format: for EVERY input line return exactly one JSON object on its own line and nothing else:\n{\"sample_id\": \"<the given id>\", \"intent\": \"<intent name>\"}\nDo not skip, merge, reorder or add lines. Do not add commentary, code fences or explanations. Classify each utterance independently."
+  }
+}
